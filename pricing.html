@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    AdVantage: pricing page with concept plans (portfolio demo).
+    Sections: Header, Hero, Plans, Demo Notice, Call to Action, Footer.
+  -->
+
+  <head>
+    <!-- Basic Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Explore conceptual AdVantage pricing plans for campaign workspaces, landing page builders, newsletter tools, banner creation, and local-first demo workflows."
+    />
+    <meta name="author" content="NM Dev · Nitzan Mizrachi" />
+    <meta name="theme-color" content="#176d61" />
+    <meta name="color-scheme" content="light dark" />
+
+    <title>Pricing | AdVantage</title>
+
+    <link rel="icon" href="./assets/icons/favicon.ico" type="image/x-icon" />
+    <link
+      rel="canonical"
+      href="https://nitzanm23.github.io/advantage/pricing.html"
+    />
+
+    <!-- Home screen install (Android, iOS) -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+
+    <!-- Social sharing preview (LinkedIn, Slack, WhatsApp, X); these require absolute URLs -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AdVantage" />
+    <meta property="og:title" content="Pricing | AdVantage" />
+    <meta
+      property="og:description"
+      content="Explore conceptual AdVantage pricing plans for campaign workspaces, landing page builders, newsletter tools, banner creation, and local-first demo workflows."
+    />
+    <meta
+      property="og:url"
+      content="https://nitzanm23.github.io/advantage/pricing.html"
+    />
+    <meta
+      property="og:image"
+      content="https://nitzanm23.github.io/advantage/assets/images/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="AdVantage home page on desktop and phone, next to the project name and description"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Self-hosted fonts -->
+    <link rel="stylesheet" href="./vendor/fonts/fonts.css" />
+
+    <!-- Project styles -->
+    <link rel="stylesheet" href="./styles/base/tokens.css" />
+    <link rel="stylesheet" href="./styles/base/reset.css" />
+    <link rel="stylesheet" href="./styles/base/base.css" />
+    <link rel="stylesheet" href="./styles/base/layout.css" />
+    <link rel="stylesheet" href="./styles/components/navbar.css" />
+    <link rel="stylesheet" href="./styles/components/footer.css" />
+    <link rel="stylesheet" href="./styles/pages/pricing.css" />
+    <link rel="stylesheet" href="./styles/shared/workspace.css" />
+    <link rel="stylesheet" href="./styles/shared/product.css" />
+    <link rel="stylesheet" href="./styles/shared/studio.css" />
+
+    <!-- Project scripts -->
+    <script type="module" src="./scripts/pages/pricing.js"></script>
+    <script type="module" src="./scripts/components/product-shell.js"></script>
+  </head>
+
+  <body>
+    <div id="app-root" class="app-root">
+      <!-- ========== HEADER ========== -->
+      <header class="site-header">
+        <nav id="navbar" aria-label="Primary navigation"></nav>
+      </header>
+
+      <!-- ========== MAIN CONTENT ========== -->
+      <main class="page-wrapper pricing-page page-enter">
+        <section
+          class="content layout-container"
+          aria-labelledby="pricing-title"
+        >
+          <!-- ========== HERO SECTION ========== -->
+          <header
+            class="pricing-hero fade-section"
+            aria-labelledby="pricing-title"
+          >
+            <div class="pricing-hero__inner">
+              <div class="pricing-hero__text">
+                <p class="pricing-hero__eyebrow dark-eyebrow">Concept plans</p>
+
+                <h1 class="pricing-hero__title" id="pricing-title">
+                  Pricing &amp; Plans
+                </h1>
+
+                <p class="pricing-hero__subtitle">
+                  Start small, experiment with campaigns, and scale your
+                  workspace when you are ready to manage more assets and
+                  workflows.
+                </p>
+
+                <p class="pricing-hero__note">
+                  These plans are conceptual and demonstrate how AdVantage could
+                  structure pricing in a real SaaS product.
+                </p>
+
+                <div
+                  class="pricing-hero__pills"
+                  role="group"
+                  aria-label="Pricing highlights"
+                >
+                  <span class="pricing-pill">
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="./assets/icons/icons.svg#bx-rocket"></use>
+                    </svg>
+                    Built around campaigns
+                  </span>
+
+                  <span class="pricing-pill">
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use
+                        href="./assets/icons/icons.svg#bx-check-shield"
+                      ></use>
+                    </svg>
+                    Local-first demo
+                  </span>
+
+                  <span class="pricing-pill">
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="./assets/icons/icons.svg#bx-layer"></use>
+                    </svg>
+                    Asset-based workflow
+                  </span>
+                </div>
+              </div>
+
+              <div class="pricing-hero__visual" aria-hidden="true">
+                <div class="pricing-illustration">
+                  <div
+                    class="pricing-illustration__blob pricing-illustration__blob--one"
+                  ></div>
+                  <div
+                    class="pricing-illustration__blob pricing-illustration__blob--two"
+                  ></div>
+
+                  <article
+                    class="pricing-illustration__card dark-card-background"
+                  >
+                    <div class="pricing-illustration__card-header">
+                      <span>Growth Plan</span>
+                      <strong>$19/mo</strong>
+                    </div>
+
+                    <ul class="pricing-illustration__list">
+                      <li>Multiple campaigns</li>
+                      <li>Reusable assets</li>
+                      <li>Performance overview</li>
+                    </ul>
+                  </article>
+
+                  <div class="pricing-illustration__tag">
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="./assets/icons/icons.svg#bx-line-chart"></use>
+                    </svg>
+                    <span>Focused on ROI</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <!-- ========== PRICING PLANS SECTION ========== -->
+          <section
+            class="pricing-section fade-section"
+            aria-labelledby="plans-title"
+          >
+            <header class="pricing-section__header">
+              <h2 class="section-title" id="plans-title">
+                Choose how you grow with AdVantage
+              </h2>
+
+              <p class="section-subtitle">
+                These plans are part of the UI demo. They show how campaign
+                workspaces could scale based on campaign volume, reusable
+                assets, and collaboration needs.
+              </p>
+            </header>
+
+            <div
+              class="pricing-grid"
+              role="group"
+              aria-label="AdVantage pricing plans"
+            >
+              <article class="pricing-card dark-card-background">
+                <p class="pricing-card__label">Starter</p>
+
+                <p class="pricing-card__price">$0<span>/mo</span></p>
+
+                <p class="pricing-card__note">
+                  Test ideas and get comfortable with the workspace.
+                </p>
+
+                <ul class="pricing-card__list">
+                  <li>Single campaign workspace</li>
+                  <li>Landing, newsletter, and banner builders</li>
+                  <li>Local analytics snapshot</li>
+                  <li>Perfect for learning the platform</li>
+                </ul>
+              </article>
+
+              <article
+                class="pricing-card dark-card-background pricing-card--featured"
+              >
+                <span class="pricing-card__badge">Most popular</span>
+
+                <p class="pricing-card__label">Growth</p>
+
+                <p class="pricing-card__price">$19<span>/mo</span></p>
+
+                <p class="pricing-card__note">
+                  Ideal for creators and small teams running campaigns
+                  regularly.
+                </p>
+
+                <ul class="pricing-card__list">
+                  <li>Multiple campaigns per user</li>
+                  <li>Saved templates and reusable layouts</li>
+                  <li>Deeper performance summaries</li>
+                  <li>Better structure for long-term use</li>
+                </ul>
+              </article>
+
+              <article class="pricing-card dark-card-background">
+                <p class="pricing-card__label">Agency</p>
+
+                <p class="pricing-card__price">$49<span>/mo</span></p>
+
+                <p class="pricing-card__note">
+                  For managing many brands, clients, or campaign workspaces.
+                </p>
+
+                <ul class="pricing-card__list">
+                  <li>Separated workspaces per client</li>
+                  <li>High-level overview across campaigns</li>
+                  <li>Priority roadmap feedback</li>
+                  <li>Designed for collaboration</li>
+                </ul>
+              </article>
+            </div>
+          </section>
+
+          <!-- ========== DEMO DATA SECTION ========== -->
+          <section
+            class="pricing-demo-note fade-section"
+            aria-labelledby="demo-data-title"
+          >
+            <div class="pricing-demo-note__card">
+              <div>
+                <h2 class="pricing-demo-note__title" id="demo-data-title">
+                  How does this demo handle data?
+                </h2>
+
+                <p class="pricing-demo-note__text">
+                  All data in this AdVantage demo is stored locally in your
+                  browser using
+                  <strong>localStorage</strong> and
+                  <strong>sessionStorage</strong>. There is no backend, no
+                  billing, and no external payment API - just a frontend
+                  prototype built like a real SaaS interface.
+                </p>
+              </div>
+
+              <div
+                class="pricing-demo-note__tags"
+                role="group"
+                aria-label="Demo data notes"
+              >
+                <span class="pricing-pill pricing-pill--dark">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="./assets/icons/icons.svg#bx-lock-alt"></use>
+                  </svg>
+                  Local only
+                </span>
+
+                <span class="pricing-pill pricing-pill--dark">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="./assets/icons/icons.svg#bx-brain"></use>
+                  </svg>
+                  Designed like production
+                </span>
+              </div>
+            </div>
+          </section>
+
+          <!-- ========== FINAL CTA SECTION ========== -->
+          <section
+            class="pricing-cta fade-section dark-card-background"
+            aria-labelledby="pricing-cta-title"
+          >
+            <div class="pricing-cta__content">
+              <div>
+                <h2 class="pricing-cta__title" id="pricing-cta-title">
+                  Ready to try the campaign workspace?
+                </h2>
+
+                <p>
+                  Create a local demo account, build your first campaign, and
+                  explore how pricing could scale with a real SaaS workflow.
+                </p>
+              </div>
+
+              <div class="pricing-cta__actions">
+                <a
+                  class="btn btn-primary"
+                  href="./login.html?mode=signup"
+                  data-pricing-primary-cta
+                >
+                  Get started
+                </a>
+
+                <a
+                  class="btn btn-secondary dark-btn-secondary"
+                  href="./services.html"
+                  >Explore services</a
+                >
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <!-- ========== FOOTER ========== -->
+      <footer id="footer"></footer>
+    </div>
+  </body>
+</html>

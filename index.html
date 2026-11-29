@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    AdVantage: home page (portfolio demo).
+    Sections: Opening Loader, Header, Hero and Showcase, Templates, Features, Workspace, Workflow, Call to Action, Footer.
+  -->
+
+  <head>
+    <!-- Basic Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="AdVantage is a campaign workspace demo: build a landing page, a newsletter, and a banner together, preview them, and export the campaign as HTML. Built with HTML, CSS, and vanilla JavaScript."
+    />
+    <meta name="author" content="NM Dev · Nitzan Mizrachi" />
+    <meta name="theme-color" content="#176d61" />
+    <meta name="color-scheme" content="light dark" />
+
+    <title>AdVantage | Campaigns in One Place</title>
+
+    <link rel="icon" href="./assets/icons/favicon.ico" type="image/x-icon" />
+    <link rel="canonical" href="https://nitzanm23.github.io/advantage/" />
+
+    <!-- Home screen install (Android, iOS) -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+
+    <!-- Social sharing preview (LinkedIn, Slack, WhatsApp, X); these require absolute URLs -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AdVantage" />
+    <meta property="og:title" content="AdVantage | Campaigns in One Place" />
+    <meta
+      property="og:description"
+      content="AdVantage is a campaign workspace demo: build a landing page, a newsletter, and a banner together, preview them, and export the campaign as HTML. Built with HTML, CSS, and vanilla JavaScript."
+    />
+    <meta property="og:url" content="https://nitzanm23.github.io/advantage/" />
+    <meta
+      property="og:image"
+      content="https://nitzanm23.github.io/advantage/assets/images/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="AdVantage home page on desktop and phone, next to the project name and description"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Self-hosted fonts -->
+    <link rel="stylesheet" href="./vendor/fonts/fonts.css" />
+
+    <!-- Project styles -->
+    <link rel="stylesheet" href="./styles/base/tokens.css" />
+    <link rel="stylesheet" href="./styles/base/reset.css" />
+    <link rel="stylesheet" href="./styles/base/base.css" />
+    <link rel="stylesheet" href="./styles/base/layout.css" />
+    <link rel="stylesheet" href="./styles/components/page-loader.css" />
+    <link rel="stylesheet" href="./styles/components/navbar.css" />
+    <link rel="stylesheet" href="./styles/components/footer.css" />
+    <link rel="stylesheet" href="./styles/pages/index.css" />
+    <link rel="stylesheet" href="./styles/shared/workspace.css" />
+    <link rel="stylesheet" href="./styles/shared/product.css" />
+    <link rel="stylesheet" href="./styles/shared/studio.css" />
+
+    <!-- Project scripts -->
+    <script type="module" src="./scripts/pages/index.js"></script>
+    <script type="module" src="./scripts/pages/studio-home.js"></script>
+    <script type="module" src="./scripts/components/product-shell.js"></script>
+  </head>
+
+  <body class="is-loading" aria-busy="true">
+    <!-- ========== PAGE LOADER ========== -->
+    <div
+      id="page-loader-overlay"
+      role="status"
+      aria-live="polite"
+      aria-label="Loading AdVantage"
+    >
+      <div id="page-loader" class="drop-black-shadow">
+        <img
+          src="./assets/logos/logo.svg"
+          width="389"
+          height="121"
+          alt="AdVantage Logo"
+          draggable="false"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+
+    <div id="app-root" class="app-root" inert>
+      <!-- ========== HEADER ========== -->
+      <header class="site-header">
+        <nav id="navbar" aria-label="Primary navigation"></nav>
+      </header>
+
+      <!-- ========== MAIN CONTENT ========== -->
+      <main class="page-wrapper home-page page-enter">
+        <section class="content layout-container" aria-labelledby="home-title">
+          <header class="studio-hero" aria-labelledby="home-title">
+            <div class="studio-hero__copy">
+              <p class="studio-kicker">THE CAMPAIGN STUDIO</p>
+              <h1 id="home-title">
+                Good ideas.<br /><em>Beautifully</em><br />connected.
+              </h1>
+              <p class="studio-hero__description" data-home-subtitle>
+                One idea. A landing page, an email, a banner. Build them
+                together, make them yours.
+              </p>
+              <div class="studio-hero__actions">
+                <a class="btn btn-primary" href="./templates.html"
+                  >Find your starting point</a
+                ><a
+                  class="studio-text-link"
+                  href="./login.html"
+                  data-primary-home-cta
+                  >Explore the workspace</a
+                >
+              </div>
+              <p class="studio-hero__note">
+                <span aria-hidden="true">✳</span> A creative workspace. No
+                installation. All yours.
+              </p>
+            </div>
+            <div class="studio-hero__demo">
+              <div class="studio-showcase" data-showcase>
+                <div class="studio-showcase__bar">
+                  <span class="studio-window-dots" aria-hidden="true"
+                    ><i></i><i></i><i></i></span
+                  ><span>AdVantage / Campaign studio</span
+                  ><span class="studio-live-label">Live sample</span>
+                </div>
+                <div class="studio-showcase__tools">
+                  <div
+                    class="studio-tabs"
+                    role="tablist"
+                    aria-label="Asset preview"
+                  >
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-controls="showcase-panel"
+                      data-asset-type="landingPages"
+                    >
+                      Landing page
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-controls="showcase-panel"
+                      data-asset-type="newsletters"
+                    >
+                      Newsletter
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-controls="showcase-panel"
+                      data-asset-type="banners"
+                    >
+                      Banner
+                    </button>
+                  </div>
+                </div>
+                <div
+                  class="studio-showcase__stage"
+                  id="showcase-panel"
+                  role="tabpanel"
+                  aria-label="Selected campaign asset preview"
+                  data-showcase-stage
+                ></div>
+                <div class="studio-showcase__footer">
+                  <label
+                    >Campaign style
+                    <select aria-label="Campaign style"></select></label
+                  ><span data-showcase-status role="status"></span>
+                </div>
+              </div>
+              <div class="studio-hero__caption">
+                <span class="studio-caption-mark" aria-hidden="true">✦</span
+                ><span>One campaign. Three connected expressions.</span>
+              </div>
+            </div>
+          </header>
+          <section
+            class="studio-template-section"
+            aria-labelledby="studio-templates-title"
+          >
+            <div class="studio-section-heading">
+              <div>
+                <p class="studio-kicker">A HEAD START, WITH CHARACTER</p>
+                <h2 id="studio-templates-title">
+                  Start somewhere <em>good.</em>
+                </h2>
+              </div>
+              <a class="studio-text-link" href="./templates.html"
+                >Explore the templates</a
+              >
+            </div>
+            <div class="template-grid" data-template-gallery></div>
+          </section>
+          <!-- ========== FEATURES SECTION ========== -->
+          <section
+            class="home-section fade-section"
+            aria-labelledby="features-title"
+          >
+            <h2 class="section-title" id="features-title">
+              A little less friction.<br />A lot more possibility.
+            </h2>
+
+            <p class="section-intro">
+              AdVantage gives creators, startups, and marketing teams a
+              structured way to ship campaigns without losing visibility,
+              consistency, or control.
+            </p>
+
+            <div class="home-features-grid">
+              <article class="home-feature-card dark-card-background">
+                <div class="home-feature-card__icon">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="./assets/icons/icons.svg#bx-layout"></use>
+                  </svg>
+                </div>
+
+                <h3>Everything organized</h3>
+
+                <p>
+                  Keep every landing page, newsletter, and banner grouped under
+                  the campaign they belong to.
+                </p>
+
+                <ul class="home-feature-card__list">
+                  <li>Single view of campaign assets</li>
+                  <li>Clear dates and status tracking</li>
+                  <li>Simple campaign navigation</li>
+                </ul>
+              </article>
+
+              <article class="home-feature-card dark-card-background">
+                <div class="home-feature-card__icon">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="./assets/icons/icons.svg#bx-bolt-circle"></use>
+                  </svg>
+                </div>
+
+                <h3>Build faster</h3>
+
+                <p>
+                  Create assets, preview changes, and publish campaign materials
+                  without complex tooling.
+                </p>
+
+                <ul class="home-feature-card__list">
+                  <li>Fast asset creation flow</li>
+                  <li>Live previews for every asset</li>
+                  <li>Reusable campaign structure</li>
+                </ul>
+              </article>
+
+              <article class="home-feature-card dark-card-background">
+                <div class="home-feature-card__icon">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use
+                      href="./assets/icons/icons.svg#bx-shield-quarter"
+                    ></use>
+                  </svg>
+                </div>
+
+                <h3>Built like a product</h3>
+
+                <p>
+                  Designed with clean architecture, predictable data, and
+                  maintainable workflows.
+                </p>
+
+                <ul class="home-feature-card__list">
+                  <li>Local-first demo workspace</li>
+                  <li>Local demo accounts</li>
+                  <li>Scalable asset model</li>
+                </ul>
+              </article>
+            </div>
+          </section>
+
+          <!-- ========== WORKSPACE SECTION ========== -->
+          <section
+            class="home-section home-workspace fade-section"
+            aria-labelledby="workspace-title"
+          >
+            <div class="home-workspace__grid">
+              <div class="home-workspace__text">
+                <h2 class="section-title" id="workspace-title">
+                  One workspace. Three core asset types.
+                </h2>
+
+                <p class="section-intro">
+                  Each campaign can contain landing pages, newsletters, and
+                  banners - all connected to the same campaign workflow.
+                </p>
+
+                <div
+                  class="home-workspace__chips"
+                  role="group"
+                  aria-label="Supported asset types"
+                >
+                  <span class="home-chip home-chip--green">
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="./assets/icons/icons.svg#bx-window-alt"></use>
+                    </svg>
+                    Landing pages
+                  </span>
+
+                  <span class="home-chip home-chip--blue">
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="./assets/icons/icons.svg#bx-envelope"></use>
+                    </svg>
+                    Newsletters
+                  </span>
+
+                  <span class="home-chip home-chip--orange">
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="./assets/icons/icons.svg#bx-image-alt"></use>
+                    </svg>
+                    Banners
+                  </span>
+                </div>
+
+                <ul class="home-workspace__bullets">
+                  <li>Attach multiple assets to a single campaign.</li>
+                  <li>Jump directly into any editor from the campaign page.</li>
+                  <li>
+                    Keep draft and published states visible and controlled.
+                  </li>
+                </ul>
+
+                <a
+                  class="btn btn-secondary dark-btn-secondary"
+                  href="./services.html"
+                  >Explore the tools</a
+                >
+              </div>
+
+              <div class="home-workspace__visual">
+                <article class="workspace-card dark-card-background">
+                  <header class="workspace-card__header">
+                    <h3>Campaign overview</h3>
+                    <span class="workspace-status workspace-status--active">
+                      Active · Running
+                    </span>
+                  </header>
+
+                  <div class="workspace-card__body">
+                    <div class="workspace-row">
+                      <span class="workspace-label">Landing pages</span>
+                      <span class="workspace-value">3 linked</span>
+                    </div>
+
+                    <div class="workspace-row">
+                      <span class="workspace-label">Newsletters</span>
+                      <span class="workspace-value">2 scheduled</span>
+                    </div>
+
+                    <div class="workspace-row">
+                      <span class="workspace-label">Banners</span>
+                      <span class="workspace-value">5 variations</span>
+                    </div>
+
+                    <div class="workspace-divider"></div>
+
+                    <div class="workspace-tags">
+                      <span class="tag">Draft &amp; publish states</span>
+                      <span class="tag">Single source of truth</span>
+                      <span class="tag">Reusable assets</span>
+                    </div>
+                  </div>
+
+                  <footer class="workspace-card__footer">
+                    <a
+                      class="btn btn-primary btn-sm"
+                      href="./dashboard.html"
+                      data-dashboard-link
+                    >
+                      Go to dashboard
+                    </a>
+                  </footer>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- ========== WORKFLOW SECTION ========== -->
+          <section
+            class="home-section home-how fade-section"
+            id="how-it-works"
+            aria-labelledby="workflow-title"
+          >
+            <h2 class="section-title" id="workflow-title">
+              How AdVantage fits into your work
+            </h2>
+
+            <p class="section-intro">
+              AdVantage keeps the campaign workflow simple: create the campaign,
+              connect assets, design content, and publish when ready.
+            </p>
+
+            <ol class="how-steps">
+              <li class="how-step dark-card-background">
+                <div class="how-step__badge">Step 1</div>
+                <h3>Create your campaign</h3>
+                <p>
+                  Define the campaign name, dates, description, and initial
+                  status.
+                </p>
+              </li>
+
+              <li class="how-step dark-card-background">
+                <div class="how-step__badge">Step 2</div>
+                <h3>Connect your assets</h3>
+                <p>
+                  Add landing pages, newsletters, and banners under the same
+                  campaign.
+                </p>
+              </li>
+
+              <li class="how-step dark-card-background">
+                <div class="how-step__badge">Step 3</div>
+                <h3>Design and preview</h3>
+                <p>
+                  Edit content visually, review previews, and keep everything
+                  organized.
+                </p>
+              </li>
+
+              <li class="how-step dark-card-background">
+                <div class="how-step__badge">Step 4</div>
+                <h3>Review and export</h3>
+                <p>
+                  Review your saved assets, then download your campaign as
+                  standalone HTML.
+                </p>
+              </li>
+            </ol>
+          </section>
+
+          <!-- ========== FINAL CTA SECTION ========== -->
+          <section
+            class="home-cta fade-section"
+            aria-labelledby="final-cta-title"
+          >
+            <div class="home-cta__content">
+              <div>
+                <h2 class="home-cta__title" id="final-cta-title">
+                  Ready to give your campaigns a real home?
+                </h2>
+
+                <p>
+                  Start by creating your first campaign. You can experiment
+                  safely, save drafts, publish assets, and keep every campaign
+                  component in one place.
+                </p>
+              </div>
+
+              <div class="home-cta__actions">
+                <a
+                  class="btn btn-primary home-hero__btn"
+                  href="./login.html?mode=signup"
+                  data-secondary-home-cta
+                >
+                  Sign in to AdVantage
+                </a>
+
+                <a
+                  class="btn btn-secondary home-hero__ghost-btn dark-btn-secondary"
+                  href="./about.html"
+                >
+                  About AdVantage
+                </a>
+              </div>
+            </div>
+
+            <p class="home-cta__hint">
+              Built with modern web standards, clean architecture, and a real
+              campaign workflow.
+            </p>
+          </section>
+        </section>
+      </main>
+
+      <!-- ========== FOOTER ========== -->
+      <footer id="footer"></footer>
+    </div>
+  </body>
+</html>

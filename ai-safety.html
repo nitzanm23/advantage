@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    AdVantage: AI safety page, a product concept (portfolio demo).
+    Sections: Header, Hero, Diagram, Principles, Concept Uses, Limitations, Feedback, Footer.
+  -->
+
+  <head>
+    <!-- Basic Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Learn how AdVantage approaches responsible AI, including transparency, privacy, human oversight, safe usage, known limitations, and feedback reporting."
+    />
+    <meta name="author" content="NM Dev · Nitzan Mizrachi" />
+    <meta name="theme-color" content="#176d61" />
+    <meta name="color-scheme" content="light dark" />
+
+    <title>AI Safety | AdVantage</title>
+
+    <link rel="icon" href="./assets/icons/favicon.ico" type="image/x-icon" />
+    <link
+      rel="canonical"
+      href="https://nitzanm23.github.io/advantage/ai-safety.html"
+    />
+
+    <!-- Home screen install (Android, iOS) -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+
+    <!-- Social sharing preview (LinkedIn, Slack, WhatsApp, X); these require absolute URLs -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AdVantage" />
+    <meta property="og:title" content="AI Safety | AdVantage" />
+    <meta
+      property="og:description"
+      content="Learn how AdVantage approaches responsible AI, including transparency, privacy, human oversight, safe usage, known limitations, and feedback reporting."
+    />
+    <meta
+      property="og:url"
+      content="https://nitzanm23.github.io/advantage/ai-safety.html"
+    />
+    <meta
+      property="og:image"
+      content="https://nitzanm23.github.io/advantage/assets/images/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="AdVantage home page on desktop and phone, next to the project name and description"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Self-hosted fonts -->
+    <link rel="stylesheet" href="./vendor/fonts/fonts.css" />
+
+    <!-- Project styles -->
+    <link rel="stylesheet" href="./styles/base/tokens.css" />
+    <link rel="stylesheet" href="./styles/base/reset.css" />
+    <link rel="stylesheet" href="./styles/base/base.css" />
+    <link rel="stylesheet" href="./styles/base/layout.css" />
+    <link rel="stylesheet" href="./styles/components/navbar.css" />
+    <link rel="stylesheet" href="./styles/components/footer.css" />
+    <link rel="stylesheet" href="./styles/pages/ai-safety.css" />
+    <link rel="stylesheet" href="./styles/shared/workspace.css" />
+    <link rel="stylesheet" href="./styles/shared/product.css" />
+    <link rel="stylesheet" href="./styles/shared/studio.css" />
+
+    <!-- Project scripts -->
+    <script type="module" src="./scripts/pages/ai-safety.js"></script>
+    <script type="module" src="./scripts/components/product-shell.js"></script>
+  </head>
+
+  <body>
+    <div id="app-root" class="app-root">
+      <!-- ========== HEADER ========== -->
+      <header class="site-header">
+        <nav id="navbar" aria-label="Primary navigation"></nav>
+      </header>
+
+      <!-- ========== MAIN CONTENT ========== -->
+      <main class="page-wrapper ai-safety-page page-enter">
+        <section
+          class="content layout-container"
+          aria-labelledby="ai-safety-title"
+        >
+          <!-- ========== HERO SECTION ========== -->
+          <header
+            class="ai-hero fade-section"
+            aria-labelledby="ai-safety-title"
+          >
+            <p class="ai-hero__eyebrow dark-eyebrow">A product concept</p>
+
+            <h1 class="ai-hero__title" id="ai-safety-title">
+              Responsible &amp; Safe AI at AdVantage
+            </h1>
+
+            <p class="ai-hero__subtitle">
+              A product concept: how AdVantage would design AI features to be
+              transparent, assistive, and reviewable. The demo itself has no AI
+              features.
+            </p>
+
+            <p class="ai-hero__user-line" id="ai-user-line"></p>
+          </header>
+
+          <!-- ========== DIAGRAM SECTION ========== -->
+          <section
+            class="ai-diagram-section fade-section"
+            aria-label="Responsible AI architecture"
+          >
+            <div class="ai-diagram-card">
+              <img
+                src="./assets/images/ai-safety-diagram.webp"
+                width="1024"
+                height="1536"
+                alt="Responsible AI architecture diagram"
+                loading="eager"
+                fetchpriority="high"
+                class="ai-diagram-card__image"
+                draggable="false"
+              />
+            </div>
+          </section>
+
+          <!-- ========== PRINCIPLES SECTION ========== -->
+          <section
+            class="ai-section fade-section"
+            aria-labelledby="ai-principles-title"
+          >
+            <header class="ai-section__header">
+              <h2 class="section-title" id="ai-principles-title">
+                Our Core AI Safety Principles
+              </h2>
+
+              <p class="section-subtitle">
+                In this concept, AI is an assistant, not an autonomous
+                decision-maker.
+              </p>
+            </header>
+
+            <div class="ai-principles-grid">
+              <article class="ai-principle-card dark-card-background">
+                <div class="ai-principle-card__icon">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="./assets/icons/icons.svg#bxs-check-shield"></use>
+                  </svg>
+                </div>
+
+                <h3>Transparency</h3>
+
+                <p>
+                  Users should know when AI is involved, what it can do, and
+                  where human review is still required.
+                </p>
+              </article>
+
+              <article class="ai-principle-card dark-card-background">
+                <div class="ai-principle-card__icon">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="./assets/icons/icons.svg#bxs-bot"></use>
+                  </svg>
+                </div>
+
+                <h3>Reliability</h3>
+
+                <p>
+                  AI suggestions should be tested, bounded, and reviewed to
+                  reduce inaccurate or unsafe campaign outputs.
+                </p>
+              </article>
+
+              <article class="ai-principle-card dark-card-background">
+                <div class="ai-principle-card__icon">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="./assets/icons/icons.svg#bxs-lock"></use>
+                  </svg>
+                </div>
+
+                <h3>Privacy First</h3>
+
+                <p>
+                  Campaign content should be handled carefully and never reused
+                  in ways users do not expect or approve.
+                </p>
+              </article>
+
+              <article class="ai-principle-card dark-card-background">
+                <div class="ai-principle-card__icon">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="./assets/icons/icons.svg#bxs-no-entry"></use>
+                  </svg>
+                </div>
+
+                <h3>No Harmful Content</h3>
+
+                <p>
+                  Safety filters and review flows should prevent offensive,
+                  misleading, unethical, or risky content from being published.
+                </p>
+              </article>
+
+              <article class="ai-principle-card dark-card-background">
+                <div class="ai-principle-card__icon">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="./assets/icons/icons.svg#bxs-user-check"></use>
+                  </svg>
+                </div>
+
+                <h3>Human Oversight</h3>
+
+                <p>
+                  AI can assist with drafts and ideas, but final approval and
+                  accountability remain with the user.
+                </p>
+              </article>
+
+              <article class="ai-principle-card dark-card-background">
+                <div class="ai-principle-card__icon">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use
+                      href="./assets/icons/icons.svg#bxs-bar-chart-alt-2"
+                    ></use>
+                  </svg>
+                </div>
+
+                <h3>Continuous Monitoring</h3>
+
+                <p>
+                  AI behavior should be reviewed over time to improve quality,
+                  reliability, and safety boundaries.
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <!-- ========== AI USAGE SECTION ========== -->
+          <section
+            class="ai-section fade-section"
+            aria-labelledby="ai-usage-title"
+          >
+            <header class="ai-section__header">
+              <h2 class="section-title" id="ai-usage-title">
+                How AdVantage Could Use AI
+              </h2>
+
+              <p class="section-subtitle">
+                AI features are conceptual in this demo and are framed as
+                controlled assistance.
+              </p>
+            </header>
+
+            <ul class="ai-usage-list">
+              <li class="dark-card-background">
+                Content suggestions for newsletters and landing pages.
+              </li>
+              <li class="dark-card-background">
+                Grammar, clarity, and tone improvements for campaign text.
+              </li>
+              <li class="dark-card-background">
+                Brand-consistency suggestions across campaign assets.
+              </li>
+              <li class="dark-card-background">
+                Layout recommendations for landing pages, emails, and banners.
+              </li>
+              <li class="dark-card-background">
+                Fraud, spam, or policy-risk detection for generated content.
+              </li>
+            </ul>
+          </section>
+
+          <!-- ========== LIMITATIONS SECTION ========== -->
+          <section
+            class="ai-section fade-section"
+            aria-labelledby="ai-limitations-title"
+          >
+            <header class="ai-section__header">
+              <h2 class="section-title" id="ai-limitations-title">
+                AI Limitations &amp; Guarantees
+              </h2>
+
+              <p class="section-subtitle">
+                AI can improve speed, but it must remain bounded by clear
+                product rules.
+              </p>
+            </header>
+
+            <div class="ai-limitations-grid">
+              <article class="ai-limit-card dark-card-background">
+                <h3>AI Would Never:</h3>
+
+                <ul>
+                  <li>Publish campaign content automatically.</li>
+                  <li>Replace required human approval steps.</li>
+                  <li>Access private user data without permission.</li>
+                  <li>Intentionally generate harmful or misleading content.</li>
+                </ul>
+              </article>
+
+              <article class="ai-limit-card dark-card-background">
+                <h3>Known Limitations:</h3>
+
+                <ul>
+                  <li>AI may produce occasional inaccurate suggestions.</li>
+                  <li>AI cannot fully understand every campaign nuance.</li>
+                  <li>AI does not guarantee legal or regulatory compliance.</li>
+                  <li>Human review remains necessary before publishing.</li>
+                </ul>
+              </article>
+            </div>
+          </section>
+
+          <!-- ========== FEEDBACK SECTION ========== -->
+          <section
+            class="ai-feedback fade-section"
+            aria-labelledby="ai-feedback-title"
+          >
+            <div class="ai-feedback__content">
+              <div>
+                <h2 class="ai-feedback__title" id="ai-feedback-title">
+                  Feedback Keeps AI Safe
+                </h2>
+
+                <p>
+                  In a product with AI features, this is where users would
+                  report unexpected or unsafe behavior. AI safety improves
+                  through clear feedback, strong review workflows, and
+                  responsible iteration.
+                </p>
+              </div>
+
+              <a
+                class="btn btn-primary ai-feedback__button"
+                href="./contact.html"
+              >
+                Share feedback
+              </a>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <!-- ========== FOOTER ========== -->
+      <footer id="footer"></footer>
+    </div>
+  </body>
+</html>

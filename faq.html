@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    AdVantage: FAQ page (portfolio demo).
+    Sections: Header, Hero, Questions, Footer.
+  -->
+
+  <head>
+    <!-- Basic Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Frequently asked questions about the AdVantage demo, including login sessions, campaign storage, protected pages, local data, and future backend support."
+    />
+    <meta name="author" content="NM Dev · Nitzan Mizrachi" />
+    <meta name="theme-color" content="#176d61" />
+    <meta name="color-scheme" content="light dark" />
+
+    <title>FAQ | AdVantage</title>
+
+    <link rel="icon" href="./assets/icons/favicon.ico" type="image/x-icon" />
+    <link
+      rel="canonical"
+      href="https://nitzanm23.github.io/advantage/faq.html"
+    />
+
+    <!-- Home screen install (Android, iOS) -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+
+    <!-- Social sharing preview (LinkedIn, Slack, WhatsApp, X); these require absolute URLs -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AdVantage" />
+    <meta property="og:title" content="FAQ | AdVantage" />
+    <meta
+      property="og:description"
+      content="Frequently asked questions about the AdVantage demo, including login sessions, campaign storage, protected pages, local data, and future backend support."
+    />
+    <meta
+      property="og:url"
+      content="https://nitzanm23.github.io/advantage/faq.html"
+    />
+    <meta
+      property="og:image"
+      content="https://nitzanm23.github.io/advantage/assets/images/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="AdVantage home page on desktop and phone, next to the project name and description"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Self-hosted fonts -->
+    <link rel="stylesheet" href="./vendor/fonts/fonts.css" />
+
+    <!-- Project styles -->
+    <link rel="stylesheet" href="./styles/base/tokens.css" />
+    <link rel="stylesheet" href="./styles/base/reset.css" />
+    <link rel="stylesheet" href="./styles/base/base.css" />
+    <link rel="stylesheet" href="./styles/base/layout.css" />
+    <link rel="stylesheet" href="./styles/components/navbar.css" />
+    <link rel="stylesheet" href="./styles/components/footer.css" />
+    <link rel="stylesheet" href="./styles/pages/faq.css" />
+    <link rel="stylesheet" href="./styles/shared/workspace.css" />
+    <link rel="stylesheet" href="./styles/shared/product.css" />
+    <link rel="stylesheet" href="./styles/shared/studio.css" />
+
+    <!-- Project scripts -->
+    <script type="module" src="./scripts/pages/faq.js"></script>
+    <script type="module" src="./scripts/components/product-shell.js"></script>
+  </head>
+
+  <body>
+    <div id="app-root" class="app-root">
+      <!-- ========== HEADER ========== -->
+      <header class="site-header">
+        <nav id="navbar" aria-label="Primary navigation"></nav>
+      </header>
+
+      <!-- ========== MAIN CONTENT ========== -->
+      <main class="page-wrapper faq-page page-enter">
+        <section class="content layout-container" aria-labelledby="faq-title">
+          <!-- ========== HERO SECTION ========== -->
+          <header class="faq-hero fade-section" aria-labelledby="faq-title">
+            <div class="faq-hero__inner">
+              <div class="faq-hero__text">
+                <p class="faq-hero__eyebrow dark-eyebrow">Support</p>
+
+                <h1 class="faq-hero__title" id="faq-title">
+                  Frequently Asked Questions
+                </h1>
+
+                <p class="faq-hero__subtitle">
+                  Learn how this AdVantage demo behaves under the hood - from
+                  sessions and protected pages to local data storage and future
+                  backend compatibility.
+                </p>
+
+                <div
+                  class="faq-hero__pills"
+                  role="group"
+                  aria-label="FAQ highlights"
+                >
+                  <span class="faq-pill">
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="./assets/icons/icons.svg#bx-help-circle"></use>
+                    </svg>
+                    UI demo, no backend
+                  </span>
+
+                  <span class="faq-pill">
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="./assets/icons/icons.svg#bx-brain"></use>
+                    </svg>
+                    Built like a real SaaS
+                  </span>
+
+                  <span class="faq-pill">
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="./assets/icons/icons.svg#bx-lock-alt"></use>
+                    </svg>
+                    Local browser storage
+                  </span>
+                </div>
+              </div>
+
+              <div class="faq-hero__visual" aria-hidden="true">
+                <div class="faq-illustration">
+                  <div
+                    class="faq-illustration__bubble faq-illustration__bubble--one dark-card-background"
+                  >
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use
+                        href="./assets/icons/icons.svg#bx-message-dots"
+                      ></use>
+                    </svg>
+                  </div>
+
+                  <div
+                    class="faq-illustration__bubble faq-illustration__bubble--two dark-card-background"
+                  >
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use
+                        href="./assets/icons/icons.svg#bx-search-alt-2"
+                      ></use>
+                    </svg>
+                  </div>
+
+                  <article class="faq-illustration__card dark-card-background">
+                    <span class="faq-illustration__label">Help Center</span>
+
+                    <p class="faq-illustration__text">
+                      Answers about campaigns, sessions, storage, and prototype
+                      behavior.
+                    </p>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <!-- ========== FAQ SECTION ========== -->
+          <section
+            class="faq-section fade-section"
+            aria-labelledby="faq-section-title"
+          >
+            <header class="faq-section__header">
+              <h2 class="section-title" id="faq-section-title">
+                Questions about the AdVantage demo
+              </h2>
+
+              <p class="section-subtitle">
+                These answers describe how the current version of AdVantage
+                behaves in your browser.
+              </p>
+            </header>
+
+            <div class="faq-list" role="group" aria-label="Common questions">
+              <!-- ========== FAQ ITEM 1 ========== -->
+              <article class="faq-item dark-card-background">
+                <button
+                  class="faq-question"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="faq-answer-1"
+                  id="faq-question-1"
+                >
+                  <span>How does the login and session system work?</span>
+                </button>
+
+                <section
+                  class="faq-answer"
+                  id="faq-answer-1"
+                  aria-labelledby="faq-question-1"
+                >
+                  <p>
+                    When you log in, AdVantage stores a session in
+                    <strong>localStorage</strong> and
+                    <strong>sessionStorage</strong>, including your username and
+                    an expiration timestamp. On protected pages, the auth guard
+                    checks the session and redirects unauthenticated users to
+                    the login page.
+                  </p>
+                </section>
+              </article>
+
+              <!-- ========== FAQ ITEM 2 ========== -->
+              <article class="faq-item dark-card-background">
+                <button
+                  class="faq-question"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="faq-answer-2"
+                  id="faq-question-2"
+                >
+                  <span>Where are my campaigns and assets stored?</span>
+                </button>
+
+                <section
+                  class="faq-answer"
+                  id="faq-answer-2"
+                  aria-labelledby="faq-question-2"
+                >
+                  <p>
+                    In this demo, all users and campaigns - including landing
+                    pages, newsletters, and banners - are stored in
+                    <strong>localStorage</strong>. Each user has a separate
+                    campaign collection with separate arrays for each asset
+                    type.
+                  </p>
+                </section>
+              </article>
+
+              <!-- ========== FAQ ITEM 3 ========== -->
+              <article class="faq-item dark-card-background">
+                <button
+                  class="faq-question"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="faq-answer-3"
+                  id="faq-question-3"
+                >
+                  <span
+                    >Is any data sent to a real backend or external
+                    server?</span
+                  >
+                </button>
+
+                <section
+                  class="faq-answer"
+                  id="faq-answer-3"
+                  aria-labelledby="faq-question-3"
+                >
+                  <p>
+                    No. This version of AdVantage is a front-end demo. Login,
+                    registration, campaign updates, editor changes, and previews
+                    are simulated in the browser. No real network requests or
+                    external API calls are made.
+                  </p>
+                </section>
+              </article>
+
+              <!-- ========== FAQ ITEM 4 ========== -->
+              <article class="faq-item dark-card-background">
+                <button
+                  class="faq-question"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="faq-answer-4"
+                  id="faq-question-4"
+                >
+                  <span
+                    >Why do some pages require login while others do not?</span
+                  >
+                </button>
+
+                <section
+                  class="faq-answer"
+                  id="faq-answer-4"
+                  aria-labelledby="faq-question-4"
+                >
+                  <p>
+                    Pages that behave like an internal workspace - such as the
+                    dashboard, campaigns, campaign detail pages, editors, and
+                    previews - require a valid session. Public marketing pages
+                    like Pricing, About, Services, Contact, and FAQ remain
+                    accessible without logging in, similar to real SaaS
+                    products.
+                  </p>
+                </section>
+              </article>
+
+              <!-- ========== FAQ ITEM 5 ========== -->
+              <article class="faq-item dark-card-background">
+                <button
+                  class="faq-question"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="faq-answer-5"
+                  id="faq-question-5"
+                >
+                  <span>What happens if I clear my browser storage?</span>
+                </button>
+
+                <section
+                  class="faq-answer"
+                  id="faq-answer-5"
+                  aria-labelledby="faq-question-5"
+                >
+                  <p>
+                    If you clear your browser storage, AdVantage forgets all
+                    users, sessions, campaigns, and assets because the demo is
+                    local-first. This effectively resets the system to a fresh
+                    state, which is useful for testing.
+                  </p>
+                </section>
+              </article>
+
+              <!-- ========== FAQ ITEM 6 ========== -->
+              <article class="faq-item dark-card-background">
+                <button
+                  class="faq-question"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="faq-answer-6"
+                  id="faq-question-6"
+                >
+                  <span
+                    >Can this front-end later connect to a real backend?</span
+                  >
+                </button>
+
+                <section
+                  class="faq-answer"
+                  id="faq-answer-6"
+                  aria-labelledby="faq-question-6"
+                >
+                  <p>
+                    Yes. The current structure separates configuration, shared
+                    utilities, authentication, route guarding, page controllers,
+                    and asset workflows. This makes it easier to replace browser
+                    storage with a backend API later while keeping most UI logic
+                    stable.
+                  </p>
+                </section>
+              </article>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <!-- ========== FOOTER ========== -->
+      <footer id="footer"></footer>
+    </div>
+  </body>
+</html>

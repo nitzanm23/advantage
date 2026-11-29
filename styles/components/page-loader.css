@@ -1,0 +1,108 @@
+/**
+ * AdVantage: opening loader.
+ *
+ * The logo overlay and the reveal of the app once the page is ready.
+ */
+
+/* ========== PAGE STATE ========== */
+body.is-loading {
+  overflow: hidden;
+  background: var(--gradient-primary);
+}
+
+body.is-loaded {
+  min-height: 100dvh;
+  background: var(--gradient-app-background);
+}
+
+/* ========== PAGE LOADER ========== */
+#page-loader-overlay,
+.page-loader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-layer-loader);
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  background: var(--gradient-primary);
+  opacity: 1;
+  visibility: visible;
+  will-change: opacity, visibility;
+  transition:
+    opacity var(--transition-slow),
+    visibility var(--transition-slow);
+}
+
+body.is-loaded #page-loader-overlay,
+body.is-loaded .page-loader-overlay {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#page-loader,
+.page-loader {
+  display: grid;
+  place-items: center;
+  width: clamp(200px, 60vw, 420px);
+  animation: loader-enter 0.65s ease-out both;
+}
+
+#page-loader img,
+.page-loader__logo {
+  width: clamp(140px, 35vw, 280px);
+  height: auto;
+}
+
+/* ========== APP REVEAL ========== */
+#app-root,
+.app-root {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  will-change: opacity, visibility, transform;
+  transition:
+    opacity var(--transition-slow),
+    visibility var(--transition-slow),
+    transform var(--transition-slow);
+}
+
+body.is-loaded #app-root,
+body.is-loaded .app-root {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* ========== NO JAVASCRIPT FALLBACK ========== */
+body:not(.is-loading):not(.is-loaded) #app-root,
+body:not(.is-loading):not(.is-loaded) .app-root {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+/* ========== ANIMATIONS ========== */
+@keyframes loader-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ========== REDUCED MOTION ========== */
+@media (prefers-reduced-motion: reduce) {
+  #page-loader,
+  .page-loader,
+  #app-root,
+  .app-root {
+    transform: none;
+    animation: none;
+    transition: none;
+  }
+}

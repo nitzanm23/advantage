@@ -1,0 +1,40 @@
+/**
+ * AdVantage: page not found.
+ *
+ * A centered message with the editorial heading style of the home page.
+ */
+
+.not-found-page {
+  display: grid;
+  min-height: 70vh;
+  place-items: center;
+  padding-top: calc(var(--layout-navbar-height-desktop) + var(--space-3xl));
+}
+
+.not-found {
+  max-width: 720px;
+  text-align: center;
+}
+
+.not-found h1 {
+  margin-block: var(--space-sm) var(--space-md);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.05;
+}
+
+.not-found h1 em {
+  color: var(--color-primary);
+}
+
+.not-found__text {
+  color: var(--color-text-secondary);
+}
+
+.not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-xl);
+}

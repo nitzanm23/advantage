@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    AdVantage: help center (portfolio demo).
+    Sections: Header, Hero Search, Categories, Questions, Support Call to Action, Footer.
+  -->
+
+  <head>
+    <!-- Basic Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Explore the AdVantage Help Center for onboarding guidance, workspace tutorials, campaign help, troubleshooting, AI assistance explanations, and common questions."
+    />
+    <meta name="author" content="NM Dev · Nitzan Mizrachi" />
+    <meta name="theme-color" content="#176d61" />
+    <meta name="color-scheme" content="light dark" />
+
+    <title>Help Center | AdVantage</title>
+
+    <link rel="icon" href="./assets/icons/favicon.ico" type="image/x-icon" />
+    <link
+      rel="canonical"
+      href="https://nitzanm23.github.io/advantage/help-center.html"
+    />
+
+    <!-- Home screen install (Android, iOS) -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+
+    <!-- Social sharing preview (LinkedIn, Slack, WhatsApp, X); these require absolute URLs -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AdVantage" />
+    <meta property="og:title" content="Help Center | AdVantage" />
+    <meta
+      property="og:description"
+      content="Explore the AdVantage Help Center for onboarding guidance, workspace tutorials, campaign help, troubleshooting, AI assistance explanations, and common questions."
+    />
+    <meta
+      property="og:url"
+      content="https://nitzanm23.github.io/advantage/help-center.html"
+    />
+    <meta
+      property="og:image"
+      content="https://nitzanm23.github.io/advantage/assets/images/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="AdVantage home page on desktop and phone, next to the project name and description"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Self-hosted fonts -->
+    <link rel="stylesheet" href="./vendor/fonts/fonts.css" />
+
+    <!-- Project styles -->
+    <link rel="stylesheet" href="./styles/base/tokens.css" />
+    <link rel="stylesheet" href="./styles/base/reset.css" />
+    <link rel="stylesheet" href="./styles/base/base.css" />
+    <link rel="stylesheet" href="./styles/base/layout.css" />
+    <link rel="stylesheet" href="./styles/components/navbar.css" />
+    <link rel="stylesheet" href="./styles/components/footer.css" />
+    <link rel="stylesheet" href="./styles/pages/help-center.css" />
+    <link rel="stylesheet" href="./styles/shared/workspace.css" />
+    <link rel="stylesheet" href="./styles/shared/product.css" />
+    <link rel="stylesheet" href="./styles/shared/studio.css" />
+
+    <!-- Project scripts -->
+    <script type="module" src="./scripts/pages/help-center.js"></script>
+    <script type="module" src="./scripts/components/product-shell.js"></script>
+  </head>
+
+  <body>
+    <div id="app-root" class="app-root">
+      <!-- ========== HEADER ========== -->
+      <header class="site-header">
+        <nav id="navbar" aria-label="Primary navigation"></nav>
+      </header>
+
+      <!-- ========== MAIN CONTENT ========== -->
+      <main class="page-wrapper help-center-page page-enter">
+        <section
+          class="content layout-container"
+          aria-labelledby="help-center-title"
+        >
+          <!-- ========== HERO SECTION ========== -->
+          <header
+            class="hc-hero fade-section"
+            aria-labelledby="help-center-title"
+          >
+            <div class="hc-hero__inner">
+              <div class="hc-hero__text">
+                <p class="hc-hero__eyebrow dark-eyebrow">Support</p>
+
+                <h1 class="hc-title" id="help-center-title">Help Center</h1>
+
+                <p class="hc-subtitle">
+                  Find onboarding guides, workspace explanations,
+                  troubleshooting help, AI guidance, and answers about how the
+                  AdVantage demo works internally.
+                </p>
+
+                <!-- ========== SEARCH ========== -->
+                <div class="hc-search">
+                  <svg
+                    class="icon hc-search-icon"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <use href="./assets/icons/icons.svg#bx-search"></use>
+                  </svg>
+
+                  <input
+                    type="search"
+                    id="hc-search-input"
+                    placeholder="Search for guides, features, questions, or workflows..."
+                    aria-label="Search Help Center"
+                    autocomplete="off"
+                  />
+                </div>
+
+                <!-- ========== QUICK LINKS ========== -->
+                <div class="hc-quick-links">
+                  <span class="hc-quick-links__label">Popular topics:</span>
+
+                  <button
+                    class="hc-chip"
+                    data-scroll-target="#hc-campaigns"
+                    type="button"
+                  >
+                    Campaigns
+                  </button>
+
+                  <button
+                    class="hc-chip"
+                    data-scroll-target="#hc-account"
+                    type="button"
+                  >
+                    Account
+                  </button>
+
+                  <button
+                    class="hc-chip"
+                    data-scroll-target="#hc-ai"
+                    type="button"
+                  >
+                    AI &amp; Safety
+                  </button>
+
+                  <button
+                    class="hc-chip"
+                    data-scroll-target="#hc-tech"
+                    type="button"
+                  >
+                    Technical
+                  </button>
+                </div>
+              </div>
+
+              <!-- ========== HERO VISUAL ========== -->
+              <div class="hc-hero__visual" aria-hidden="true">
+                <div class="hc-illustration">
+                  <div
+                    class="hc-illustration__orb hc-illustration__orb--one"
+                  ></div>
+                  <div
+                    class="hc-illustration__orb hc-illustration__orb--two"
+                  ></div>
+
+                  <article class="hc-illustration__card dark-card-background">
+                    <div class="hc-illustration__header">
+                      <span class="hc-illustration__badge">
+                        <svg class="icon" aria-hidden="true" focusable="false">
+                          <use
+                            href="./assets/icons/icons.svg#bx-help-circle"
+                          ></use>
+                        </svg>
+                        Support
+                      </span>
+                    </div>
+
+                    <div class="hc-illustration__rows">
+                      <span></span>
+                      <span></span>
+                      <span></span>
+                    </div>
+
+                    <div class="hc-illustration__message">
+                      Learn how campaigns, sessions, previews, and local data
+                      work inside the demo.
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <!-- ========== CATEGORIES SECTION ========== -->
+          <section
+            class="hc-categories fade-section"
+            aria-labelledby="help-categories-title"
+          >
+            <header class="hc-section-header">
+              <h2 class="section-title" id="help-categories-title">
+                Browse by category
+              </h2>
+
+              <p class="section-subtitle">
+                Explore the major systems and workflows inside the AdVantage
+                platform.
+              </p>
+            </header>
+
+            <div class="hc-category-grid">
+              <article
+                class="hc-category-card dark-card-background"
+                id="hc-campaigns"
+              >
+                <div class="hc-category-icon-wrapper">
+                  <svg
+                    class="icon hc-category-icon"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <use href="./assets/icons/icons.svg#bxs-megaphone"></use>
+                  </svg>
+                </div>
+
+                <h3>Campaigns &amp; Creation</h3>
+
+                <p>
+                  Learn how landing pages, newsletters, and banners connect
+                  inside one campaign workflow.
+                </p>
+
+                <ul>
+                  <li>Campaign creation flow</li>
+                  <li>Asset organization structure</li>
+                  <li>Preview and publish concepts</li>
+                </ul>
+              </article>
+
+              <article
+                class="hc-category-card dark-card-background"
+                id="hc-account"
+              >
+                <div class="hc-category-icon-wrapper">
+                  <svg
+                    class="icon hc-category-icon"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <use href="./assets/icons/icons.svg#bxs-user-detail"></use>
+                  </svg>
+                </div>
+
+                <h3>Account &amp; Workspace</h3>
+
+                <p>
+                  Understand authentication, sessions, protected routes, and
+                  user workspace logic.
+                </p>
+
+                <ul>
+                  <li>Registration and login</li>
+                  <li>Session expiration logic</li>
+                  <li>Workspace personalization</li>
+                </ul>
+              </article>
+
+              <article
+                class="hc-category-card dark-card-background"
+                id="hc-tech"
+              >
+                <div class="hc-category-icon-wrapper">
+                  <svg
+                    class="icon hc-category-icon"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <use href="./assets/icons/icons.svg#bxs-cog"></use>
+                  </svg>
+                </div>
+
+                <h3>Technical &amp; Troubleshooting</h3>
+
+                <p>
+                  Browser compatibility, local storage behavior, and debugging
+                  demo-related issues.
+                </p>
+
+                <ul>
+                  <li>Supported browser behavior</li>
+                  <li>Clearing local data</li>
+                  <li>Recovering from invalid sessions</li>
+                </ul>
+              </article>
+
+              <article class="hc-category-card dark-card-background" id="hc-ai">
+                <div class="hc-category-icon-wrapper">
+                  <svg
+                    class="icon hc-category-icon"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <use href="./assets/icons/icons.svg#bxs-bot"></use>
+                  </svg>
+                </div>
+
+                <h3>AI &amp; Safety</h3>
+
+                <p>
+                  Learn how AI assistance could integrate into a real SaaS
+                  workflow while keeping human review mandatory.
+                </p>
+
+                <ul>
+                  <li>AI-assisted content ideas</li>
+                  <li>Manual review workflow</li>
+                  <li>Safety and moderation concepts</li>
+                </ul>
+              </article>
+
+              <article class="hc-category-card dark-card-background">
+                <div class="hc-category-icon-wrapper">
+                  <svg
+                    class="icon hc-category-icon"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <use href="./assets/icons/icons.svg#bxs-lock-alt"></use>
+                  </svg>
+                </div>
+
+                <h3>Privacy &amp; Security</h3>
+
+                <p>
+                  Understand how demo data behaves locally and how production
+                  systems would differ.
+                </p>
+
+                <ul>
+                  <li>localStorage and sessionStorage</li>
+                  <li>No external backend requests</li>
+                  <li>Prototype-oriented architecture</li>
+                </ul>
+              </article>
+
+              <article class="hc-category-card dark-card-background">
+                <div class="hc-category-icon-wrapper">
+                  <svg
+                    class="icon hc-category-icon"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <use href="./assets/icons/icons.svg#bxs-credit-card"></use>
+                  </svg>
+                </div>
+
+                <h3>Plans &amp; Billing</h3>
+
+                <p>
+                  Explore conceptual pricing behavior and how SaaS plan logic
+                  could evolve later.
+                </p>
+
+                <ul>
+                  <li>Conceptual pricing tiers</li>
+                  <li>Workspace scaling ideas</li>
+                  <li>Future billing architecture</li>
+                </ul>
+              </article>
+            </div>
+
+            <p class="hc-empty-state" id="hc-empty-state" hidden>
+              No help categories matched your search. Try “campaigns”,
+              “account”, “storage”, or “AI”.
+            </p>
+          </section>
+
+          <!-- ========== FAQ MINI SECTION ========== -->
+          <section class="hc-faq fade-section" aria-labelledby="hc-faq-title">
+            <header class="hc-section-header">
+              <h2 class="section-title" id="hc-faq-title">Common questions</h2>
+
+              <p class="section-subtitle">
+                Quick answers to questions developers and users commonly ask
+                about the demo.
+              </p>
+            </header>
+
+            <div class="hc-accordion">
+              <article class="hc-accordion-item dark-card-background">
+                <button
+                  class="hc-accordion-header"
+                  type="button"
+                  aria-expanded="false"
+                >
+                  <span>How does authentication work in this demo?</span>
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="./assets/icons/icons.svg#bx-chevron-down"></use>
+                  </svg>
+                </button>
+
+                <div class="hc-accordion-body">
+                  <p>
+                    AdVantage stores demo users and sessions locally in the
+                    browser. Protected pages validate the active session before
+                    rendering workspace content.
+                  </p>
+                </div>
+              </article>
+
+              <article class="hc-accordion-item dark-card-background">
+                <button
+                  class="hc-accordion-header"
+                  type="button"
+                  aria-expanded="false"
+                >
+                  <span>Where are campaigns and assets stored?</span>
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="./assets/icons/icons.svg#bx-chevron-down"></use>
+                  </svg>
+                </button>
+
+                <div class="hc-accordion-body">
+                  <p>
+                    Campaigns, landing pages, newsletters, and banners are
+                    stored in localStorage as structured demo data collections.
+                  </p>
+                </div>
+              </article>
+
+              <article class="hc-accordion-item dark-card-background">
+                <button
+                  class="hc-accordion-header"
+                  type="button"
+                  aria-expanded="false"
+                >
+                  <span
+                    >Can this frontend later connect to a real backend?</span
+                  >
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="./assets/icons/icons.svg#bx-chevron-down"></use>
+                  </svg>
+                </button>
+
+                <div class="hc-accordion-body">
+                  <p>
+                    Yes. The project architecture separates configuration, auth
+                    logic, storage, routing, and page controllers to simplify
+                    future API integration.
+                  </p>
+                </div>
+              </article>
+
+              <article class="hc-accordion-item dark-card-background">
+                <button
+                  class="hc-accordion-header"
+                  type="button"
+                  aria-expanded="false"
+                >
+                  <span>Does AI automatically publish content?</span>
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="./assets/icons/icons.svg#bx-chevron-down"></use>
+                  </svg>
+                </button>
+
+                <div class="hc-accordion-body">
+                  <p>
+                    No. AI is conceptual and assistive only. Human review
+                    remains mandatory before any campaign or asset would be
+                    published in a real production environment.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ========== CONTACT CTA SECTION ========== -->
+          <section class="hc-contact-cta fade-section">
+            <div class="hc-contact-card">
+              <div class="hc-contact-text">
+                <h2 class="h2-text-gradient">Still need help?</h2>
+
+                <p>
+                  Reach out through the contact page and continue exploring how
+                  a real support workflow could behave inside AdVantage.
+                </p>
+              </div>
+
+              <a href="./contact.html" class="btn btn-primary">
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="./assets/icons/icons.svg#bx-message-dots"></use>
+                </svg>
+                Contact support
+              </a>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <!-- ========== FOOTER ========== -->
+      <footer id="footer"></footer>
+    </div>
+  </body>
+</html>

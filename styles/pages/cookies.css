@@ -1,0 +1,227 @@
+/**
+ * AdVantage: cookies page.
+ *
+ * Hero, storage explanation cards, and the clear-data control.
+ */
+
+/* ========== COOKIES PAGE ========== */
+.cookies-page {
+  padding: calc(var(--layout-navbar-height-desktop) + var(--space-xl)) 0
+    var(--space-xxl);
+}
+
+/* ========== HERO SECTION ========== */
+.cookies-hero {
+  max-width: 900px;
+  margin: 0 auto var(--space-xxl);
+  text-align: center;
+}
+
+.cookies-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  width: max-content;
+  margin-bottom: var(--space-sm);
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--color-primary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(10px);
+}
+
+.cookies-title {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: clamp(2.4rem, 6vw, 4.8rem);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  letter-spacing: -0.05em;
+  text-shadow: var(--text-shadow-soft);
+}
+
+.cookies-subtitle,
+.cookies-note {
+  max-width: 760px;
+  margin: var(--space-md) auto 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-relaxed);
+}
+
+.cookies-note {
+  margin-top: var(--space-sm);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.cookies-note strong {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* ========== CONTENT SECTIONS ========== */
+.cookies-section {
+  max-width: 900px;
+  margin: 0 auto var(--space-lg);
+  padding: var(--space-lg);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-xl);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.cookies-section:hover {
+  border-color: rgba(23, 109, 97, 0.22);
+  box-shadow: var(--shadow-md);
+}
+
+.cookies-section__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-sm);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-snug);
+}
+
+.cookies-section__title .icon {
+  color: var(--color-primary);
+  font-size: 1.45rem;
+}
+
+.cookies-section p,
+.cookies-section li {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+}
+
+.cookies-section p + p {
+  margin-top: var(--space-sm);
+}
+
+.cookies-section strong {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.cookies-section a {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.cookies-section a:hover {
+  color: var(--color-primary-dark);
+}
+
+/* ========== COOKIE TYPE GRID ========== */
+.cookie-type-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.cookie-card {
+  padding: var(--space-md);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: var(--radius-lg);
+  background: rgba(248, 250, 252, 0.92);
+  box-shadow: var(--shadow-xs);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.cookie-card:hover {
+  border-color: rgba(23, 109, 97, 0.22);
+  box-shadow: var(--shadow-md);
+}
+
+.cookie-card h3 {
+  margin-bottom: var(--space-xs);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* ========== CONTROLS ========== */
+.cookies-control-list {
+  display: grid;
+  gap: 0.4rem;
+  margin-block: var(--space-sm);
+  padding-left: 1.15rem;
+}
+
+.cookies-control-list li::marker {
+  color: var(--color-primary);
+}
+
+.cookies-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xxs);
+  margin-top: var(--space-md);
+  background: var(--color-danger);
+  color: var(--color-white);
+}
+
+.cookies-clear-btn:hover {
+  border-color: var(--color-danger);
+  background: var(--color-danger-soft);
+  color: var(--color-text-primary);
+  box-shadow: 0 6px 18px rgba(248, 113, 113, 0.35);
+}
+
+.cookies-clear-warning {
+  margin-top: var(--space-xs);
+  color: var(--color-danger) !important;
+  font-size: var(--font-size-xs) !important;
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+@media (max-width: 991.98px) {
+  .cookie-type-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .cookies-page {
+    padding-top: calc(var(--layout-navbar-height-mobile) + var(--space-lg));
+  }
+
+  .cookies-section {
+    padding: var(--space-md);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .cookies-title {
+    font-size: clamp(2.1rem, 13vw, 3.5rem);
+  }
+
+  .cookies-section {
+    margin-bottom: var(--space-md);
+  }
+
+  .cookies-section__title {
+    align-items: flex-start;
+  }
+}

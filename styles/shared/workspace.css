@@ -1,0 +1,153 @@
+/**
+ * AdVantage: workspace tools.
+ *
+ * The "Workspace tools" panel (backup, restore, export) and other shared workspace controls.
+ */
+
+.workspace-tools {
+  margin: 24px clamp(16px, 3vw, 40px);
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 18px;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.workspace-tools p {
+  margin: 8px 0;
+  max-width: 80ch;
+}
+
+.workspace-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.workspace-actions label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.workspace-actions button,
+.workspace-actions select,
+.workspace-upload {
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 9px;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font: inherit;
+}
+
+.workspace-actions button {
+  cursor: pointer;
+}
+
+.workspace-actions input {
+  max-width: 220px;
+}
+
+.workspace-feedback {
+  min-height: 1.5em;
+}
+
+.editor-save-state {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #e8f5ed;
+  color: #14532d;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.editor-save-state.is-dirty {
+  background: #fff3d0;
+  color: #713f12;
+}
+
+html[data-theme="dark"] .editor-save-state {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+}
+
+html[data-theme="dark"] .editor-save-state.is-dirty {
+  background: rgba(251, 191, 36, 0.16);
+  color: #fcd34d;
+}
+
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+.editor-form {
+  min-width: 0;
+}
+
+main {
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 600px) {
+  .workspace-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .workspace-actions > * {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .workspace-actions select {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ========== UPLOADED IMAGE ========== */
+.upload-chip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 6px 6px 6px 8px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 9px;
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.upload-chip__thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.upload-chip__remove {
+  margin-left: auto;
+  padding: 6px 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}

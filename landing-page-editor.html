@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    AdVantage: landing page editor for signed-in users (portfolio demo).
+    Sections: Header, Editor Header, Landing Page Form, Live Preview, Footer.
+  -->
+
+  <head>
+    <!-- Basic Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Create and customize professional campaign landing pages in AdVantage with hero content, services, testimonials, branding, banners, and publishing controls."
+    />
+    <meta name="author" content="NM Dev · Nitzan Mizrachi" />
+    <meta name="theme-color" content="#176d61" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Signed-in workspace page: keep it out of search results -->
+    <meta name="robots" content="noindex" />
+
+    <title>Landing Page Editor | AdVantage</title>
+
+    <link rel="icon" href="./assets/icons/favicon.ico" type="image/x-icon" />
+
+    <!-- Home screen install (Android, iOS) -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+
+    <!-- Self-hosted fonts -->
+    <link rel="stylesheet" href="./vendor/fonts/fonts.css" />
+
+    <!-- Project styles -->
+    <link rel="stylesheet" href="./styles/base/tokens.css" />
+    <link rel="stylesheet" href="./styles/base/reset.css" />
+    <link rel="stylesheet" href="./styles/base/base.css" />
+    <link rel="stylesheet" href="./styles/base/layout.css" />
+    <link rel="stylesheet" href="./styles/components/navbar.css" />
+    <link rel="stylesheet" href="./styles/components/footer.css" />
+    <link rel="stylesheet" href="./styles/shared/editor.css" />
+    <link rel="stylesheet" href="./styles/shared/workspace.css" />
+    <link rel="stylesheet" href="./styles/shared/product.css" />
+    <link rel="stylesheet" href="./styles/shared/studio.css" />
+
+    <!-- Project scripts -->
+    <script type="module" src="./scripts/pages/landing-page-editor.js"></script>
+    <script type="module" src="./scripts/components/product-shell.js"></script>
+  </head>
+
+  <body>
+    <!-- ========== HEADER ========== -->
+    <header class="site-header">
+      <nav id="navbar" aria-label="Primary navigation"></nav>
+    </header>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="page-wrapper editor-page page-enter">
+      <section class="content layout-container" aria-labelledby="editor-title">
+        <!-- ========== EDITOR HEADER ========== -->
+        <header class="editor-header dark-card-background">
+          <div class="editor-header__left">
+            <button
+              class="btn btn-secondary btn-back dark-btn-secondary"
+              id="editor-back"
+              type="button"
+            >
+              Back to campaign
+            </button>
+
+            <div class="editor-header__titles">
+              <h1 class="editor-title" id="editor-title">Landing page</h1>
+
+              <p class="editor-subtitle" id="editor-subtitle">
+                Build your page, review its layout, and save it when it is
+                ready.
+              </p>
+            </div>
+          </div>
+
+          <div class="editor-header__right">
+            <span
+              class="editor-status-pill editor-status-pill--draft"
+              id="editor-status-pill"
+            >
+              Draft
+            </span>
+          </div>
+        </header>
+
+        <!-- ========== EDITOR LAYOUT ========== -->
+        <section class="editor-layout">
+          <!-- ========== FORM CARD ========== -->
+          <section
+            class="editor-form-card dark-card-background"
+            aria-labelledby="landing-settings-title"
+          >
+            <h2 class="editor-section-title" id="landing-settings-title">
+              Landing settings
+            </h2>
+
+            <form id="landing-form" class="editor-form" novalidate>
+              <!-- ========== GENERAL SETTINGS ========== -->
+              <section aria-labelledby="landing-general-title">
+                <h3 class="editor-section-subtitle" id="landing-general-title">
+                  General settings
+                </h3>
+
+                <div class="form-row">
+                  <label for="landing-name">Name</label>
+                  <input
+                    id="landing-name"
+                    type="text"
+                    placeholder="Homepage - Spring Launch"
+                    minlength="2"
+                    maxlength="80"
+                    autocomplete="off"
+                    required
+                  />
+                  <small class="field-error" id="landing-error-name"></small>
+                </div>
+
+                <div class="form-row">
+                  <label for="landing-slug">Slug (URL path)</label>
+                  <input
+                    id="landing-slug"
+                    type="text"
+                    placeholder="spring-launch"
+                    maxlength="120"
+                    autocomplete="off"
+                  />
+                  <small class="field-helper">
+                    Used to build the landing URL. Letters, numbers, and dashes
+                    only.
+                  </small>
+                  <small class="field-error" id="landing-error-slug"></small>
+                </div>
+
+                <div class="form-row">
+                  <label>Local preview URL</label>
+                  <p class="field-readonly" id="landing-url">
+                    No saved preview yet
+                  </p>
+                </div>
+              </section>
+
+              <hr class="editor-divider" />
+
+              <!-- ========== HERO SECTION ========== -->
+              <section aria-labelledby="landing-hero-title">
+                <h3 class="editor-section-subtitle" id="landing-hero-title">
+                  Hero section
+                </h3>
+
+                <div class="form-row">
+                  <label for="hero-image-url">Hero image URL</label
+                  ><input
+                    id="hero-image-url"
+                    type="text"
+                    placeholder="https://example.com/hero.webp"
+                  /><label for="hero-image-file">Or upload a hero image</label
+                  ><input
+                    id="hero-image-file"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/gif"
+                  />
+                </div>
+                <div class="form-row">
+                  <label for="hero-logo-url">Hero logo (URL)</label>
+                  <input
+                    id="hero-logo-url"
+                    type="url"
+                    placeholder="https://example.com/logo.png"
+                    autocomplete="off"
+                  />
+                  <small class="field-helper">
+                    Small logo that appears above the headline. Leave empty for
+                    a text-only hero.
+                  </small>
+                </div>
+
+                <div class="form-row">
+                  <label for="hero-logo-file">Or upload logo</label>
+                  <input id="hero-logo-file" type="file" accept="image/*" />
+                  <small class="field-helper">
+                    Uploaded files are stored locally with this campaign asset
+                    as a data URL.
+                  </small>
+                </div>
+
+                <div class="form-row">
+                  <label for="hero-title">Headline</label>
+                  <input
+                    id="hero-title"
+                    type="text"
+                    placeholder="Your Business Name or main promise"
+                    maxlength="120"
+                    autocomplete="off"
+                  />
+                </div>
+
+                <div class="form-row">
+                  <label for="hero-subtitle">Subtitle</label>
+                  <textarea
+                    id="hero-subtitle"
+                    rows="3"
+                    placeholder="Describe your main offer in a clear, compelling way."
+                  ></textarea>
+                </div>
+
+                <div class="form-row">
+                  <label for="hero-cta-text">Call-to-action text</label>
+                  <input
+                    id="hero-cta-text"
+                    type="text"
+                    placeholder="Get started today"
+                    maxlength="40"
+                    autocomplete="off"
+                  />
+                </div>
+
+                <div class="form-row form-row-inline">
+                  <div class="form-row">
+                    <label for="hero-bg-color">Hero background color</label>
+                    <input id="hero-bg-color" type="color" value="#f5f5f5" />
+                  </div>
+
+                  <div class="form-row">
+                    <label for="hero-text-color">Hero text color</label>
+                    <input id="hero-text-color" type="color" value="#111827" />
+                  </div>
+
+                  <div class="form-row">
+                    <label for="hero-cta-color">CTA button color</label>
+                    <input id="hero-cta-color" type="color" value="#176d61" />
+                  </div>
+                </div>
+              </section>
+
+              <hr class="editor-divider" />
+
+              <!-- ========== BANNER PLACEMENTS ========== -->
+              <section aria-labelledby="landing-banner-title">
+                <h3 class="editor-section-subtitle" id="landing-banner-title">
+                  Banner placements
+                </h3>
+
+                <div class="form-row">
+                  <label for="landing-hero-banner">Hero banner</label>
+                  <select id="landing-hero-banner">
+                    <option value="">No banner</option>
+                  </select>
+                  <small class="field-helper">
+                    Choose a banner from this campaign to feature at the top of
+                    your landing page.
+                  </small>
+                </div>
+              </section>
+
+              <hr class="editor-divider" />
+
+              <!-- ========== SERVICES ========== -->
+              <section aria-labelledby="landing-services-title">
+                <h3 class="editor-section-subtitle" id="landing-services-title">
+                  Services
+                </h3>
+
+                <div class="editor-grid-3">
+                  <div class="form-row">
+                    <label for="service1-title">Service 1 title</label>
+                    <input
+                      id="service1-title"
+                      type="text"
+                      placeholder="Service One"
+                    />
+                    <label for="service1-desc">Description</label>
+                    <textarea
+                      id="service1-desc"
+                      rows="2"
+                      placeholder="Short description of this service."
+                    ></textarea>
+                  </div>
+
+                  <div class="form-row">
+                    <label for="service2-title">Service 2 title</label>
+                    <input
+                      id="service2-title"
+                      type="text"
+                      placeholder="Service Two"
+                    />
+                    <label for="service2-desc">Description</label>
+                    <textarea
+                      id="service2-desc"
+                      rows="2"
+                      placeholder="Short description of this service."
+                    ></textarea>
+                  </div>
+
+                  <div class="form-row">
+                    <label for="service3-title">Service 3 title</label>
+                    <input
+                      id="service3-title"
+                      type="text"
+                      placeholder="Service Three"
+                    />
+                    <label for="service3-desc">Description</label>
+                    <textarea
+                      id="service3-desc"
+                      rows="2"
+                      placeholder="Short description of this service."
+                    ></textarea>
+                  </div>
+                </div>
+              </section>
+
+              <hr class="editor-divider" />
+
+              <!-- ========== TESTIMONIALS ========== -->
+              <section aria-labelledby="landing-testimonials-title">
+                <h3
+                  class="editor-section-subtitle"
+                  id="landing-testimonials-title"
+                >
+                  Testimonials
+                </h3>
+
+                <div class="editor-grid-3">
+                  <div class="form-row">
+                    <label for="test1-quote">Quote 1</label>
+                    <textarea
+                      id="test1-quote"
+                      rows="2"
+                      placeholder="“This is the best service I've ever used!”"
+                    ></textarea>
+                    <label for="test1-author">Author 1</label>
+                    <input
+                      id="test1-author"
+                      type="text"
+                      placeholder="- Happy Customer"
+                    />
+                  </div>
+
+                  <div class="form-row">
+                    <label for="test2-quote">Quote 2</label>
+                    <textarea
+                      id="test2-quote"
+                      rows="2"
+                      placeholder="“Outstanding experience, highly recommend.”"
+                    ></textarea>
+                    <label for="test2-author">Author 2</label>
+                    <input
+                      id="test2-author"
+                      type="text"
+                      placeholder="- Satisfied Client"
+                    />
+                  </div>
+
+                  <div class="form-row">
+                    <label for="test3-quote">Quote 3</label>
+                    <textarea
+                      id="test3-quote"
+                      rows="2"
+                      placeholder="“Professional and reliable service every time.”"
+                    ></textarea>
+                    <label for="test3-author">Author 3</label>
+                    <input
+                      id="test3-author"
+                      type="text"
+                      placeholder="- Loyal Customer"
+                    />
+                  </div>
+                </div>
+              </section>
+
+              <hr class="editor-divider" />
+
+              <!-- ========== CONTACT AND FOOTER ========== -->
+              <section aria-labelledby="landing-contact-title">
+                <h3 class="editor-section-subtitle" id="landing-contact-title">
+                  Contact &amp; footer
+                </h3>
+
+                <div class="form-row">
+                  <label for="contact-headline">Contact headline</label>
+                  <input
+                    id="contact-headline"
+                    type="text"
+                    placeholder="Contact us"
+                  />
+                </div>
+
+                <div class="form-row form-row-inline">
+                  <div class="form-row">
+                    <label for="contact-cta-text">Contact button text</label>
+                    <input
+                      id="contact-cta-text"
+                      type="text"
+                      placeholder="Send message"
+                    />
+                  </div>
+
+                  <div class="form-row">
+                    <label for="footer-business-name"
+                      >Footer business name</label
+                    >
+                    <input
+                      id="footer-business-name"
+                      type="text"
+                      placeholder="Your Business Name"
+                    />
+                  </div>
+                </div>
+              </section>
+
+              <p
+                class="form-global-error"
+                role="alert"
+                id="landing-global-error"
+                hidden
+              ></p>
+
+              <!-- ========== FORM ACTIONS ========== -->
+              <div class="editor-actions">
+                <button
+                  class="btn btn-secondary dark-btn-secondary"
+                  id="btn-save-draft"
+                  type="submit"
+                >
+                  Save draft
+                </button>
+
+                <button class="btn btn-primary" id="btn-publish" type="button">
+                  Save &amp; mark ready
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- ========== LIVE PREVIEW ========== -->
+          <section
+            class="editor-preview-card dark-card-background"
+            aria-labelledby="landing-preview-title"
+          >
+            <h2 class="editor-section-title" id="landing-preview-title">
+              Live preview
+            </h2>
+
+            <div class="landing-preview" id="landing-preview">
+              <!-- ========== PREVIEW HERO ========== -->
+              <section class="landing-preview__hero" id="preview-hero">
+                <img
+                  src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+                  class="landing-preview__hero-logo"
+                  id="preview-hero-logo"
+                  alt="Business logo"
+                  draggable="false"
+                  loading="lazy"
+                />
+
+                <h2 id="preview-hero-title" class="fade-section">
+                  Your Business Name
+                </h2>
+
+                <p id="preview-hero-subtitle" class="fade-section">
+                  Your tagline or main value proposition will appear here.
+                </p>
+
+                <button
+                  class="btn btn-primary preview-cta fade-section"
+                  id="preview-hero-cta"
+                  type="button"
+                >
+                  Get started today
+                </button>
+
+                <img
+                  src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+                  class="landing-preview__hero-image"
+                  id="preview-hero-image"
+                  alt="Campaign hero artwork"
+                  hidden
+                  decoding="async"
+                />
+                <div
+                  class="landing-preview__hero-banner fade-section"
+                  id="preview-hero-banner"
+                  hidden
+                ></div>
+              </section>
+
+              <!-- ========== PREVIEW SERVICES ========== -->
+              <section class="landing-preview__section fade-section">
+                <h2 class="landing-preview__section-title">Our services</h2>
+
+                <div class="landing-preview__services">
+                  <article class="service-card">
+                    <h3 id="preview-service1-title">Service One</h3>
+                    <p id="preview-service1-desc">
+                      Description of the first service.
+                    </p>
+                  </article>
+
+                  <article class="service-card">
+                    <h3 id="preview-service2-title">Service Two</h3>
+                    <p id="preview-service2-desc">
+                      Description of the second service.
+                    </p>
+                  </article>
+
+                  <article class="service-card">
+                    <h3 id="preview-service3-title">Service Three</h3>
+                    <p id="preview-service3-desc">
+                      Description of the third service.
+                    </p>
+                  </article>
+                </div>
+              </section>
+
+              <!-- ========== PREVIEW TESTIMONIALS ========== -->
+              <section class="landing-preview__section fade-section">
+                <h2 class="landing-preview__section-title">
+                  What our clients say
+                </h2>
+
+                <div class="landing-preview__testimonials">
+                  <figure class="testimonial-card">
+                    <blockquote id="preview-test1-quote">
+                      “This is the best service I've ever used!”
+                    </blockquote>
+                    <figcaption id="preview-test1-author">
+                      - Happy Customer
+                    </figcaption>
+                  </figure>
+
+                  <figure class="testimonial-card">
+                    <blockquote id="preview-test2-quote">
+                      “Outstanding experience, highly recommend.”
+                    </blockquote>
+                    <figcaption id="preview-test2-author">
+                      - Satisfied Client
+                    </figcaption>
+                  </figure>
+
+                  <figure class="testimonial-card">
+                    <blockquote id="preview-test3-quote">
+                      “Professional and reliable service every time.”
+                    </blockquote>
+                    <figcaption id="preview-test3-author">
+                      - Loyal Customer
+                    </figcaption>
+                  </figure>
+                </div>
+              </section>
+
+              <!-- ========== PREVIEW CONTACT ========== -->
+              <section
+                class="landing-preview__section landing-preview__contact fade-section"
+              >
+                <h2 id="preview-contact-headline">Contact us</h2>
+                <button
+                  class="btn btn-secondary dark-btn-secondary"
+                  id="preview-contact-cta"
+                  type="button"
+                >
+                  Send message
+                </button>
+              </section>
+
+              <!-- ========== PREVIEW FOOTER ========== -->
+              <footer class="landing-preview__footer fade-section">
+                <p>
+                  © <span id="current-year-editor"></span>
+                  <span id="preview-footer-business-name"
+                    >Your Business Name</span
+                  >. All rights reserved.
+                </p>
+              </footer>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer id="footer"></footer>
+  </body>
+</html>

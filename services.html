@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    AdVantage: services page (portfolio demo).
+    Sections: Header, Hero, Creation Suite, Management, Call to Action, Footer.
+  -->
+
+  <head>
+    <!-- Basic Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Explore AdVantage services for creating landing pages, newsletters, banners, and managing complete advertising campaigns from one modern workspace."
+    />
+    <meta name="author" content="NM Dev · Nitzan Mizrachi" />
+    <meta name="theme-color" content="#176d61" />
+    <meta name="color-scheme" content="light dark" />
+
+    <title>Services | AdVantage</title>
+
+    <link rel="icon" href="./assets/icons/favicon.ico" type="image/x-icon" />
+    <link
+      rel="canonical"
+      href="https://nitzanm23.github.io/advantage/services.html"
+    />
+
+    <!-- Home screen install (Android, iOS) -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+
+    <!-- Social sharing preview (LinkedIn, Slack, WhatsApp, X); these require absolute URLs -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AdVantage" />
+    <meta property="og:title" content="Services | AdVantage" />
+    <meta
+      property="og:description"
+      content="Explore AdVantage services for creating landing pages, newsletters, banners, and managing complete advertising campaigns from one modern workspace."
+    />
+    <meta
+      property="og:url"
+      content="https://nitzanm23.github.io/advantage/services.html"
+    />
+    <meta
+      property="og:image"
+      content="https://nitzanm23.github.io/advantage/assets/images/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="AdVantage home page on desktop and phone, next to the project name and description"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Self-hosted fonts -->
+    <link rel="stylesheet" href="./vendor/fonts/fonts.css" />
+
+    <!-- Project styles -->
+    <link rel="stylesheet" href="./styles/base/tokens.css" />
+    <link rel="stylesheet" href="./styles/base/reset.css" />
+    <link rel="stylesheet" href="./styles/base/base.css" />
+    <link rel="stylesheet" href="./styles/base/layout.css" />
+    <link rel="stylesheet" href="./styles/components/navbar.css" />
+    <link rel="stylesheet" href="./styles/components/footer.css" />
+    <link rel="stylesheet" href="./styles/pages/services.css" />
+    <link rel="stylesheet" href="./styles/shared/workspace.css" />
+    <link rel="stylesheet" href="./styles/shared/product.css" />
+    <link rel="stylesheet" href="./styles/shared/studio.css" />
+
+    <!-- Project scripts -->
+    <script type="module" src="./scripts/pages/services.js"></script>
+    <script type="module" src="./scripts/components/product-shell.js"></script>
+  </head>
+
+  <body>
+    <div id="app-root" class="app-root">
+      <!-- ========== HEADER ========== -->
+      <header class="site-header">
+        <nav id="navbar" aria-label="Primary navigation"></nav>
+      </header>
+
+      <!-- ========== MAIN CONTENT ========== -->
+      <main class="page-wrapper services-page page-enter">
+        <section
+          class="content layout-container"
+          aria-labelledby="services-title"
+        >
+          <!-- ========== HERO SECTION ========== -->
+          <header
+            class="services-hero fade-section"
+            aria-labelledby="services-title"
+          >
+            <div class="services-hero__inner">
+              <div class="services-hero__text">
+                <p class="services-hero__eyebrow dark-eyebrow">
+                  What you can build
+                </p>
+
+                <h1 class="services-hero__title" id="services-title">
+                  Services &amp; Tools
+                </h1>
+
+                <p class="services-hero__subtitle">
+                  Build, manage, and preview every part of your advertising
+                  campaigns from one focused workspace.
+                </p>
+
+                <p class="services-hero__user-line" id="services-user-line"></p>
+
+                <div
+                  class="services-hero__chips"
+                  role="group"
+                  aria-label="Service categories"
+                >
+                  <span class="services-chip">
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="./assets/icons/icons.svg#bx-edit-alt"></use>
+                    </svg>
+                    Creation suite
+                  </span>
+
+                  <span class="services-chip">
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="./assets/icons/icons.svg#bx-cog"></use>
+                    </svg>
+                    Management
+                  </span>
+
+                  <span class="services-chip">
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="./assets/icons/icons.svg#bx-line-chart"></use>
+                    </svg>
+                    Insights
+                  </span>
+                </div>
+              </div>
+
+              <div class="services-hero__visual" aria-hidden="true">
+                <div class="services-illustration">
+                  <div
+                    class="services-illustration__card services-illustration__card--landing dark-card-background"
+                  ></div>
+                  <div
+                    class="services-illustration__card services-illustration__card--email dark-card-background"
+                  ></div>
+                  <div
+                    class="services-illustration__card services-illustration__card--banner dark-card-background"
+                  ></div>
+
+                  <div class="services-illustration__badge">
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use
+                        href="./assets/icons/icons.svg#bx-check-circle"
+                      ></use>
+                    </svg>
+                    <span>Assets in sync</span>
+                  </div>
+
+                  <div
+                    class="services-illustration__orbit services-illustration__orbit--one"
+                  ></div>
+                  <div
+                    class="services-illustration__orbit services-illustration__orbit--two"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <!-- ========== CREATION SUITE SECTION ========== -->
+          <section
+            class="services-group fade-section"
+            aria-labelledby="creation-suite-title"
+          >
+            <header class="services-group__header">
+              <h2 class="section-title" id="creation-suite-title">
+                Creation Suite
+              </h2>
+
+              <p class="section-subtitle">
+                Design all core campaign assets - landing pages, newsletters,
+                and banners - with a consistent visual language and workflow.
+              </p>
+            </header>
+
+            <div
+              class="services-grid services-grid--creation"
+              role="group"
+              aria-label="Creation tools"
+            >
+              <article class="service-card dark-card-background">
+                <div class="service-card__icon">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="./assets/icons/icons.svg#bxs-edit-alt"></use>
+                  </svg>
+                </div>
+
+                <h3 class="service-card__title">Landing Page Builder</h3>
+
+                <p class="service-card__description">
+                  Build responsive, campaign-focused landing pages with live
+                  preview, image uploads, brand colors, reusable sections, and
+                  connected banners.
+                </p>
+
+                <ul class="service-card__list">
+                  <li>Real-time preview workflow</li>
+                  <li>Hero, services, testimonials, and contact sections</li>
+                  <li>Draft and publish states</li>
+                </ul>
+              </article>
+
+              <article class="service-card dark-card-background">
+                <div class="service-card__icon">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="./assets/icons/icons.svg#bxs-envelope"></use>
+                  </svg>
+                </div>
+
+                <h3 class="service-card__title">Newsletter Designer</h3>
+
+                <p class="service-card__description">
+                  Create professional newsletters with subject lines,
+                  preheaders, branding, hero images, promotion blocks, CTA
+                  logic, and shareable previews.
+                </p>
+
+                <ul class="service-card__list">
+                  <li>Subject and preheader control</li>
+                  <li>Logo and hero image uploads</li>
+                  <li>CTA links to URLs or landing pages</li>
+                </ul>
+              </article>
+
+              <article class="service-card dark-card-background">
+                <div class="service-card__icon">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="./assets/icons/icons.svg#bxs-image-add"></use>
+                  </svg>
+                </div>
+
+                <h3 class="service-card__title">Banner Builder</h3>
+
+                <p class="service-card__description">
+                  Design reusable promotional banners with custom backgrounds,
+                  CTA links, orientations, content alignment, and placement
+                  suggestions.
+                </p>
+
+                <ul class="service-card__list">
+                  <li>Landscape, portrait, and square layouts</li>
+                  <li>Image or solid color backgrounds</li>
+                  <li>Reusable campaign placements</li>
+                </ul>
+              </article>
+            </div>
+          </section>
+
+          <!-- ========== MANAGEMENT SECTION ========== -->
+          <section
+            class="services-group fade-section"
+            aria-labelledby="management-title"
+          >
+            <header class="services-group__header">
+              <h2 class="section-title" id="management-title">
+                Management &amp; Intelligence
+              </h2>
+
+              <p class="section-subtitle">
+                Keep campaigns organized, connect related assets, track campaign
+                state, and work from one clear source of truth.
+              </p>
+            </header>
+
+            <div
+              class="services-grid services-grid--management"
+              role="group"
+              aria-label="Management tools"
+            >
+              <article
+                class="service-card service-card--wide dark-card-background"
+              >
+                <div class="service-card__icon">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="./assets/icons/icons.svg#bxs-megaphone"></use>
+                  </svg>
+                </div>
+
+                <h3 class="service-card__title">Campaign Management</h3>
+
+                <p class="service-card__description">
+                  Organize all landing pages, newsletters, and banners under one
+                  campaign. Jump between assets, review status, and keep
+                  everything aligned.
+                </p>
+
+                <ul class="service-card__list">
+                  <li>Campaign overview per user</li>
+                  <li>Quick access to editors and previews</li>
+                  <li>Clear structure across assets</li>
+                </ul>
+              </article>
+
+              <article
+                class="service-card service-card--wide dark-card-background"
+              >
+                <div class="service-card__icon">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use
+                      href="./assets/icons/icons.svg#bxs-pie-chart-alt-2"
+                    ></use>
+                  </svg>
+                </div>
+
+                <h3 class="service-card__title">Workflow Insights</h3>
+
+                <p class="service-card__description">
+                  Understand campaign readiness through clear status, asset
+                  counts, draft/published flows, and organized campaign history.
+                </p>
+
+                <ul class="service-card__list">
+                  <li>High-level campaign summaries</li>
+                  <li>Asset status visibility</li>
+                  <li>Better decisions before publishing</li>
+                </ul>
+              </article>
+            </div>
+
+            <div
+              class="services-management-preview fade-section"
+              role="group"
+              aria-label="Management preview"
+            >
+              <div class="services-management-preview__panel">
+                <div class="services-management-preview__row">
+                  <span class="services-pill services-pill--green">Active</span>
+                  <span class="services-pill services-pill--blue">Draft</span>
+                  <span class="services-pill services-pill--orange"
+                    >Testing</span
+                  >
+                </div>
+
+                <div class="services-management-preview__bars">
+                  <span
+                    class="services-management-preview__bar services-management-preview__bar--a"
+                  ></span>
+                  <span
+                    class="services-management-preview__bar services-management-preview__bar--b"
+                  ></span>
+                  <span
+                    class="services-management-preview__bar services-management-preview__bar--c"
+                  ></span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ========== FINAL CTA SECTION ========== -->
+          <section
+            class="services-cta fade-section"
+            aria-labelledby="services-cta-title"
+          >
+            <div class="services-cta__content">
+              <div>
+                <h2 class="services-cta__title" id="services-cta-title">
+                  Ready to build your next campaign?
+                </h2>
+
+                <p>
+                  Start with a campaign, connect landing pages, newsletters, and
+                  banners, then preview and publish each asset when it is ready.
+                </p>
+              </div>
+
+              <div class="services-cta__actions">
+                <a
+                  class="btn btn-primary"
+                  href="./login.html?mode=signup"
+                  data-services-primary-cta
+                >
+                  Get started
+                </a>
+
+                <a
+                  class="btn btn-secondary dark-btn-secondary"
+                  href="./about.html"
+                  data-services-secondary-cta
+                >
+                  About AdVantage
+                </a>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <!-- ========== FOOTER ========== -->
+      <footer id="footer"></footer>
+    </div>
+  </body>
+</html>

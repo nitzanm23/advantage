@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    AdVantage: banner preview for signed-in users (portfolio demo).
+    Sections: Header, Preview Header, Error State, Banner Preview, Footer.
+  -->
+
+  <head>
+    <!-- Basic Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Preview a reusable AdVantage campaign banner with background, message, CTA, layout orientation, and suggested placements."
+    />
+    <meta name="author" content="NM Dev · Nitzan Mizrachi" />
+    <meta name="theme-color" content="#176d61" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Signed-in workspace page: keep it out of search results -->
+    <meta name="robots" content="noindex" />
+
+    <title>Banner Preview | AdVantage</title>
+
+    <link rel="icon" href="./assets/icons/favicon.ico" type="image/x-icon" />
+
+    <!-- Home screen install (Android, iOS) -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+
+    <!-- Self-hosted fonts -->
+    <link rel="stylesheet" href="./vendor/fonts/fonts.css" />
+
+    <!-- Project styles -->
+    <link rel="stylesheet" href="./styles/base/tokens.css" />
+    <link rel="stylesheet" href="./styles/base/reset.css" />
+    <link rel="stylesheet" href="./styles/base/base.css" />
+    <link rel="stylesheet" href="./styles/base/layout.css" />
+    <link rel="stylesheet" href="./styles/components/navbar.css" />
+    <link rel="stylesheet" href="./styles/components/footer.css" />
+    <link rel="stylesheet" href="./styles/shared/editor.css" />
+    <link rel="stylesheet" href="./styles/shared/workspace.css" />
+    <link rel="stylesheet" href="./styles/shared/product.css" />
+    <link rel="stylesheet" href="./styles/shared/studio.css" />
+
+    <!-- Project scripts -->
+    <script type="module" src="./scripts/pages/banner-preview.js"></script>
+    <script type="module" src="./scripts/components/product-shell.js"></script>
+  </head>
+
+  <body>
+    <!-- ========== HEADER ========== -->
+    <header class="site-header">
+      <nav id="navbar" aria-label="Primary navigation"></nav>
+    </header>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="page-wrapper editor-page page-enter">
+      <section class="content layout-container" aria-labelledby="bp-title">
+        <!-- ========== PREVIEW HEADER ========== -->
+        <header class="editor-header dark-card-background">
+          <div class="editor-header__left">
+            <button
+              class="btn btn-secondary dark-btn-secondary btn-back"
+              id="preview-back"
+              type="button"
+            >
+              Back to campaign
+            </button>
+
+            <div class="editor-header__titles">
+              <h1 class="editor-title" id="bp-title">Banner</h1>
+
+              <p class="editor-subtitle" id="bp-subtitle">
+                This is the live banner preview based on your saved settings.
+              </p>
+            </div>
+          </div>
+
+          <div class="editor-header__right">
+            <span
+              class="editor-status-pill editor-status-pill--draft"
+              id="bp-status-pill"
+            >
+              Draft
+            </span>
+          </div>
+        </header>
+
+        <!-- ========== PREVIEW ERROR STATE ========== -->
+        <section
+          class="editor-preview-card dark-card-background"
+          id="preview-error-state"
+          hidden
+        >
+          <h2 class="editor-section-title">Unable to load banner preview</h2>
+          <p class="editor-section-subtitle" id="preview-error-message">
+            The requested banner could not be loaded.
+          </p>
+        </section>
+
+        <!-- ========== PREVIEW LAYOUT ========== -->
+        <section class="editor-layout" id="preview-layout">
+          <section
+            class="editor-preview-card editor-preview-card--full dark-card-background"
+            aria-labelledby="banner-preview-title"
+          >
+            <h2 class="editor-section-title" id="banner-preview-title">
+              Banner preview
+            </h2>
+
+            <!-- ========== BANNER PREVIEW ========== -->
+            <div
+              class="banner-preview banner-preview--landscape"
+              id="banner-preview"
+            >
+              <div
+                class="banner-preview__inner banner-preview__inner--align-center"
+              >
+                <p class="fade-section" id="preview-banner-text">
+                  Big seasonal promotion - add a short and compelling message
+                  here.
+                </p>
+
+                <button
+                  class="banner-preview__cta fade-section"
+                  id="preview-banner-cta"
+                  type="button"
+                >
+                  Shop now
+                </button>
+              </div>
+            </div>
+
+            <!-- ========== PLACEMENTS PREVIEW ========== -->
+            <div class="banner-placements" id="preview-banner-placements"></div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer id="footer"></footer>
+  </body>
+</html>

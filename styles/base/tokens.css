@@ -1,0 +1,231 @@
+/**
+ * AdVantage: design tokens.
+ *
+ * Colors, gradients, typography, spacing, radius, shadows, motion, and layers for the light theme,
+ * followed by the dark theme values.
+ */
+
+:root {
+  /* ========== COLORS ========== */
+  --color-primary: #176d61;
+  --color-primary-dark: #105448;
+  --color-primary-soft: #e6f2ed;
+
+  --color-success: #28a745;
+  --color-danger: #dc3545;
+  --color-warning: #ffc107;
+  --color-info: #17a2b8;
+
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  --color-gray-50: #f8fafc;
+  --color-gray-100: #f8f9fa;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #dee2e6;
+  --color-gray-400: #ced4da;
+  --color-gray-500: #9ca3af;
+  --color-gray-600: #6c757d;
+  --color-gray-700: #475569;
+  --color-gray-800: #343a40;
+  --color-gray-900: #0f172a;
+
+  --color-accent-peach: #ffddc1;
+  --color-accent-mint: #c1eacb;
+  --color-accent-sage: #94b49f;
+  --color-accent-teal: #245942;
+
+  --color-text-primary: #172b2b;
+  --color-text-secondary: #526461;
+  --color-text-muted: #687c77;
+  --color-text-invert: var(--color-white);
+  --color-text-on-primary: var(--color-white);
+  --color-text-on-dark: var(--color-white);
+
+  --color-surface: var(--color-white);
+  --color-surface-soft: var(--color-gray-50);
+  --color-surface-muted: var(--color-gray-100);
+  --color-surface-raised: #e9ede4;
+  --color-surface-dark: var(--color-gray-900);
+
+  --color-border-subtle: #d5e1da;
+  --color-border-strong: var(--color-gray-400);
+  --color-border-soft: #dce6e1;
+
+  --color-focus: #176d61;
+  --color-link: #176d61;
+  --color-link-hover: #105448;
+  --color-link-on-dark-hover: var(--color-accent-peach);
+
+  --color-success-soft: #d1fae5;
+  --color-danger-soft: #fee2e2;
+  --color-warning-soft: #fef9c3;
+  --color-info-soft: #e0f2fe;
+
+  /* ========== GRADIENTS ========== */
+  --gradient-primary: linear-gradient(135deg, #176d61, #234c47);
+
+  --gradient-footer:
+    radial-gradient(
+      circle at 85% 0%,
+      rgba(140, 222, 196, 0.14),
+      transparent 45%
+    ),
+    linear-gradient(165deg, #12362d, #0b211c);
+  --footer-text: #eef5ea;
+  --footer-text-muted: rgba(231, 240, 226, 0.74);
+  --footer-accent: #a8e6cf;
+
+  --gradient-app-background: linear-gradient(160deg, #f7f6f0, #eff2ea);
+
+  --gradient-surface-soft: linear-gradient(145deg, #fff, #f8fbf9);
+
+  --gradient-surface-soft-mobile: linear-gradient(145deg, #fff, #f8fbf9);
+
+  --gradient-brand-text: linear-gradient(120deg, #176d61, #427c62);
+
+  --gradient-glass-dark:
+    radial-gradient(circle at 0 0, rgba(168, 230, 207, 0.16), transparent 55%),
+    radial-gradient(
+      circle at 100% 100%,
+      rgba(216, 239, 153, 0.12),
+      transparent 55%
+    ),
+    #123129;
+
+  --gradient-illustration: radial-gradient(
+    circle at top left,
+    var(--color-accent-mint) 0%,
+    var(--color-accent-sage) 40%,
+    var(--color-accent-teal) 100%
+  );
+
+  /* ========== TYPOGRAPHY ========== */
+  --font-primary:
+    "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  --font-secondary: "Roboto Slab", Georgia, "Times New Roman", serif;
+
+  --font-size-xs: 0.875rem;
+  --font-size-sm: 0.9375rem;
+  --font-size-md: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --font-size-lg: clamp(1.125rem, 1.04rem + 0.45vw, 1.35rem);
+  --font-size-xl: clamp(1.5rem, 1.25rem + 1.2vw, 2.25rem);
+  --font-size-xxl: clamp(2.25rem, 1.7rem + 2.8vw, 4.5rem);
+
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extra-bold: 800;
+
+  --line-height-tight: 1.15;
+  --line-height-base: 1.5;
+  --line-height-relaxed: 1.7;
+
+  /* ========== SPACING ========== */
+  --space-0: 0;
+  --space-xxs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-xxl: 3rem;
+  --space-3xl: 4rem;
+
+  /* ========== RADIUS ========== */
+  --radius-xs: 0.35rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --radius-pill: 999px;
+  --radius-full: 50%;
+
+  /* ========== BORDERS ========== */
+  --border-width-thin: 1px;
+  --border-width-medium: 2px;
+
+  /* ========== SHADOWS ========== */
+  --shadow-xs: 0 4px 10px rgba(16, 40, 33, 0.08);
+  --shadow-sm: 0 4px 18px rgb(25 56 46 / 0.05);
+  --shadow-md: 0 14px 34px rgba(16, 40, 33, 0.18);
+  --shadow-lg: 0 16px 40px rgb(25 56 46 / 0.09);
+  --shadow-container: 0 8px 32px rgb(25 56 46 / 0.06);
+  --shadow-navbar: 0 8px 24px rgba(16, 40, 33, 0.22);
+  --shadow-primary: 0 10px 24px rgba(23, 109, 97, 0.28);
+  --shadow-primary-hover: 0 14px 32px rgba(23, 109, 97, 0.36);
+
+  --text-shadow-soft: 0 2px 12px rgba(16, 40, 33, 0.18);
+
+  --drop-shadow-black: drop-shadow(-6px 6px 8px rgba(0, 0, 0, 0.35));
+  --drop-shadow-white: drop-shadow(0 2px 8px rgba(255, 255, 255, 0.45));
+
+  /* ========== MOTION ========== */
+  --transition-fast: 0.2s ease;
+  --transition-base: 0.3s ease;
+  --transition-slow: 0.5s ease;
+
+  /* ========== LAYOUT ========== */
+  --layout-container-max-width: 1320px;
+  --layout-container-padding-inline-desktop: clamp(1rem, 4vw, 2rem);
+  --layout-container-padding-inline-mobile: 1rem;
+  --layout-navbar-height-desktop: 78px;
+  --layout-navbar-height-mobile: 72px;
+
+  /* ========== LAYERS ========== */
+  --z-layer-base: 1;
+  --z-layer-dropdown: 50;
+  --z-layer-sticky: 100;
+  --z-layer-overlay: 500;
+  --z-layer-modal: 1000;
+  --z-layer-loader: 9999;
+}
+
+/* ========== DARK THEME TOKENS ========== */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-primary: #69c9aa;
+  --color-primary-dark: #8cdec4;
+  --color-primary-soft: #183d33;
+
+  --color-text-primary: #eef5f1;
+  --color-text-secondary: #bbcfc5;
+  --color-text-muted: #a0b5aa;
+  --color-text-subtle: #64748b;
+  --color-text-on-primary: #ffffff;
+
+  --color-link: #8cdec4;
+  --color-link-hover: #b0ead5;
+
+  --color-surface: #142520;
+  --color-surface-soft: #10201c;
+  --color-surface-muted: #20392f;
+  --color-surface-raised: #29473b;
+  --color-surface-dark: #020617;
+
+  --color-border-soft: #2d463b;
+  --color-border-subtle: #365145;
+  --color-border-strong: rgba(203, 213, 225, 0.34);
+
+  --gradient-app-background: linear-gradient(155deg, #0d1b17, #12251e);
+
+  --gradient-primary: linear-gradient(130deg, #183d33, #183d33);
+
+  --gradient-surface-soft: linear-gradient(145deg, #192e26, #14251f);
+
+  --gradient-brand-text: linear-gradient(120deg, #99e1c1, #d0efe0);
+
+  --shadow-xs: 0 4px 10px rgba(0, 0, 0, 0.24);
+  --shadow-sm: 0 10px 24px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 26px 70px rgba(0, 0, 0, 0.48);
+  --shadow-container: 0 30px 90px rgba(0, 0, 0, 0.5);
+
+  --color-focus: #8cdec4;
+
+  --gradient-surface-soft-mobile: linear-gradient(145deg, #192e26, #14251f);
+}

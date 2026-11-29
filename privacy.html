@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    AdVantage: privacy policy (portfolio demo).
+    Sections: Header, Hero, Policy, Footer.
+  -->
+
+  <head>
+    <!-- Basic Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Read the AdVantage privacy policy for this local-first demo, including how account data, campaigns, sessions, and browser storage are handled."
+    />
+    <meta name="author" content="NM Dev · Nitzan Mizrachi" />
+    <meta name="theme-color" content="#176d61" />
+    <meta name="color-scheme" content="light dark" />
+
+    <title>Privacy Policy | AdVantage</title>
+
+    <link rel="icon" href="./assets/icons/favicon.ico" type="image/x-icon" />
+    <link
+      rel="canonical"
+      href="https://nitzanm23.github.io/advantage/privacy.html"
+    />
+
+    <!-- Home screen install (Android, iOS) -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+
+    <!-- Social sharing preview (LinkedIn, Slack, WhatsApp, X); these require absolute URLs -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AdVantage" />
+    <meta property="og:title" content="Privacy Policy | AdVantage" />
+    <meta
+      property="og:description"
+      content="Read the AdVantage privacy policy for this local-first demo, including how account data, campaigns, sessions, and browser storage are handled."
+    />
+    <meta
+      property="og:url"
+      content="https://nitzanm23.github.io/advantage/privacy.html"
+    />
+    <meta
+      property="og:image"
+      content="https://nitzanm23.github.io/advantage/assets/images/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="AdVantage home page on desktop and phone, next to the project name and description"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Self-hosted fonts -->
+    <link rel="stylesheet" href="./vendor/fonts/fonts.css" />
+
+    <!-- Project styles -->
+    <link rel="stylesheet" href="./styles/base/tokens.css" />
+    <link rel="stylesheet" href="./styles/base/reset.css" />
+    <link rel="stylesheet" href="./styles/base/base.css" />
+    <link rel="stylesheet" href="./styles/base/layout.css" />
+    <link rel="stylesheet" href="./styles/components/navbar.css" />
+    <link rel="stylesheet" href="./styles/components/footer.css" />
+    <link rel="stylesheet" href="./styles/pages/privacy.css" />
+    <link rel="stylesheet" href="./styles/shared/workspace.css" />
+    <link rel="stylesheet" href="./styles/shared/product.css" />
+    <link rel="stylesheet" href="./styles/shared/studio.css" />
+
+    <!-- Project scripts -->
+    <script type="module" src="./scripts/pages/privacy.js"></script>
+    <script type="module" src="./scripts/components/product-shell.js"></script>
+  </head>
+
+  <body>
+    <div id="app-root" class="app-root">
+      <!-- ========== HEADER ========== -->
+      <header class="site-header">
+        <nav id="navbar" aria-label="Primary navigation"></nav>
+      </header>
+
+      <!-- ========== MAIN CONTENT ========== -->
+      <main class="page-wrapper privacy-page page-enter">
+        <section
+          class="content layout-container"
+          aria-labelledby="privacy-title"
+        >
+          <!-- ========== HERO SECTION ========== -->
+          <header
+            class="privacy-hero fade-section"
+            aria-labelledby="privacy-title"
+          >
+            <p class="privacy-hero__eyebrow dark-eyebrow">Legal</p>
+
+            <h1 class="privacy-title" id="privacy-title">Privacy Policy</h1>
+
+            <p class="privacy-subtitle">
+              Learn how AdVantage handles information inside this local-first
+              demo environment: clearly, transparently, and with user control at
+              the center.
+            </p>
+          </header>
+
+          <!-- ========== POLICY CONTENT ========== -->
+          <section
+            class="privacy-content fade-section"
+            aria-label="Privacy policy content"
+          >
+            <article class="policy-block dark-card-background">
+              <h2 class="policy-title">1. Introduction</h2>
+
+              <p>
+                This Privacy Policy explains how data is handled inside this
+                demo version of
+                <strong>AdVantage</strong>. Although this is not a production
+                system, the demo is designed with clear privacy expectations
+                similar to a real SaaS platform.
+              </p>
+            </article>
+
+            <article class="policy-block dark-card-background">
+              <h2 class="policy-title">2. Information We Collect</h2>
+
+              <p>The demo stores only the data you provide intentionally:</p>
+
+              <ul>
+                <li>Username and email address.</li>
+                <li>Demo password data stored with hashing and salt.</li>
+                <li>
+                  Saved campaigns, landing pages, newsletters, and banners.
+                </li>
+                <li>
+                  Local preferences and workspace state stored in your browser.
+                </li>
+              </ul>
+
+              <p>
+                No real analytics, advertising cookies, billing data, or
+                tracking tools are used.
+              </p>
+            </article>
+
+            <article class="policy-block dark-card-background">
+              <h2 class="policy-title">3. How Your Data Is Used</h2>
+
+              <p>Your data is used only to simulate real SaaS functionality:</p>
+
+              <ul>
+                <li>Registering and logging in to a local demo account.</li>
+                <li>Restoring your active session.</li>
+                <li>Saving and editing demo campaigns.</li>
+                <li>Displaying personalized workspace messages.</li>
+                <li>Preserving editor work across local browser sessions.</li>
+              </ul>
+
+              <p>
+                No data is transmitted externally. Everything stays in your
+                local browser storage.
+              </p>
+            </article>
+
+            <article class="policy-block dark-card-background">
+              <h2 class="policy-title">4. Data Storage</h2>
+
+              <p>All information is stored in your own browser using:</p>
+
+              <ul>
+                <li>
+                  <strong>localStorage</strong> for demo users, saved campaigns,
+                  and assets.
+                </li>
+                <li>
+                  <strong>sessionStorage</strong> for active session state when
+                  needed.
+                </li>
+              </ul>
+
+              <p>
+                Clearing your browser storage removes the stored demo data
+                immediately.
+              </p>
+            </article>
+
+            <article class="policy-block dark-card-background">
+              <h2 class="policy-title">5. Data Security</h2>
+
+              <p>
+                Even though this is a demo, password handling is designed more
+                safely than plain text:
+              </p>
+
+              <ul>
+                <li>Passwords are salted.</li>
+                <li>
+                  Passwords are hashed with SHA-256 for the local demo flow.
+                </li>
+                <li>
+                  Protected pages use session checks before showing workspace
+                  content.
+                </li>
+              </ul>
+
+              <p>
+                In a real production backend, this would be replaced with
+                server-side authentication, stronger password hashing, secure
+                cookies, HTTPS-only transport, and database-level protections.
+              </p>
+            </article>
+
+            <article class="policy-block dark-card-background">
+              <h2 class="policy-title">6. Your Control</h2>
+
+              <ul>
+                <li>
+                  You may delete your demo account if the app provides that
+                  action.
+                </li>
+                <li>
+                  You may clear your browser storage to remove all local demo
+                  data.
+                </li>
+                <li>
+                  You may create new demo accounts for testing and portfolio
+                  review.
+                </li>
+                <li>
+                  You control all campaign and asset data created in the browser
+                  demo.
+                </li>
+              </ul>
+            </article>
+
+            <article class="policy-block dark-card-background">
+              <h2 class="policy-title">7. Contact</h2>
+
+              <p>
+                For questions about this demo privacy policy, visit the
+                <a href="./contact.html">Contact</a> page.
+              </p>
+            </article>
+          </section>
+        </section>
+      </main>
+
+      <!-- ========== FOOTER ========== -->
+      <footer id="footer"></footer>
+    </div>
+  </body>
+</html>

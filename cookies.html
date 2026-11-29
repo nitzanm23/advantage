@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    AdVantage: cookies policy (portfolio demo).
+    Sections: Header, Hero, Overview, Storage Types, Your Controls, Contact Links, Footer.
+  -->
+
+  <head>
+    <!-- Basic Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Read the AdVantage Cookies Policy for this local-first demo, including essential browser storage, simulated analytics, user controls, and local data clearing."
+    />
+    <meta name="author" content="NM Dev · Nitzan Mizrachi" />
+    <meta name="theme-color" content="#176d61" />
+    <meta name="color-scheme" content="light dark" />
+
+    <title>Cookies Policy | AdVantage</title>
+
+    <link rel="icon" href="./assets/icons/favicon.ico" type="image/x-icon" />
+    <link
+      rel="canonical"
+      href="https://nitzanm23.github.io/advantage/cookies.html"
+    />
+
+    <!-- Home screen install (Android, iOS) -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+
+    <!-- Social sharing preview (LinkedIn, Slack, WhatsApp, X); these require absolute URLs -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AdVantage" />
+    <meta property="og:title" content="Cookies Policy | AdVantage" />
+    <meta
+      property="og:description"
+      content="Read the AdVantage Cookies Policy for this local-first demo, including essential browser storage, simulated analytics, user controls, and local data clearing."
+    />
+    <meta
+      property="og:url"
+      content="https://nitzanm23.github.io/advantage/cookies.html"
+    />
+    <meta
+      property="og:image"
+      content="https://nitzanm23.github.io/advantage/assets/images/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="AdVantage home page on desktop and phone, next to the project name and description"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Self-hosted fonts -->
+    <link rel="stylesheet" href="./vendor/fonts/fonts.css" />
+
+    <!-- Project styles -->
+    <link rel="stylesheet" href="./styles/base/tokens.css" />
+    <link rel="stylesheet" href="./styles/base/reset.css" />
+    <link rel="stylesheet" href="./styles/base/base.css" />
+    <link rel="stylesheet" href="./styles/base/layout.css" />
+    <link rel="stylesheet" href="./styles/components/navbar.css" />
+    <link rel="stylesheet" href="./styles/components/footer.css" />
+    <link rel="stylesheet" href="./styles/pages/cookies.css" />
+    <link rel="stylesheet" href="./styles/shared/workspace.css" />
+    <link rel="stylesheet" href="./styles/shared/product.css" />
+    <link rel="stylesheet" href="./styles/shared/studio.css" />
+
+    <!-- Project scripts -->
+    <script type="module" src="./scripts/pages/cookies.js"></script>
+    <script type="module" src="./scripts/components/product-shell.js"></script>
+  </head>
+
+  <body>
+    <div id="app-root" class="app-root">
+      <!-- ========== HEADER ========== -->
+      <header class="site-header">
+        <nav id="navbar" aria-label="Primary navigation"></nav>
+      </header>
+
+      <!-- ========== MAIN CONTENT ========== -->
+      <main class="page-wrapper cookies-page page-enter">
+        <section
+          class="content layout-container"
+          aria-labelledby="cookies-title"
+        >
+          <!-- ========== HERO SECTION ========== -->
+          <header
+            class="cookies-hero fade-section"
+            aria-labelledby="cookies-title"
+          >
+            <p class="cookies-hero__eyebrow dark-eyebrow">Legal</p>
+
+            <h1 class="cookies-title" id="cookies-title">Cookies Policy</h1>
+
+            <p class="cookies-subtitle">
+              Learn how cookies and browser storage are used in this AdVantage
+              demo environment, and what control you have over locally stored
+              data.
+            </p>
+
+            <p class="cookies-note">
+              <strong>Note:</strong> This demo does not use advertising cookies
+              or external tracking. It relies on local browser storage to
+              simulate app behavior.
+            </p>
+          </header>
+
+          <!-- ========== COOKIE OVERVIEW ========== -->
+          <section
+            class="cookies-section fade-section dark-card-background"
+            aria-labelledby="cookies-overview-title"
+          >
+            <h2 class="cookies-section__title" id="cookies-overview-title">
+              <svg class="icon" aria-hidden="true" focusable="false">
+                <use href="./assets/icons/icons.svg#bx-cookie"></use>
+              </svg>
+              What Are Cookies?
+            </h2>
+
+            <p>
+              Cookies are small text files stored on your device by your
+              browser. They can help websites remember preferences, maintain
+              sessions, improve user experience, and support product
+              functionality.
+            </p>
+
+            <p>
+              In this demo, the most important storage behavior happens through
+              <strong>localStorage</strong> and <strong>sessionStorage</strong>,
+              which keep the demo workspace functional without a backend server.
+            </p>
+          </section>
+
+          <!-- ========== COOKIE TYPES ========== -->
+          <section
+            class="cookies-section fade-section dark-card-background"
+            aria-labelledby="cookies-types-title"
+          >
+            <h2 class="cookies-section__title" id="cookies-types-title">
+              <svg class="icon" aria-hidden="true" focusable="false">
+                <use href="./assets/icons/icons.svg#bx-category"></use>
+              </svg>
+              Types of Cookies We Use
+            </h2>
+
+            <div class="cookie-type-grid">
+              <article class="cookie-card">
+                <h3>Essential Storage</h3>
+
+                <p>
+                  Required for the demo to function, including login state,
+                  session simulation, users, campaigns, and workspace data.
+                </p>
+              </article>
+
+              <article class="cookie-card">
+                <h3>Functional Preferences</h3>
+
+                <p>
+                  Used to remember small UI preferences and local workspace
+                  behavior when those preferences are available in the demo.
+                </p>
+              </article>
+
+              <article class="cookie-card">
+                <h3>Analytics Simulation</h3>
+
+                <p>
+                  In a real product, analytics could help improve the platform.
+                  <strong
+                    >In this demo, analytics are simulated only and no data is
+                    sent anywhere.</strong
+                  >
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <!-- ========== COOKIE CONTROLS ========== -->
+          <section
+            class="cookies-section fade-section dark-card-background"
+            aria-labelledby="cookies-controls-title"
+          >
+            <h2 class="cookies-section__title" id="cookies-controls-title">
+              <svg class="icon" aria-hidden="true" focusable="false">
+                <use href="./assets/icons/icons.svg#bx-cog"></use>
+              </svg>
+              Your Cookie Controls
+            </h2>
+
+            <p>You have full control over local demo data:</p>
+
+            <ul class="cookies-control-list">
+              <li>
+                You can clear all stored data by clearing your browser storage.
+              </li>
+              <li>
+                All demo data remains on your device and is not uploaded to a
+                server.
+              </li>
+              <li>No tracking or advertising cookies exist in this demo.</li>
+              <li>
+                Clearing local data will reset users, sessions, campaigns, and
+                saved assets.
+              </li>
+            </ul>
+
+            <button
+              id="clear-data-btn"
+              class="btn cookies-clear-btn"
+              type="button"
+            >
+              <svg class="icon" aria-hidden="true" focusable="false">
+                <use href="./assets/icons/icons.svg#bx-trash"></use>
+              </svg>
+              Clear Local Data
+            </button>
+
+            <p class="cookies-clear-warning">
+              This will log you out and reset the demo environment.
+            </p>
+          </section>
+
+          <!-- ========== CONTACT LINKS ========== -->
+          <section
+            class="cookies-section cookies-contact fade-section dark-card-background"
+            aria-labelledby="cookies-contact-title"
+          >
+            <h2 class="cookies-section__title" id="cookies-contact-title">
+              <svg class="icon" aria-hidden="true" focusable="false">
+                <use href="./assets/icons/icons.svg#bx-mail-send"></use>
+              </svg>
+              Questions?
+            </h2>
+
+            <p>
+              To learn more about how the demo handles information, visit the
+              <a href="./privacy.html">Privacy Policy</a>
+              or contact us through the
+              <a href="./contact.html">Contact</a>
+              page.
+            </p>
+          </section>
+        </section>
+      </main>
+
+      <!-- ========== FOOTER ========== -->
+      <footer id="footer"></footer>
+    </div>
+  </body>
+</html>

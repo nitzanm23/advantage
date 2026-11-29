@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    AdVantage: roadmap page (portfolio demo).
+    Sections: Header, Hero, Status Legend, Filters, Roadmap Board, Note, Footer.
+  -->
+
+  <head>
+    <!-- Basic Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Explore the AdVantage product roadmap for campaign creation tools, management workflows, analytics, AI assistance, and released demo capabilities."
+    />
+    <meta name="author" content="NM Dev · Nitzan Mizrachi" />
+    <meta name="theme-color" content="#176d61" />
+    <meta name="color-scheme" content="light dark" />
+
+    <title>Roadmap | AdVantage</title>
+
+    <link rel="icon" href="./assets/icons/favicon.ico" type="image/x-icon" />
+    <link
+      rel="canonical"
+      href="https://nitzanm23.github.io/advantage/roadmap.html"
+    />
+
+    <!-- Home screen install (Android, iOS) -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+
+    <!-- Social sharing preview (LinkedIn, Slack, WhatsApp, X); these require absolute URLs -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AdVantage" />
+    <meta property="og:title" content="Roadmap | AdVantage" />
+    <meta
+      property="og:description"
+      content="Explore the AdVantage product roadmap for campaign creation tools, management workflows, analytics, AI assistance, and released demo capabilities."
+    />
+    <meta
+      property="og:url"
+      content="https://nitzanm23.github.io/advantage/roadmap.html"
+    />
+    <meta
+      property="og:image"
+      content="https://nitzanm23.github.io/advantage/assets/images/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="AdVantage home page on desktop and phone, next to the project name and description"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Self-hosted fonts -->
+    <link rel="stylesheet" href="./vendor/fonts/fonts.css" />
+
+    <!-- Project styles -->
+    <link rel="stylesheet" href="./styles/base/tokens.css" />
+    <link rel="stylesheet" href="./styles/base/reset.css" />
+    <link rel="stylesheet" href="./styles/base/base.css" />
+    <link rel="stylesheet" href="./styles/base/layout.css" />
+    <link rel="stylesheet" href="./styles/components/navbar.css" />
+    <link rel="stylesheet" href="./styles/components/footer.css" />
+    <link rel="stylesheet" href="./styles/pages/roadmap.css" />
+    <link rel="stylesheet" href="./styles/shared/workspace.css" />
+    <link rel="stylesheet" href="./styles/shared/product.css" />
+    <link rel="stylesheet" href="./styles/shared/studio.css" />
+
+    <!-- Project scripts -->
+    <script type="module" src="./scripts/pages/roadmap.js"></script>
+    <script type="module" src="./scripts/components/product-shell.js"></script>
+  </head>
+
+  <body>
+    <div id="app-root" class="app-root">
+      <!-- ========== HEADER ========== -->
+      <header class="site-header">
+        <nav id="navbar" aria-label="Primary navigation"></nav>
+      </header>
+
+      <!-- ========== MAIN CONTENT ========== -->
+      <main class="page-wrapper roadmap-page page-enter">
+        <section
+          class="content layout-container"
+          aria-labelledby="roadmap-title"
+        >
+          <!-- ========== HERO SECTION ========== -->
+          <header
+            class="roadmap-hero fade-section"
+            aria-labelledby="roadmap-title"
+          >
+            <p class="roadmap-hero__eyebrow dark-eyebrow">What's next</p>
+
+            <h1 class="roadmap-title" id="roadmap-title">Product Roadmap</h1>
+
+            <p class="roadmap-subtitle">
+              A high-level, non-binding overview of where AdVantage is heading:
+              creation tools, campaign management, analytics, and AI-powered
+              assistance.
+            </p>
+
+            <p class="roadmap-meta">
+              This roadmap is for demo purposes only and does not represent a
+              real commercial plan.
+            </p>
+          </header>
+
+          <!-- ========== STATUS LEGEND ========== -->
+          <section
+            class="roadmap-legend fade-section"
+            aria-label="Status legend"
+          >
+            <div class="roadmap-legend__row">
+              <span class="roadmap-legend__label">Status legend</span>
+
+              <div class="roadmap-legend__badges">
+                <span class="roadmap-status-badge roadmap-status-badge--planned"
+                  >Planned</span
+                >
+                <span
+                  class="roadmap-status-badge roadmap-status-badge--progress"
+                  >In Progress</span
+                >
+                <span
+                  class="roadmap-status-badge roadmap-status-badge--released"
+                  >Released</span
+                >
+                <span class="roadmap-status-badge roadmap-status-badge--idea"
+                  >Idea</span
+                >
+              </div>
+            </div>
+          </section>
+
+          <!-- ========== FILTERS ========== -->
+          <section
+            class="roadmap-filters fade-section"
+            aria-label="Filter roadmap"
+          >
+            <button
+              class="roadmap-filter-chip is-active"
+              type="button"
+              data-filter="all"
+            >
+              All
+            </button>
+
+            <button
+              class="roadmap-filter-chip"
+              type="button"
+              data-filter="creation"
+            >
+              Creation
+            </button>
+
+            <button
+              class="roadmap-filter-chip"
+              type="button"
+              data-filter="management"
+            >
+              Management
+            </button>
+
+            <button
+              class="roadmap-filter-chip"
+              type="button"
+              data-filter="analytics"
+            >
+              Analytics
+            </button>
+
+            <button class="roadmap-filter-chip" type="button" data-filter="ai">
+              AI &amp; Automation
+            </button>
+          </section>
+
+          <!-- ========== ROADMAP BOARD ========== -->
+          <section
+            class="roadmap-board fade-section"
+            aria-label="AdVantage roadmap board"
+          >
+            <div class="roadmap-columns">
+              <!-- ========== PLANNED COLUMN ========== -->
+              <section
+                class="roadmap-column dark-card-background"
+                data-status="planned"
+                aria-labelledby="planned-title"
+              >
+                <header class="roadmap-column__header">
+                  <h2 id="planned-title">Planned</h2>
+                  <span class="roadmap-column__count" data-count-for="planned"
+                    >3</span
+                  >
+                </header>
+
+                <article
+                  class="roadmap-card"
+                  data-status="planned"
+                  data-category="creation"
+                >
+                  <div class="roadmap-card__header">
+                    <span class="roadmap-card__tag">Landing Pages</span>
+                    <span
+                      class="roadmap-status-pill roadmap-status-pill--planned"
+                      >Planned</span
+                    >
+                  </div>
+
+                  <h3>Section Library</h3>
+
+                  <p>
+                    Pre-built hero, pricing, testimonial, and FAQ sections that
+                    can be mixed and matched for faster landing page creation.
+                  </p>
+
+                  <p class="roadmap-card__meta">Target: upcoming iteration</p>
+                </article>
+
+                <article
+                  class="roadmap-card"
+                  data-status="planned"
+                  data-category="analytics"
+                >
+                  <div class="roadmap-card__header">
+                    <span class="roadmap-card__tag">Analytics</span>
+                    <span
+                      class="roadmap-status-pill roadmap-status-pill--planned"
+                      >Planned</span
+                    >
+                  </div>
+
+                  <h3>Multi-campaign Overview</h3>
+
+                  <p>
+                    Unified view for clicks, conversions, readiness, and
+                    engagement across all active campaigns.
+                  </p>
+
+                  <p class="roadmap-card__meta">Target: later iteration</p>
+                </article>
+
+                <article
+                  class="roadmap-card"
+                  data-status="planned"
+                  data-category="ai"
+                >
+                  <div class="roadmap-card__header">
+                    <span class="roadmap-card__tag">AI</span>
+                    <span
+                      class="roadmap-status-pill roadmap-status-pill--planned"
+                      >Planned</span
+                    >
+                  </div>
+
+                  <h3>AI Content Outlines</h3>
+
+                  <p>
+                    Generate initial content outlines for landing pages and
+                    newsletters while keeping brand tone and publishing control
+                    under human review.
+                  </p>
+
+                  <p class="roadmap-card__meta">Target: exploration</p>
+                </article>
+              </section>
+
+              <!-- ========== IN PROGRESS COLUMN ========== -->
+              <section
+                class="roadmap-column dark-card-background"
+                data-status="progress"
+                aria-labelledby="progress-title"
+              >
+                <header class="roadmap-column__header">
+                  <h2 id="progress-title">In Progress</h2>
+                  <span class="roadmap-column__count" data-count-for="progress"
+                    >3</span
+                  >
+                </header>
+
+                <article
+                  class="roadmap-card"
+                  data-status="progress"
+                  data-category="management"
+                >
+                  <div class="roadmap-card__header">
+                    <span class="roadmap-card__tag">Campaigns</span>
+                    <span
+                      class="roadmap-status-pill roadmap-status-pill--progress"
+                    >
+                      In Progress
+                    </span>
+                  </div>
+
+                  <h3>Campaign Calendar</h3>
+
+                  <p>
+                    A calendar view of every campaign's start and end dates, to
+                    spot overlaps and gaps across the workspace.
+                  </p>
+
+                  <p class="roadmap-card__meta">
+                    A concept for a later version, not in the demo yet.
+                  </p>
+                </article>
+
+                <article
+                  class="roadmap-card"
+                  data-status="progress"
+                  data-category="creation"
+                >
+                  <div class="roadmap-card__header">
+                    <span class="roadmap-card__tag">Email</span>
+                    <span
+                      class="roadmap-status-pill roadmap-status-pill--progress"
+                    >
+                      In Progress
+                    </span>
+                  </div>
+
+                  <h3>Drag-style Email Layouts</h3>
+
+                  <p>
+                    Block-based structure for building newsletters visually with
+                    reusable templates and campaign-aware content sections.
+                  </p>
+
+                  <p class="roadmap-card__meta">
+                    Initial layouts under design.
+                  </p>
+                </article>
+
+                <article
+                  class="roadmap-card"
+                  data-status="progress"
+                  data-category="ai"
+                >
+                  <div class="roadmap-card__header">
+                    <span class="roadmap-card__tag">AI Safety</span>
+                    <span
+                      class="roadmap-status-pill roadmap-status-pill--progress"
+                    >
+                      In Progress
+                    </span>
+                  </div>
+
+                  <h3>AI Review Guidelines</h3>
+
+                  <p>
+                    Clear guardrails, copy guidelines, and human-review
+                    expectations integrated into conceptual AI workflows.
+                  </p>
+
+                  <p class="roadmap-card__meta">
+                    Aligned with AI Safety Statement.
+                  </p>
+                </article>
+              </section>
+
+              <!-- ========== RELEASED COLUMN ========== -->
+              <section
+                class="roadmap-column dark-card-background"
+                data-status="released"
+                aria-labelledby="released-title"
+              >
+                <header class="roadmap-column__header">
+                  <h2 id="released-title">Released (Demo)</h2>
+                  <span class="roadmap-column__count" data-count-for="released"
+                    >3</span
+                  >
+                </header>
+
+                <article
+                  class="roadmap-card"
+                  data-status="released"
+                  data-category="creation"
+                >
+                  <div class="roadmap-card__header">
+                    <span class="roadmap-card__tag">Core Experience</span>
+                    <span
+                      class="roadmap-status-pill roadmap-status-pill--released"
+                      >Released</span
+                    >
+                  </div>
+
+                  <h3>Authentication &amp; Sessions</h3>
+
+                  <p>
+                    Registration, login, password hashing, and session handling
+                    stored in the browser for this local-first demo.
+                  </p>
+
+                  <p class="roadmap-card__meta">
+                    Available now in the demo environment.
+                  </p>
+                </article>
+
+                <article
+                  class="roadmap-card"
+                  data-status="released"
+                  data-category="management"
+                >
+                  <div class="roadmap-card__header">
+                    <span class="roadmap-card__tag">Dashboard</span>
+                    <span
+                      class="roadmap-status-pill roadmap-status-pill--released"
+                      >Released</span
+                    >
+                  </div>
+
+                  <h3>Welcome Dashboard</h3>
+
+                  <p>
+                    Personalized greeting, campaign overview, asset entry
+                    points, and workspace navigation for logged-in users.
+                  </p>
+
+                  <p class="roadmap-card__meta">
+                    Shipped as part of the main AdVantage demo.
+                  </p>
+                </article>
+
+                <article
+                  class="roadmap-card"
+                  data-status="released"
+                  data-category="ai"
+                >
+                  <div class="roadmap-card__header">
+                    <span class="roadmap-card__tag">Safety</span>
+                    <span
+                      class="roadmap-status-pill roadmap-status-pill--released"
+                      >Released</span
+                    >
+                  </div>
+
+                  <h3>AI Safety &amp; Security Pages</h3>
+
+                  <p>
+                    Public documentation showing how a SaaS product could
+                    communicate AI safety, privacy, and security expectations.
+                  </p>
+
+                  <p class="roadmap-card__meta">
+                    Included in this demo project.
+                  </p>
+                </article>
+              </section>
+            </div>
+          </section>
+
+          <!-- ========== FOOTNOTE ========== -->
+          <section class="roadmap-footnote fade-section">
+            <p>
+              This roadmap is illustrative only. In a real production
+              environment, items, scope, and timing could change at any time and
+              should not be treated as a commitment.
+            </p>
+          </section>
+        </section>
+      </main>
+
+      <!-- ========== FOOTER ========== -->
+      <footer id="footer"></footer>
+    </div>
+  </body>
+</html>

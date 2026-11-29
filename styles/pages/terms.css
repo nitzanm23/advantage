@@ -1,0 +1,220 @@
+/**
+ * AdVantage: terms page.
+ *
+ * Hero, table of contents, and the policy blocks.
+ */
+
+/* ========== TERMS PAGE ========== */
+.terms-page {
+  padding: calc(var(--layout-navbar-height-desktop) + var(--space-xl)) 0
+    var(--space-xxl);
+}
+
+/* ========== HERO SECTION ========== */
+.terms-hero {
+  max-width: 900px;
+  margin: 0 auto var(--space-xxl);
+  text-align: center;
+}
+
+.terms-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  width: max-content;
+  margin-bottom: var(--space-sm);
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--color-primary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(10px);
+}
+
+.terms-title {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: clamp(2.4rem, 6vw, 4.8rem);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  letter-spacing: -0.05em;
+  text-shadow: var(--text-shadow-soft);
+}
+
+.terms-subtitle {
+  max-width: 760px;
+  margin: var(--space-md) auto 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-relaxed);
+}
+
+.terms-note {
+  max-width: 760px;
+  margin: var(--space-sm) auto 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+}
+
+.terms-note strong {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* ========== TABLE OF CONTENTS ========== */
+.terms-toc {
+  max-width: 900px;
+  margin: 0 auto var(--space-xl);
+  padding: var(--space-lg);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-xl);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: var(--shadow-sm);
+}
+
+.terms-toc__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xxs);
+  margin-bottom: var(--space-sm);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.terms-toc__title .icon {
+  color: var(--color-primary);
+  font-size: 1.5rem;
+}
+
+.terms-toc__list {
+  display: grid;
+  gap: 0.45rem;
+  padding-left: 1.2rem;
+}
+
+.terms-toc__list li {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+}
+
+.terms-toc__list a {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+  transition:
+    color var(--transition-fast),
+    opacity var(--transition-fast);
+}
+
+.terms-toc__list a:hover {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ========== TERMS CONTENT ========== */
+.terms-content {
+  display: grid;
+  gap: var(--space-lg);
+  max-width: 900px;
+  margin: 0 auto var(--space-xxl);
+}
+
+/* ========== TERMS BLOCK ========== */
+.terms-block {
+  padding: var(--space-lg);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-xl);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.terms-block:hover {
+  border-color: rgba(23, 109, 97, 0.22);
+  box-shadow: var(--shadow-md);
+}
+
+.terms-section-title {
+  margin-bottom: var(--space-sm);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-snug);
+}
+
+.terms-block p,
+.terms-block li {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+}
+
+.terms-block p + p {
+  margin-top: var(--space-sm);
+}
+
+.terms-block ul {
+  display: grid;
+  gap: 0.4rem;
+  margin-block: var(--space-sm);
+  padding-left: 1.15rem;
+}
+
+.terms-block li::marker {
+  color: var(--color-primary);
+}
+
+.terms-block strong {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.terms-block a {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.terms-block a:hover {
+  color: var(--color-primary-dark);
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+@media (max-width: 767.98px) {
+  .terms-page {
+    padding-top: calc(var(--layout-navbar-height-mobile) + var(--space-lg));
+  }
+
+  .terms-toc,
+  .terms-block {
+    padding: var(--space-md);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .terms-title {
+    font-size: clamp(2.1rem, 13vw, 3.5rem);
+  }
+
+  .terms-content {
+    gap: var(--space-md);
+    margin-bottom: var(--space-xl);
+  }
+
+  .terms-toc {
+    margin-bottom: var(--space-lg);
+  }
+}

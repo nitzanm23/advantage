@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    AdVantage: campaigns page for signed-in users (portfolio demo).
+    Sections: Header, Hero, Search and Filters, Campaign Cards, Create and Edit Dialog, Delete Dialog, Footer.
+  -->
+
+  <head>
+    <!-- Basic Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Manage AdVantage campaigns, filter by status, search campaigns, and create or edit campaign timelines and assets."
+    />
+    <meta name="author" content="NM Dev · Nitzan Mizrachi" />
+    <meta name="theme-color" content="#176d61" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Signed-in workspace page: keep it out of search results -->
+    <meta name="robots" content="noindex" />
+
+    <title>Campaigns | AdVantage</title>
+
+    <link rel="icon" href="./assets/icons/favicon.ico" type="image/x-icon" />
+
+    <!-- Home screen install (Android, iOS) -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+
+    <!-- Self-hosted fonts -->
+    <link rel="stylesheet" href="./vendor/fonts/fonts.css" />
+
+    <!-- Project styles -->
+    <link rel="stylesheet" href="./styles/base/tokens.css" />
+    <link rel="stylesheet" href="./styles/base/reset.css" />
+    <link rel="stylesheet" href="./styles/base/base.css" />
+    <link rel="stylesheet" href="./styles/base/layout.css" />
+    <link rel="stylesheet" href="./styles/components/navbar.css" />
+    <link rel="stylesheet" href="./styles/components/footer.css" />
+    <link rel="stylesheet" href="./styles/pages/campaigns.css" />
+    <link rel="stylesheet" href="./styles/shared/workspace.css" />
+    <link rel="stylesheet" href="./styles/shared/product.css" />
+    <link rel="stylesheet" href="./styles/shared/studio.css" />
+
+    <!-- Project scripts -->
+    <script type="module" src="./scripts/pages/campaigns.js"></script>
+    <script type="module" src="./scripts/features/workspace-tools.js"></script>
+    <script type="module" src="./scripts/components/product-shell.js"></script>
+  </head>
+
+  <body>
+    <!-- ========== HEADER ========== -->
+    <header class="site-header">
+      <nav id="navbar" aria-label="Primary navigation"></nav>
+    </header>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="page-wrapper campaigns-page page-enter">
+      <section
+        class="content layout-container campaigns"
+        aria-labelledby="campaigns-title"
+      >
+        <!-- ========== HERO ========== -->
+        <header class="campaigns-hero fade-section">
+          <div class="campaigns-hero__content">
+            <p class="campaigns-hero__eyebrow">Your workspace</p>
+
+            <h1 class="campaigns-hero__title" id="campaigns-title">
+              Campaigns
+            </h1>
+
+            <p class="campaigns-hero__subtitle" id="campaigns-subtitle">
+              Group your landing pages, newsletters, and banners under clear
+              campaign initiatives.
+            </p>
+          </div>
+
+          <div class="campaigns-hero__actions">
+            <label class="campaigns-search">
+              <svg
+                class="icon campaigns-search__icon"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <use href="./assets/icons/icons.svg#bx-search"></use>
+              </svg>
+              <input
+                class="campaigns-search__input"
+                id="campaign-search"
+                type="search"
+                placeholder="Search campaigns..."
+                autocomplete="off"
+              />
+            </label>
+
+            <a class="btn btn-secondary" href="./templates.html"
+              >Start from a template</a
+            >
+            <button class="btn btn-primary" id="btn-new-campaign" type="button">
+              <svg class="icon" aria-hidden="true" focusable="false">
+                <use href="./assets/icons/icons.svg#bx-plus"></use>
+              </svg>
+              New Campaign
+            </button>
+          </div>
+        </header>
+
+        <!-- ========== FILTERS ========== -->
+        <section class="campaigns-toolbar fade-section">
+          <button
+            class="campaigns-filter is-active"
+            data-status="all"
+            type="button"
+          >
+            All
+          </button>
+          <button class="campaigns-filter" data-status="active" type="button">
+            Active
+          </button>
+          <button class="campaigns-filter" data-status="upcoming" type="button">
+            Upcoming
+          </button>
+          <button class="campaigns-filter" data-status="ended" type="button">
+            Ended
+          </button>
+          <button class="campaigns-filter" data-status="draft" type="button">
+            Drafts
+          </button>
+        </section>
+
+        <!-- ========== CAMPAIGNS GRID ========== -->
+        <section
+          class="campaigns-section fade-section"
+          aria-labelledby="campaigns-list-title"
+        >
+          <h2 class="sr-only" id="campaigns-list-title">Campaigns list</h2>
+
+          <div class="campaigns-empty" id="campaigns-empty" hidden>
+            <svg
+              class="icon campaigns-empty__icon"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <use href="./assets/icons/icons.svg#bx-folder-open"></use>
+            </svg>
+            <h3 class="campaigns-empty__title">No campaigns yet</h3>
+            <p class="campaigns-empty__text">
+              Create your first campaign to group landing pages, banners, and
+              email flows under one strategy.
+            </p>
+            <button
+              class="btn btn-primary btn-small"
+              id="campaigns-empty-create"
+              type="button"
+            >
+              Create first campaign
+            </button>
+          </div>
+
+          <div
+            class="campaigns-grid"
+            id="campaigns-grid"
+            aria-live="polite"
+          ></div>
+        </section>
+      </section>
+    </main>
+
+    <!-- ========== CREATE / EDIT CAMPAIGN MODAL ========== -->
+    <div id="campaign-modal" class="modal-overlay" hidden>
+      <section
+        class="modal-dialog campaigns-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="campaign-modal-title"
+        aria-describedby="campaign-modal-description"
+      >
+        <header class="campaigns-modal__header">
+          <h2 class="campaigns-modal__title" id="campaign-modal-title">
+            Create new campaign
+          </h2>
+          <button
+            class="campaigns-modal__close"
+            id="campaign-modal-close"
+            type="button"
+            aria-label="Close campaign modal"
+          >
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use href="./assets/icons/icons.svg#bx-x"></use>
+            </svg>
+          </button>
+        </header>
+
+        <p class="campaigns-modal__description" id="campaign-modal-description">
+          Give your campaign a clear name and choose a realistic timeframe. You
+          can also save it as a draft and set the dates later.
+        </p>
+
+        <form id="campaign-form" class="campaigns-form" novalidate>
+          <div class="campaigns-form__field">
+            <label class="campaigns-form__label" for="campaign-name"
+              >Campaign name</label
+            >
+            <input
+              class="campaigns-form__input"
+              id="campaign-name"
+              name="name"
+              type="text"
+              minlength="3"
+              placeholder="Spring Launch 2026"
+              autocomplete="off"
+              required
+            />
+            <small class="campaigns-form__error" id="err-name"></small>
+          </div>
+
+          <div class="campaigns-form__row">
+            <div class="campaigns-form__field">
+              <label class="campaigns-form__label" for="campaign-start"
+                >Start date &amp; time</label
+              >
+              <input
+                class="campaigns-form__input"
+                id="campaign-start"
+                name="startDate"
+                type="datetime-local"
+              />
+              <small class="campaigns-form__error" id="err-start"></small>
+            </div>
+
+            <div class="campaigns-form__field">
+              <label class="campaigns-form__label" for="campaign-end"
+                >End date &amp; time</label
+              >
+              <input
+                class="campaigns-form__input"
+                id="campaign-end"
+                name="endDate"
+                type="datetime-local"
+              />
+              <small class="campaigns-form__error" id="err-end"></small>
+            </div>
+          </div>
+
+          <div class="campaigns-form__field campaigns-form__field--checkbox">
+            <label class="campaigns-form__checkbox">
+              <input id="campaign-is-draft" type="checkbox" />
+              <span>Save as draft without campaign dates</span>
+            </label>
+          </div>
+
+          <div class="campaigns-form__field">
+            <label class="campaigns-form__label" for="campaign-description">
+              Description
+              <span class="campaigns-form__optional">(optional)</span>
+            </label>
+            <textarea
+              class="campaigns-form__textarea"
+              id="campaign-description"
+              name="description"
+              rows="4"
+              placeholder="Example: Multi-channel launch for a new product line."
+            ></textarea>
+          </div>
+
+          <p
+            class="campaigns-form__global-error"
+            id="campaign-global-error"
+            hidden
+          ></p>
+
+          <div class="campaigns-modal__actions">
+            <button
+              class="btn btn-secondary dark-btn-secondary"
+              id="campaign-cancel"
+              type="button"
+            >
+              Cancel
+            </button>
+            <button class="btn btn-primary" id="campaign-submit" type="submit">
+              Create campaign
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- ========== DELETE MODAL ========== -->
+    <div id="delete-modal" class="modal-overlay" hidden>
+      <section
+        class="modal-dialog campaigns-modal campaigns-modal--danger"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="delete-modal-title"
+        aria-describedby="delete-modal-text"
+      >
+        <header class="campaigns-modal__header">
+          <h2 class="campaigns-modal__title" id="delete-modal-title">
+            Delete campaign
+          </h2>
+          <button
+            class="campaigns-modal__close"
+            id="delete-modal-close"
+            type="button"
+            aria-label="Close delete modal"
+          >
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use href="./assets/icons/icons.svg#bx-x"></use>
+            </svg>
+          </button>
+        </header>
+
+        <p class="campaigns-modal__description" id="delete-modal-text">
+          Are you sure you want to delete this campaign?
+        </p>
+
+        <div class="campaigns-modal__actions">
+          <button
+            class="btn btn-secondary dark-btn-secondary"
+            id="delete-cancel"
+            type="button"
+          >
+            Cancel
+          </button>
+          <button class="btn btn-danger" id="delete-confirm" type="button">
+            Delete
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer id="footer"></footer>
+  </body>
+</html>

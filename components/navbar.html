@@ -1,0 +1,120 @@
+<!-- AdVantage: shared navbar, loaded into every page by scripts/components/navbar.js. -->
+
+<div class="navbar">
+  <!-- ========== BRAND ========== -->
+  <a
+    class="navbar__brand"
+    id="navbar-logo-link"
+    href="./index.html"
+    aria-label="AdVantage home"
+  >
+    <img
+      class="navbar__logo"
+      src="./assets/logos/logo.svg"
+      width="389"
+      height="121"
+      alt="AdVantage"
+      draggable="false"
+      loading="eager"
+    />
+  </a>
+
+  <!-- ========== MOBILE TOGGLE ========== -->
+  <button
+    class="navbar__toggle"
+    id="menu-icon"
+    type="button"
+    aria-label="Open navigation menu"
+    aria-expanded="false"
+    aria-controls="nav-links"
+  >
+    <span class="navbar__toggle-line"></span>
+  </button>
+
+  <!-- ========== NAV LINKS ========== -->
+  <ul class="navbar__links" id="nav-links">
+    <li class="navbar__item">
+      <a class="navbar__link" href="./index.html" data-nav="index">Home</a>
+    </li>
+
+    <li class="navbar__item">
+      <a class="navbar__link" href="./templates.html" data-nav="templates"
+        >Templates</a
+      >
+    </li>
+
+    <li class="navbar__item" data-visible="guest">
+      <a class="navbar__link" href="./about.html" data-nav="about">About</a>
+    </li>
+
+    <li class="navbar__item" data-visible="guest">
+      <a class="navbar__link" href="./services.html" data-nav="services"
+        >Services</a
+      >
+    </li>
+
+    <li class="navbar__item" data-visible="auth">
+      <a
+        class="navbar__link"
+        href="./dashboard.html"
+        data-nav="dashboard"
+        data-requires-auth="true"
+      >
+        Dashboard
+      </a>
+    </li>
+
+    <li class="navbar__item" data-visible="auth">
+      <a
+        class="navbar__link"
+        href="./campaigns.html"
+        data-nav="campaigns"
+        data-requires-auth="true"
+      >
+        Campaigns
+      </a>
+    </li>
+
+    <li class="navbar__item">
+      <a class="navbar__link" href="./pricing.html" data-nav="pricing"
+        >Pricing</a
+      >
+    </li>
+
+    <li class="navbar__item">
+      <a class="navbar__link" href="./contact.html" data-nav="contact"
+        >Contact</a
+      >
+    </li>
+
+    <li class="navbar__item">
+      <button class="navbar__theme-toggle" type="button" data-theme-toggle>
+        <svg
+          class="icon"
+          aria-hidden="true"
+          focusable="false"
+          data-theme-toggle-icon
+        >
+          <use href="./assets/icons/icons.svg#bx-moon"></use>
+        </svg>
+        <span data-theme-toggle-text>Dark</span>
+      </button>
+    </li>
+
+    <li class="navbar__item" data-visible="guest">
+      <a class="navbar__button" id="auth-entry-link" href="./login.html">
+        Login / Sign Up
+      </a>
+    </li>
+
+    <li class="navbar__item" data-visible="auth">
+      <button
+        class="navbar__button navbar__button--danger"
+        id="logout-btn"
+        type="button"
+      >
+        Logout
+      </button>
+    </li>
+  </ul>
+</div>

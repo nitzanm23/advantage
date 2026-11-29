@@ -1,0 +1,210 @@
+/**
+ * AdVantage: layout.
+ *
+ * Containers, page wrapper, sections, cards, dialogs, and grids shared by every page.
+ */
+
+/* ========== PAGE WRAPPER ========== */
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: var(--layout-navbar-height-desktop);
+}
+
+.content,
+.page-main {
+  flex: 1;
+}
+
+/* ========== CONTAINERS ========== */
+.layout-container {
+  width: 100%;
+  max-width: var(--layout-container-max-width);
+  margin-inline: auto;
+  padding-inline: var(--layout-container-padding-inline-desktop);
+}
+
+.container {
+  width: min(100% - 2rem, var(--layout-container-max-width));
+  margin-inline: auto;
+}
+
+/* ========== SECTIONS ========== */
+.section {
+  padding-block: var(--space-xl);
+}
+
+.section--compact {
+  padding-block: var(--space-lg);
+}
+
+.section--spacious {
+  padding-block: var(--space-3xl);
+}
+
+.section-title {
+  margin-bottom: var(--space-sm);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.section-subtitle,
+.section-intro {
+  max-width: 720px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-relaxed);
+}
+
+/* ========== FLEX UTILITIES ========== */
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ========== GRID UTILITIES ========== */
+.grid {
+  display: grid;
+}
+
+.grid-auto-fit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: var(--space-lg);
+}
+
+.grid-auto-fill {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: var(--space-lg);
+}
+
+/* ========== SURFACES ========== */
+.card,
+.surface-card {
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.glass-card {
+  border: 1px solid rgba(124, 150, 138, 0.45);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: var(--shadow-container);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+
+/* ========== PILLS / CHIPS ========== */
+.pill,
+.chip,
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xxs);
+  width: max-content;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-xs);
+  line-height: 1.2;
+}
+
+.pill-soft,
+.chip-soft {
+  background: rgba(16, 40, 33, 0.06);
+  color: var(--color-text-primary);
+}
+
+/* ========== MODALS ========== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-layer-modal);
+  display: grid;
+  place-items: center;
+  padding: var(--space-md);
+  background: rgba(16, 40, 33, 0.58);
+  backdrop-filter: blur(8px);
+}
+
+.modal-overlay[hidden] {
+  display: none !important;
+}
+
+.modal-dialog {
+  width: min(100%, 520px);
+  max-height: min(90vh, 760px);
+  overflow-y: auto;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ========== PAGE MOTION ========== */
+.page-enter {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: page-slide-fade-in 0.45s ease-out forwards;
+}
+
+@keyframes page-slide-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+@media (max-width: 767.98px) {
+  .page-wrapper {
+    padding-top: var(--layout-navbar-height-mobile);
+  }
+
+  .layout-container {
+    padding-inline: var(--layout-container-padding-inline-mobile);
+  }
+
+  .section {
+    padding-block: var(--space-lg);
+  }
+
+  .section--spacious {
+    padding-block: var(--space-xl);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}

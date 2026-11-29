@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    AdVantage: campaign page for signed-in users (portfolio demo).
+    Sections: Header, Campaign Hero, Asset Sections, Asset Dialog, Delete Dialog, Footer.
+  -->
+
+  <head>
+    <!-- Basic Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="View and manage a single AdVantage campaign with landing pages, newsletters, and banner assets."
+    />
+    <meta name="author" content="NM Dev · Nitzan Mizrachi" />
+    <meta name="theme-color" content="#176d61" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Signed-in workspace page: keep it out of search results -->
+    <meta name="robots" content="noindex" />
+
+    <title>Campaign | AdVantage</title>
+
+    <link rel="icon" href="./assets/icons/favicon.ico" type="image/x-icon" />
+
+    <!-- Home screen install (Android, iOS) -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+
+    <!-- Self-hosted fonts -->
+    <link rel="stylesheet" href="./vendor/fonts/fonts.css" />
+
+    <!-- Project styles -->
+    <link rel="stylesheet" href="./styles/base/tokens.css" />
+    <link rel="stylesheet" href="./styles/base/reset.css" />
+    <link rel="stylesheet" href="./styles/base/base.css" />
+    <link rel="stylesheet" href="./styles/base/layout.css" />
+    <link rel="stylesheet" href="./styles/components/navbar.css" />
+    <link rel="stylesheet" href="./styles/components/footer.css" />
+    <link rel="stylesheet" href="./styles/pages/campaign.css" />
+    <link rel="stylesheet" href="./styles/shared/workspace.css" />
+    <link rel="stylesheet" href="./styles/shared/product.css" />
+    <link rel="stylesheet" href="./styles/shared/studio.css" />
+
+    <!-- Project scripts -->
+    <script type="module" src="./scripts/pages/campaign.js"></script>
+    <script type="module" src="./scripts/features/workspace-tools.js"></script>
+    <script type="module" src="./scripts/components/product-shell.js"></script>
+  </head>
+
+  <body>
+    <!-- ========== HEADER ========== -->
+    <header class="site-header">
+      <nav id="navbar" aria-label="Primary navigation"></nav>
+    </header>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="page-wrapper campaign-page page-enter">
+      <section
+        class="content layout-container campaign"
+        aria-labelledby="campaign-title"
+      >
+        <!-- ========== HERO ========== -->
+        <header class="campaign-hero">
+          <div class="campaign-hero__content fade-section">
+            <a class="campaign-hero__back-link" href="./campaigns.html">
+              Back to campaigns
+            </a>
+
+            <p class="campaign-hero__eyebrow">Campaign</p>
+
+            <div class="campaign-hero__title-row">
+              <h1 class="campaign-hero__title" id="campaign-title">Campaign</h1>
+              <span class="campaign-status-pill" id="campaign-status"
+                >Draft</span
+              >
+            </div>
+
+            <p class="campaign-hero__description" id="campaign-description">
+              Loading campaign details...
+            </p>
+
+            <div class="campaign-hero__meta">
+              <span id="campaign-dates">Dates unavailable</span>
+              <span aria-hidden="true">·</span>
+              <span id="campaign-updated">Updated: -</span>
+            </div>
+          </div>
+
+          <aside
+            class="campaign-summary fade-section"
+            aria-labelledby="campaign-summary-title"
+          >
+            <h2 class="campaign-summary__title" id="campaign-summary-title">
+              Assets summary
+            </h2>
+
+            <ul class="campaign-summary__list">
+              <li class="campaign-summary__item">
+                <span>Landing pages</span>
+                <strong id="summary-landing-count">0</strong>
+              </li>
+              <li class="campaign-summary__item">
+                <span>Newsletters</span>
+                <strong id="summary-newsletter-count">0</strong>
+              </li>
+              <li class="campaign-summary__item">
+                <span>Banners</span>
+                <strong id="summary-banner-count">0</strong>
+              </li>
+            </ul>
+          </aside>
+        </header>
+
+        <!-- ========== ASSET SECTIONS ========== -->
+        <section class="campaign-assets-grid" aria-label="Campaign assets">
+          <article
+            class="campaign-assets-section dark-card-background fade-section"
+            aria-labelledby="landing-assets-title"
+          >
+            <header class="campaign-assets-section__header">
+              <div>
+                <h2
+                  class="campaign-assets-section__title"
+                  id="landing-assets-title"
+                >
+                  Landing Pages
+                </h2>
+                <p class="campaign-assets-section__subtitle">
+                  Create and manage conversion-focused pages.
+                </p>
+              </div>
+
+              <button
+                class="btn btn-primary btn-small"
+                type="button"
+                data-create-asset="landingPages"
+              >
+                New landing
+              </button>
+            </header>
+
+            <div
+              id="landing-list"
+              class="campaign-asset-list"
+              aria-live="polite"
+            ></div>
+
+            <p id="empty-landing" class="campaign-assets-section__empty">
+              No landing pages yet.
+            </p>
+          </article>
+
+          <article
+            class="campaign-assets-section dark-card-background fade-section"
+            aria-labelledby="newsletter-assets-title"
+          >
+            <header class="campaign-assets-section__header">
+              <div>
+                <h2
+                  class="campaign-assets-section__title"
+                  id="newsletter-assets-title"
+                >
+                  Newsletters
+                </h2>
+                <p class="campaign-assets-section__subtitle">
+                  Build email content for campaign communication.
+                </p>
+              </div>
+
+              <button
+                class="btn btn-primary btn-small"
+                type="button"
+                data-create-asset="newsletters"
+              >
+                New newsletter
+              </button>
+            </header>
+
+            <div
+              id="newsletter-list"
+              class="campaign-asset-list"
+              aria-live="polite"
+            ></div>
+
+            <p id="empty-newsletter" class="campaign-assets-section__empty">
+              No newsletters yet.
+            </p>
+          </article>
+
+          <article
+            class="campaign-assets-section dark-card-background fade-section"
+            aria-labelledby="banner-assets-title"
+          >
+            <header class="campaign-assets-section__header">
+              <div>
+                <h2
+                  class="campaign-assets-section__title"
+                  id="banner-assets-title"
+                >
+                  Banners
+                </h2>
+                <p class="campaign-assets-section__subtitle">
+                  Design visual ads and promotional banners.
+                </p>
+              </div>
+
+              <button
+                class="btn btn-primary btn-small"
+                type="button"
+                data-create-asset="banners"
+              >
+                New banner
+              </button>
+            </header>
+
+            <div
+              id="banner-list"
+              class="campaign-asset-list"
+              aria-live="polite"
+            ></div>
+
+            <p id="empty-banner" class="campaign-assets-section__empty">
+              No banners yet.
+            </p>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <!-- ========== ASSET MODAL ========== -->
+    <div id="asset-modal" class="modal-overlay" hidden>
+      <section
+        class="modal-dialog campaign-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="asset-modal-title"
+        aria-describedby="asset-modal-description"
+      >
+        <header class="campaign-modal__header">
+          <h2 class="campaign-modal__title" id="asset-modal-title">
+            Create asset
+          </h2>
+          <button
+            class="campaign-modal__close"
+            id="asset-modal-close"
+            type="button"
+            aria-label="Close asset modal"
+          >
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use href="./assets/icons/icons.svg#bx-x"></use>
+            </svg>
+          </button>
+        </header>
+
+        <p class="campaign-modal__description" id="asset-modal-description">
+          Name your asset and continue to the relevant editor.
+        </p>
+
+        <form id="asset-form" class="campaign-form" novalidate>
+          <div class="campaign-form__field">
+            <label class="campaign-form__label" for="asset-name"
+              >Asset name</label
+            >
+            <input
+              class="campaign-form__input"
+              id="asset-name"
+              name="name"
+              type="text"
+              placeholder="Example: Spring launch landing page"
+              autocomplete="off"
+              required
+            />
+            <small class="campaign-form__error" id="asset-name-error"></small>
+          </div>
+
+          <p
+            class="campaign-form__global-error"
+            id="asset-global-error"
+            hidden
+          ></p>
+
+          <div class="campaign-modal__actions">
+            <button
+              class="btn btn-secondary dark-btn-secondary"
+              id="asset-cancel"
+              type="button"
+            >
+              Cancel
+            </button>
+            <button class="btn btn-primary" id="asset-submit" type="submit">
+              Continue
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- ========== DELETE ASSET MODAL ========== -->
+    <div id="delete-asset-modal" class="modal-overlay" hidden>
+      <section
+        class="modal-dialog campaign-modal campaign-modal--danger"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="delete-asset-title"
+        aria-describedby="delete-asset-description"
+      >
+        <header class="campaign-modal__header">
+          <h2 class="campaign-modal__title" id="delete-asset-title">
+            Delete asset
+          </h2>
+          <button
+            class="campaign-modal__close"
+            id="delete-asset-close"
+            type="button"
+            aria-label="Close delete asset modal"
+          >
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use href="./assets/icons/icons.svg#bx-x"></use>
+            </svg>
+          </button>
+        </header>
+
+        <p class="campaign-modal__description" id="delete-asset-description">
+          Are you sure you want to delete this asset?
+        </p>
+
+        <div class="campaign-modal__actions">
+          <button
+            class="btn btn-secondary dark-btn-secondary"
+            id="delete-asset-cancel"
+            type="button"
+          >
+            Cancel
+          </button>
+          <button
+            class="btn campaign-asset-card__btn--danger"
+            id="delete-asset-confirm"
+            type="button"
+          >
+            Delete
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer id="footer"></footer>
+  </body>
+</html>

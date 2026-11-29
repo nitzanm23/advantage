@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    AdVantage: contact page (portfolio demo).
+    Sections: Header, Hero, Contact Cards, Contact Form, Footer.
+  -->
+
+  <head>
+    <!-- Basic Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Contact AdVantage for general questions, bug reports, feature ideas, and workspace feedback."
+    />
+    <meta name="author" content="NM Dev · Nitzan Mizrachi" />
+    <meta name="theme-color" content="#176d61" />
+    <meta name="color-scheme" content="light dark" />
+
+    <title>Contact | AdVantage</title>
+
+    <link rel="icon" href="./assets/icons/favicon.ico" type="image/x-icon" />
+    <link
+      rel="canonical"
+      href="https://nitzanm23.github.io/advantage/contact.html"
+    />
+
+    <!-- Home screen install (Android, iOS) -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+
+    <!-- Social sharing preview (LinkedIn, Slack, WhatsApp, X); these require absolute URLs -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AdVantage" />
+    <meta property="og:title" content="Contact | AdVantage" />
+    <meta
+      property="og:description"
+      content="Contact AdVantage for general questions, bug reports, feature ideas, and workspace feedback."
+    />
+    <meta
+      property="og:url"
+      content="https://nitzanm23.github.io/advantage/contact.html"
+    />
+    <meta
+      property="og:image"
+      content="https://nitzanm23.github.io/advantage/assets/images/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="AdVantage home page on desktop and phone, next to the project name and description"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Self-hosted fonts -->
+    <link rel="stylesheet" href="./vendor/fonts/fonts.css" />
+
+    <!-- Project styles -->
+    <link rel="stylesheet" href="./styles/base/tokens.css" />
+    <link rel="stylesheet" href="./styles/base/reset.css" />
+    <link rel="stylesheet" href="./styles/base/base.css" />
+    <link rel="stylesheet" href="./styles/base/layout.css" />
+    <link rel="stylesheet" href="./styles/components/navbar.css" />
+    <link rel="stylesheet" href="./styles/components/footer.css" />
+    <link rel="stylesheet" href="./styles/pages/contact.css" />
+    <link rel="stylesheet" href="./styles/shared/workspace.css" />
+    <link rel="stylesheet" href="./styles/shared/product.css" />
+    <link rel="stylesheet" href="./styles/shared/studio.css" />
+
+    <!-- Project scripts -->
+    <script type="module" src="./scripts/pages/contact.js"></script>
+    <script type="module" src="./scripts/components/product-shell.js"></script>
+  </head>
+
+  <body>
+    <div id="app-root" class="app-root">
+      <!-- ========== HEADER ========== -->
+      <header class="site-header">
+        <nav id="navbar" aria-label="Primary navigation"></nav>
+      </header>
+
+      <!-- ========== MAIN CONTENT ========== -->
+      <main class="page-wrapper contact-page page-enter">
+        <section
+          class="content layout-container"
+          aria-labelledby="contact-title"
+        >
+          <!-- ========== HERO SECTION ========== -->
+          <header
+            class="contact-hero fade-section"
+            aria-labelledby="contact-title"
+          >
+            <div class="contact-hero__inner">
+              <div class="contact-hero__text">
+                <p class="contact-hero__eyebrow dark-eyebrow">Get in touch</p>
+
+                <h1 class="contact-hero__title" id="contact-title">
+                  Contact AdVantage
+                </h1>
+
+                <p class="contact-hero__subtitle">
+                  Have a question about campaigns, features, or how this demo
+                  works? Reach out and explore how a production-level support
+                  experience could feel.
+                </p>
+
+                <div
+                  class="contact-hero__pills"
+                  role="group"
+                  aria-label="Contact categories"
+                >
+                  <span class="contact-pill">
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use
+                        href="./assets/icons/icons.svg#bx-message-dots"
+                      ></use>
+                    </svg>
+                    General questions
+                  </span>
+
+                  <span class="contact-pill">
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="./assets/icons/icons.svg#bx-bug-alt"></use>
+                    </svg>
+                    Report an issue
+                  </span>
+
+                  <span class="contact-pill">
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="./assets/icons/icons.svg#bx-bulb"></use>
+                    </svg>
+                    Share feedback
+                  </span>
+                </div>
+              </div>
+
+              <!-- ========== HERO VISUAL ========== -->
+              <div class="contact-hero__visual" aria-hidden="true">
+                <div class="contact-illustration">
+                  <div
+                    class="contact-illustration__blob contact-illustration__blob--one"
+                  ></div>
+                  <div
+                    class="contact-illustration__blob contact-illustration__blob--two"
+                  ></div>
+
+                  <article class="contact-thread dark-card-background">
+                    <div class="contact-thread__badge">
+                      <svg class="icon" aria-hidden="true" focusable="false">
+                        <use href="./assets/icons/icons.svg#bx-support"></use>
+                      </svg>
+                      Support
+                    </div>
+
+                    <div
+                      class="contact-thread__message contact-thread__message--user"
+                    >
+                      How do I manage multiple campaigns?
+                    </div>
+
+                    <div
+                      class="contact-thread__message contact-thread__message--reply"
+                    >
+                      You can organize all campaign assets under one workspace
+                      and reuse them across editors.
+                    </div>
+                  </article>
+
+                  <div class="contact-status-preview">
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use
+                        href="./assets/icons/icons.svg#bx-check-circle"
+                      ></use>
+                    </svg>
+
+                    <span>
+                      In a real product, support responses could arrive within
+                      one business day.
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <!-- ========== CONTACT LAYOUT ========== -->
+          <section class="contact-layout fade-section">
+            <!-- ========== CONTACT CARDS ========== -->
+            <section class="contact-info" aria-label="Contact categories">
+              <article
+                class="contact-card dark-card-background"
+                data-topic="general"
+              >
+                <div class="contact-card__icon contact-card__icon--primary">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="./assets/icons/icons.svg#bx-chat"></use>
+                  </svg>
+                </div>
+
+                <h2 class="contact-card__title">General Questions</h2>
+
+                <p class="contact-card__text">
+                  Ask about campaigns, workflows, editors, previews, or how
+                  AdVantage is structured.
+                </p>
+
+                <p class="contact-card__meta">
+                  Ideal for onboarding and general workspace guidance.
+                </p>
+              </article>
+
+              <article
+                class="contact-card dark-card-background"
+                data-topic="bug"
+              >
+                <div class="contact-card__icon contact-card__icon--success">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="./assets/icons/icons.svg#bx-bug-alt"></use>
+                  </svg>
+                </div>
+
+                <h2 class="contact-card__title">Bug / Issue</h2>
+
+                <p class="contact-card__text">
+                  Found unexpected behavior in authentication, campaigns,
+                  previews, or editor flows?
+                </p>
+
+                <p class="contact-card__meta">
+                  Include the page name and reproduction steps when possible.
+                </p>
+              </article>
+
+              <article
+                class="contact-card dark-card-background"
+                data-topic="feature"
+              >
+                <div class="contact-card__icon contact-card__icon--info">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="./assets/icons/icons.svg#bx-bulb"></use>
+                  </svg>
+                </div>
+
+                <h2 class="contact-card__title">Feature Ideas</h2>
+
+                <p class="contact-card__text">
+                  Share ideas for analytics, automation, integrations, reusable
+                  templates, or new editors.
+                </p>
+
+                <p class="contact-card__meta">
+                  The demo roadmap is intentionally designed like a real SaaS
+                  product.
+                </p>
+              </article>
+            </section>
+
+            <!-- ========== CONTACT FORM ========== -->
+            <section class="contact-form-wrapper" aria-label="Contact form">
+              <article class="contact-form-card dark-card-background">
+                <h2 class="contact-form-card__title">Send us a message</h2>
+
+                <p class="contact-form-card__subtitle">
+                  Fill out the form below to simulate how a real support
+                  workflow could operate inside AdVantage.
+                </p>
+
+                <div
+                  id="contact-status"
+                  class="contact-status"
+                  aria-live="polite"
+                  aria-atomic="true"
+                ></div>
+
+                <form id="contact-form" class="contact-form" novalidate>
+                  <!-- ========== NAME + EMAIL ========== -->
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="contact-name">Full name</label>
+
+                      <input
+                        type="text"
+                        id="contact-name"
+                        name="name"
+                        placeholder="Your full name"
+                        autocomplete="name"
+                        required
+                      />
+
+                      <p class="field-error" data-for="contact-name"></p>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="contact-email">Email address</label>
+
+                      <input
+                        type="email"
+                        id="contact-email"
+                        name="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required
+                      />
+
+                      <p class="field-error" data-for="contact-email"></p>
+                    </div>
+                  </div>
+
+                  <!-- ========== TOPIC ========== -->
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="contact-topic">Topic</label>
+
+                      <select id="contact-topic" name="topic" required>
+                        <option value="">Choose a topic…</option>
+                        <option value="general">General question</option>
+                        <option value="bug">Bug / issue</option>
+                        <option value="feature">Feature idea</option>
+                      </select>
+
+                      <p class="field-error" data-for="contact-topic"></p>
+                    </div>
+                  </div>
+
+                  <!-- ========== SUBJECT ========== -->
+                  <div class="form-group">
+                    <label for="contact-subject">Subject</label>
+
+                    <input
+                      type="text"
+                      id="contact-subject"
+                      name="subject"
+                      placeholder="Short summary of your message"
+                      required
+                    />
+
+                    <p class="field-error" data-for="contact-subject"></p>
+                  </div>
+
+                  <!-- ========== MESSAGE ========== -->
+                  <div class="form-group">
+                    <label for="contact-message">Message</label>
+
+                    <textarea
+                      id="contact-message"
+                      name="message"
+                      rows="6"
+                      placeholder="Describe what you need help with or what you’d like to suggest."
+                      required
+                    ></textarea>
+
+                    <p class="field-error" data-for="contact-message"></p>
+                  </div>
+
+                  <!-- ========== SUBMIT ========== -->
+                  <button
+                    type="submit"
+                    class="btn btn-primary contact-submit-btn"
+                  >
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="./assets/icons/icons.svg#bx-mail-send"></use>
+                    </svg>
+                    Send message (demo)
+                  </button>
+
+                  <p class="contact-form-card__footer">
+                    This form does not send real emails. It demonstrates how a
+                    polished SaaS support experience could look and behave.
+                  </p>
+                </form>
+              </article>
+            </section>
+          </section>
+        </section>
+      </main>
+
+      <!-- ========== FOOTER ========== -->
+      <footer id="footer"></footer>
+    </div>
+  </body>
+</html>

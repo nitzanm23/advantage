@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    AdVantage: terms of use (portfolio demo).
+    Sections: Header, Hero, Table of Contents, Terms, Footer.
+  -->
+
+  <head>
+    <!-- Basic Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Read the AdVantage Terms of Use for this demo environment, including permitted use, account responsibilities, local data handling, disclaimers, and limitations."
+    />
+    <meta name="author" content="NM Dev · Nitzan Mizrachi" />
+    <meta name="theme-color" content="#176d61" />
+    <meta name="color-scheme" content="light dark" />
+
+    <title>Terms of Use | AdVantage</title>
+
+    <link rel="icon" href="./assets/icons/favicon.ico" type="image/x-icon" />
+    <link
+      rel="canonical"
+      href="https://nitzanm23.github.io/advantage/terms.html"
+    />
+
+    <!-- Home screen install (Android, iOS) -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+
+    <!-- Social sharing preview (LinkedIn, Slack, WhatsApp, X); these require absolute URLs -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AdVantage" />
+    <meta property="og:title" content="Terms of Use | AdVantage" />
+    <meta
+      property="og:description"
+      content="Read the AdVantage Terms of Use for this demo environment, including permitted use, account responsibilities, local data handling, disclaimers, and limitations."
+    />
+    <meta
+      property="og:url"
+      content="https://nitzanm23.github.io/advantage/terms.html"
+    />
+    <meta
+      property="og:image"
+      content="https://nitzanm23.github.io/advantage/assets/images/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="AdVantage home page on desktop and phone, next to the project name and description"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Self-hosted fonts -->
+    <link rel="stylesheet" href="./vendor/fonts/fonts.css" />
+
+    <!-- Project styles -->
+    <link rel="stylesheet" href="./styles/base/tokens.css" />
+    <link rel="stylesheet" href="./styles/base/reset.css" />
+    <link rel="stylesheet" href="./styles/base/base.css" />
+    <link rel="stylesheet" href="./styles/base/layout.css" />
+    <link rel="stylesheet" href="./styles/components/navbar.css" />
+    <link rel="stylesheet" href="./styles/components/footer.css" />
+    <link rel="stylesheet" href="./styles/pages/terms.css" />
+    <link rel="stylesheet" href="./styles/shared/workspace.css" />
+    <link rel="stylesheet" href="./styles/shared/product.css" />
+    <link rel="stylesheet" href="./styles/shared/studio.css" />
+
+    <!-- Project scripts -->
+    <script type="module" src="./scripts/pages/terms.js"></script>
+    <script type="module" src="./scripts/components/product-shell.js"></script>
+  </head>
+
+  <body>
+    <div id="app-root" class="app-root">
+      <!-- ========== HEADER ========== -->
+      <header class="site-header">
+        <nav id="navbar" aria-label="Primary navigation"></nav>
+      </header>
+
+      <!-- ========== MAIN CONTENT ========== -->
+      <main class="page-wrapper terms-page page-enter">
+        <section class="content layout-container" aria-labelledby="terms-title">
+          <!-- ========== HERO SECTION ========== -->
+          <header class="terms-hero fade-section" aria-labelledby="terms-title">
+            <p class="terms-hero__eyebrow dark-eyebrow">Legal</p>
+
+            <h1 class="terms-title" id="terms-title">Terms of Use</h1>
+
+            <p class="terms-subtitle">
+              Please read these terms to understand how this AdVantage demo may
+              be used. The language is intentionally clear and transparent, as
+              if this were a production SaaS platform.
+            </p>
+
+            <p class="terms-note">
+              <strong>Note:</strong> This environment is a demo only. No real
+              commercial activity, billing, payments, or production campaigns
+              happen here.
+            </p>
+          </header>
+
+          <!-- ========== TABLE OF CONTENTS ========== -->
+          <nav
+            class="terms-toc fade-section dark-card-background"
+            aria-label="Terms of Use navigation"
+          >
+            <h2 class="terms-toc__title">
+              <svg class="icon" aria-hidden="true" focusable="false">
+                <use href="./assets/icons/icons.svg#bx-list-check"></use>
+              </svg>
+              Overview
+            </h2>
+
+            <ol class="terms-toc__list">
+              <li><a href="#terms-intro">1. Introduction</a></li>
+              <li><a href="#terms-acceptance">2. Acceptance of Terms</a></li>
+              <li>
+                <a href="#terms-eligibility"
+                  >3. Eligibility &amp; Demo Nature</a
+                >
+              </li>
+              <li>
+                <a href="#terms-accounts">4. Accounts &amp; Credentials</a>
+              </li>
+              <li><a href="#terms-permitted-use">5. Permitted Use</a></li>
+              <li><a href="#terms-prohibited-use">6. Prohibited Use</a></li>
+              <li>
+                <a href="#terms-intellectual">7. Intellectual Property</a>
+              </li>
+              <li><a href="#terms-data">8. Data &amp; Privacy</a></li>
+              <li>
+                <a href="#terms-disclaimer">9. Disclaimer of Warranties</a>
+              </li>
+              <li>
+                <a href="#terms-liability">10. Limitation of Liability</a>
+              </li>
+              <li><a href="#terms-changes">11. Changes to the Terms</a></li>
+              <li><a href="#terms-contact">12. Contact</a></li>
+            </ol>
+          </nav>
+
+          <!-- ========== TERMS CONTENT ========== -->
+          <section
+            class="terms-content fade-section"
+            aria-label="Terms of Use content"
+          >
+            <article id="terms-intro" class="terms-block dark-card-background">
+              <h2 class="terms-section-title">1. Introduction</h2>
+
+              <p>
+                These Terms of Use govern your access to and use of the
+                <strong>AdVantage</strong> demo environment. The Service is a
+                demonstration platform designed to showcase an advertising
+                campaign system, including landing page editing, banner
+                creation, newsletter templates, previews, and campaign
+                management.
+              </p>
+
+              <p>
+                By accessing or using this demo, you acknowledge that this
+                environment is not a production system, and no real commercial
+                campaigns, transactions, or payments occur.
+              </p>
+            </article>
+
+            <article
+              id="terms-acceptance"
+              class="terms-block dark-card-background"
+            >
+              <h2 class="terms-section-title">2. Acceptance of Terms</h2>
+
+              <p>
+                By registering an account, logging into the Service, or using
+                any protected demo workspace area, you indicate that you have
+                read, understood, and agreed to these Terms of Use. If you do
+                not agree to these terms, you should not use the Service.
+              </p>
+            </article>
+
+            <article
+              id="terms-eligibility"
+              class="terms-block dark-card-background"
+            >
+              <h2 class="terms-section-title">
+                3. Eligibility &amp; Demo Nature
+              </h2>
+
+              <p>
+                The Service is intended for demonstration, testing, educational,
+                and portfolio review purposes only. You agree not to rely on any
+                data, campaign results, analytics, status labels, pricing, or
+                roadmap items generated inside this demo for real-world business
+                decisions.
+              </p>
+            </article>
+
+            <article
+              id="terms-accounts"
+              class="terms-block dark-card-background"
+            >
+              <h2 class="terms-section-title">4. Accounts &amp; Credentials</h2>
+
+              <p>
+                To access certain areas of the Service, you may be required to
+                create a local demo account using a username, email address, and
+                password. You are responsible for:
+              </p>
+
+              <ul>
+                <li>Providing accurate demo information.</li>
+                <li>Keeping your password confidential.</li>
+                <li>Not sharing your credentials with others.</li>
+                <li>Not using real sensitive information inside the demo.</li>
+              </ul>
+
+              <p>
+                In this demo, account and session data are stored locally in
+                your browser. Passwords are handled with hashing and salt for
+                the local demo flow, but this is not a substitute for
+                production-grade authentication.
+              </p>
+            </article>
+
+            <article
+              id="terms-permitted-use"
+              class="terms-block dark-card-background"
+            >
+              <h2 class="terms-section-title">5. Permitted Use</h2>
+
+              <p>
+                You agree to use the Service only for lawful and
+                demo-appropriate purposes, such as:
+              </p>
+
+              <ul>
+                <li>
+                  Exploring how an advertising campaign platform could function.
+                </li>
+                <li>
+                  Creating demo landing pages, banners, and newsletter assets.
+                </li>
+                <li>
+                  Testing user flows such as registration, login, logout, and
+                  campaign management.
+                </li>
+                <li>
+                  Reviewing the project as a frontend SaaS-style portfolio
+                  application.
+                </li>
+              </ul>
+            </article>
+
+            <article
+              id="terms-prohibited-use"
+              class="terms-block dark-card-background"
+            >
+              <h2 class="terms-section-title">6. Prohibited Use</h2>
+
+              <p>You agree not to:</p>
+
+              <ul>
+                <li>
+                  Attempt to hack, abuse, modify, or reverse engineer the
+                  Service.
+                </li>
+                <li>
+                  Inject malicious scripts or attempt XSS, SQL injection, or
+                  similar attacks.
+                </li>
+                <li>
+                  Use the Service to store sensitive personal data of real
+                  users.
+                </li>
+                <li>
+                  Misrepresent the Service as a real production or commercial
+                  platform.
+                </li>
+                <li>
+                  Use generated demo content for unlawful, misleading, or
+                  harmful activity.
+                </li>
+              </ul>
+            </article>
+
+            <article
+              id="terms-intellectual"
+              class="terms-block dark-card-background"
+            >
+              <h2 class="terms-section-title">7. Intellectual Property</h2>
+
+              <p>
+                The AdVantage name, logo, UI design, source structure, copy, and
+                related assets are part of a demo project and may be protected
+                by applicable intellectual property laws. You may not copy,
+                reuse, redistribute, or present them as your own branding
+                without permission.
+              </p>
+            </article>
+
+            <article id="terms-data" class="terms-block dark-card-background">
+              <h2 class="terms-section-title">8. Data &amp; Privacy</h2>
+
+              <p>
+                Data within this demo is stored locally in your browser. For
+                more information on how information is handled, please review
+                the
+                <a href="./privacy.html">Privacy Policy</a>.
+              </p>
+            </article>
+
+            <article
+              id="terms-disclaimer"
+              class="terms-block dark-card-background"
+            >
+              <h2 class="terms-section-title">9. Disclaimer of Warranties</h2>
+
+              <p>
+                The Service is provided on an “as-is” and “as-available” basis.
+                No warranties, express or implied, are given regarding the
+                availability, reliability, completeness, security, or accuracy
+                of the Service.
+              </p>
+            </article>
+
+            <article
+              id="terms-liability"
+              class="terms-block dark-card-background"
+            >
+              <h2 class="terms-section-title">10. Limitation of Liability</h2>
+
+              <p>
+                To the maximum extent permitted by law, the creator of this demo
+                shall not be liable for any indirect, incidental, consequential,
+                special, or exemplary damages arising from the use of, or
+                inability to use, the Service.
+              </p>
+            </article>
+
+            <article
+              id="terms-changes"
+              class="terms-block dark-card-background"
+            >
+              <h2 class="terms-section-title">11. Changes to the Terms</h2>
+
+              <p>
+                These Terms of Use may be updated from time to time to reflect
+                changes in the demo, project structure, or underlying codebase.
+                Any updates will be reflected on this page.
+              </p>
+            </article>
+
+            <article
+              id="terms-contact"
+              class="terms-block dark-card-background"
+            >
+              <h2 class="terms-section-title">12. Contact</h2>
+
+              <p>
+                For questions regarding these Terms, you may reach out through
+                the
+                <a href="./contact.html">Contact</a> page.
+              </p>
+            </article>
+          </section>
+        </section>
+      </main>
+
+      <!-- ========== FOOTER ========== -->
+      <footer id="footer"></footer>
+    </div>
+  </body>
+</html>

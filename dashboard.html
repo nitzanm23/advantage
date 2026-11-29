@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    AdVantage: dashboard for signed-in users (portfolio demo).
+    Sections: Header, Hero, Key Numbers, Recent Campaigns, Asset Summary, Quick Create Dialog, Footer.
+  -->
+
+  <head>
+    <!-- Basic Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="AdVantage dashboard for tracking campaigns, assets, active activity, recent updates, and quick creation actions."
+    />
+    <meta name="author" content="NM Dev · Nitzan Mizrachi" />
+    <meta name="theme-color" content="#176d61" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Signed-in workspace page: keep it out of search results -->
+    <meta name="robots" content="noindex" />
+
+    <title>Dashboard | AdVantage</title>
+
+    <link rel="icon" href="./assets/icons/favicon.ico" type="image/x-icon" />
+
+    <!-- Home screen install (Android, iOS) -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+
+    <!-- Self-hosted fonts -->
+    <link rel="stylesheet" href="./vendor/fonts/fonts.css" />
+
+    <!-- Project styles -->
+    <link rel="stylesheet" href="./styles/base/tokens.css" />
+    <link rel="stylesheet" href="./styles/base/reset.css" />
+    <link rel="stylesheet" href="./styles/base/base.css" />
+    <link rel="stylesheet" href="./styles/base/layout.css" />
+    <link rel="stylesheet" href="./styles/components/navbar.css" />
+    <link rel="stylesheet" href="./styles/components/footer.css" />
+    <link rel="stylesheet" href="./styles/pages/dashboard.css" />
+    <link rel="stylesheet" href="./styles/shared/workspace.css" />
+    <link rel="stylesheet" href="./styles/shared/product.css" />
+    <link rel="stylesheet" href="./styles/shared/studio.css" />
+
+    <!-- Project scripts -->
+    <script type="module" src="./scripts/pages/dashboard.js"></script>
+    <script type="module" src="./scripts/features/workspace-tools.js"></script>
+    <script type="module" src="./scripts/components/product-shell.js"></script>
+  </head>
+
+  <body>
+    <!-- ========== HEADER ========== -->
+    <header class="site-header">
+      <nav id="navbar" aria-label="Primary navigation"></nav>
+    </header>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="page-wrapper dashboard-page page-enter">
+      <section
+        class="content layout-container dashboard"
+        aria-labelledby="dashboard-title"
+      >
+        <!-- ========== HERO ========== -->
+        <header class="dashboard-hero">
+          <section class="dashboard-hero__content fade-section">
+            <p class="dashboard-hero__eyebrow" id="dashboard-greeting-eyebrow">
+              Welcome back
+            </p>
+
+            <h1 class="dashboard-hero__title" id="dashboard-title">
+              <span id="dashboard-greeting-main">Good to see you</span>,
+              <span id="dashboard-username">Marketer</span>
+            </h1>
+
+            <p class="dashboard-hero__subtitle" id="dashboard-hero-subtitle">
+              Get a quick overview of your campaigns, assets, and upcoming
+              activity in AdVantage.
+            </p>
+
+            <div class="dashboard-hero__actions">
+              <a class="btn btn-secondary" href="./templates.html"
+                >Start from a template</a
+              >
+              <button
+                class="btn btn-primary"
+                type="button"
+                id="dashboard-create-campaign"
+              >
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="./assets/icons/icons.svg#bx-plus"></use>
+                </svg>
+                Create new campaign
+              </button>
+
+              <button
+                class="btn btn-secondary dark-btn-secondary"
+                type="button"
+                id="dashboard-view-campaigns"
+              >
+                View all campaigns
+              </button>
+            </div>
+
+            <p class="dashboard-hero__meta">
+              Current time:
+              <time id="dashboard-time">--:--</time>
+            </p>
+          </section>
+
+          <aside
+            class="dashboard-highlight fade-section"
+            aria-labelledby="dashboard-highlight-title"
+          >
+            <h2
+              class="dashboard-highlight__title"
+              id="dashboard-highlight-title"
+            >
+              Upcoming / Active Campaign
+            </h2>
+
+            <div
+              id="dashboard-highlight-body"
+              class="dashboard-highlight__body"
+              aria-live="polite"
+            >
+              <p class="dashboard-highlight__empty">
+                No upcoming or active campaigns yet. Create one to see it here.
+              </p>
+            </div>
+          </aside>
+        </header>
+
+        <!-- ========== DASHBOARD GRID ========== -->
+        <section class="dashboard__grid">
+          <section class="dashboard__main-column">
+            <!-- ========== KPI METRICS ========== -->
+            <section
+              class="dashboard-section dark-card-background fade-section"
+              aria-labelledby="dashboard-metrics-title"
+            >
+              <header class="dashboard-section__header">
+                <h2
+                  class="dashboard-section__title"
+                  id="dashboard-metrics-title"
+                >
+                  Key metrics
+                </h2>
+                <p class="dashboard-section__subtitle">
+                  High-level view of your campaigns and assets.
+                </p>
+              </header>
+
+              <div class="dashboard-kpi-grid">
+                <article class="kpi-card">
+                  <p class="kpi-card__label">Total campaigns</p>
+                  <p class="kpi-card__value" id="stat-total-campaigns">0</p>
+                  <p class="kpi-card__hint">All campaigns in your workspace.</p>
+                </article>
+
+                <article class="kpi-card">
+                  <p class="kpi-card__label">Active campaigns</p>
+                  <p class="kpi-card__value" id="stat-active-campaigns">0</p>
+                  <p class="kpi-card__hint">
+                    Currently running based on dates.
+                  </p>
+                </article>
+
+                <article class="kpi-card">
+                  <p class="kpi-card__label">Total assets</p>
+                  <p class="kpi-card__value" id="stat-total-assets">0</p>
+                  <p class="kpi-card__hint">
+                    Landing pages, newsletters, and banners.
+                  </p>
+                </article>
+
+                <article class="kpi-card">
+                  <p class="kpi-card__label">Ended campaigns</p>
+                  <p class="kpi-card__value" id="stat-ended-campaigns">0</p>
+                  <p class="kpi-card__hint">
+                    Great candidates to duplicate or renew.
+                  </p>
+                </article>
+              </div>
+            </section>
+
+            <!-- ========== RECENT CAMPAIGNS ========== -->
+            <section
+              class="dashboard-section dark-card-background fade-section"
+              aria-labelledby="dashboard-recent-title"
+            >
+              <header class="dashboard-section__header">
+                <h2
+                  class="dashboard-section__title"
+                  id="dashboard-recent-title"
+                >
+                  Recent campaigns
+                </h2>
+                <p class="dashboard-section__subtitle">
+                  Last updated campaigns across all statuses.
+                </p>
+              </header>
+
+              <div
+                id="dashboard-recent-empty"
+                class="dashboard-empty-state"
+                hidden
+              >
+                <p>You don’t have any campaigns yet.</p>
+                <button
+                  class="btn btn-primary btn-small"
+                  type="button"
+                  id="dashboard-empty-create"
+                >
+                  Create your first campaign
+                </button>
+              </div>
+
+              <div
+                id="dashboard-recent-list"
+                class="dashboard-table"
+                aria-live="polite"
+              ></div>
+            </section>
+          </section>
+
+          <!-- ========== SIDE COLUMN ========== -->
+          <aside class="dashboard__side-column" aria-label="Workspace summary">
+            <section
+              class="dashboard-section dark-card-background fade-section"
+              aria-labelledby="dashboard-assets-title"
+            >
+              <header
+                class="dashboard-section__header dashboard-section__header--compact"
+              >
+                <h2
+                  class="dashboard-section__title"
+                  id="dashboard-assets-title"
+                >
+                  Assets overview
+                </h2>
+              </header>
+
+              <ul class="dashboard-asset-list">
+                <li class="dashboard-asset-list__item">
+                  <span class="dashboard-asset-list__label">Landing pages</span>
+                  <strong
+                    class="dashboard-asset-list__value"
+                    id="stat-landing-count"
+                    >0</strong
+                  >
+                </li>
+
+                <li class="dashboard-asset-list__item">
+                  <span class="dashboard-asset-list__label"
+                    >Email newsletters</span
+                  >
+                  <strong
+                    class="dashboard-asset-list__value"
+                    id="stat-newsletter-count"
+                    >0</strong
+                  >
+                </li>
+
+                <li class="dashboard-asset-list__item">
+                  <span class="dashboard-asset-list__label">Banners</span>
+                  <strong
+                    class="dashboard-asset-list__value"
+                    id="stat-banner-count"
+                    >0</strong
+                  >
+                </li>
+              </ul>
+            </section>
+
+            <section
+              class="dashboard-section dark-card-background fade-section"
+              aria-labelledby="dashboard-actions-title"
+            >
+              <header
+                class="dashboard-section__header dashboard-section__header--compact"
+              >
+                <h2
+                  class="dashboard-section__title"
+                  id="dashboard-actions-title"
+                >
+                  Quick actions
+                </h2>
+              </header>
+
+              <div class="dashboard-quick-actions">
+                <button
+                  class="dashboard-quick-action dark-btn-secondary"
+                  type="button"
+                  id="qa-new-landing"
+                >
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="./assets/icons/icons.svg#bx-layout"></use>
+                  </svg>
+                  New landing page
+                </button>
+
+                <button
+                  class="dashboard-quick-action dark-btn-secondary"
+                  type="button"
+                  id="qa-new-newsletter"
+                >
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="./assets/icons/icons.svg#bx-envelope"></use>
+                  </svg>
+                  New newsletter
+                </button>
+
+                <button
+                  class="dashboard-quick-action dark-btn-secondary"
+                  type="button"
+                  id="qa-new-banner"
+                >
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="./assets/icons/icons.svg#bx-image"></use>
+                  </svg>
+                  New banner
+                </button>
+              </div>
+            </section>
+
+            <section
+              class="dashboard-section dark-card-background fade-section"
+              aria-labelledby="dashboard-tips-title"
+            >
+              <header
+                class="dashboard-section__header dashboard-section__header--compact"
+              >
+                <h2 class="dashboard-section__title" id="dashboard-tips-title">
+                  Tips
+                </h2>
+              </header>
+
+              <ul class="dashboard-tips">
+                <li>
+                  Use campaigns to group assets by theme, product launch, or
+                  season.
+                </li>
+                <li>
+                  Attach banners and landing pages to newsletters to create
+                  complete flows.
+                </li>
+                <li>
+                  Duplicate ended campaigns to reuse a successful structure.
+                </li>
+              </ul>
+            </section>
+          </aside>
+        </section>
+      </section>
+    </main>
+
+    <!-- ========== QUICK CREATE MODAL ========== -->
+    <div id="quick-create-modal" class="modal-overlay" hidden>
+      <section
+        class="modal-dialog dashboard-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="quick-create-title"
+        aria-describedby="quick-create-description"
+      >
+        <header class="dashboard-modal__header">
+          <h2 class="dashboard-modal__title" id="quick-create-title">
+            Create new asset
+          </h2>
+          <button
+            class="dashboard-modal__close"
+            type="button"
+            id="quick-create-close"
+            aria-label="Close quick create modal"
+          >
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use href="./assets/icons/icons.svg#bx-x"></use>
+            </svg>
+          </button>
+        </header>
+
+        <p class="dashboard-modal__description" id="quick-create-description">
+          Select the campaign this new asset should belong to.
+        </p>
+
+        <form class="dashboard-modal__form" id="quick-create-form" novalidate>
+          <label class="dashboard-modal__label" for="quick-create-campaign"
+            >Campaign</label
+          >
+          <select
+            class="dashboard-modal__select"
+            id="quick-create-campaign"
+            required
+          ></select>
+
+          <div class="dashboard-modal__actions">
+            <button
+              class="btn btn-secondary dark-btn-secondary"
+              type="button"
+              id="quick-create-cancel"
+            >
+              Cancel
+            </button>
+            <button
+              class="btn btn-primary"
+              type="submit"
+              id="quick-create-confirm"
+            >
+              Continue
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer id="footer"></footer>
+  </body>
+</html>

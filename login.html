@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    AdVantage: login and sign-up page (portfolio demo).
+    Sections: Header, Login and Sign-up Forms, Sample Workspace, Reset Password Dialog, Success Dialog, Footer.
+  -->
+
+  <head>
+    <!-- Basic Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Log in or create an AdVantage account to manage campaigns, landing pages, newsletters, and banners from one polished workspace."
+    />
+    <meta name="author" content="NM Dev · Nitzan Mizrachi" />
+    <meta name="theme-color" content="#176d61" />
+    <meta name="color-scheme" content="light dark" />
+
+    <title>Login or Sign Up | AdVantage</title>
+
+    <link rel="icon" href="./assets/icons/favicon.ico" type="image/x-icon" />
+    <link
+      rel="canonical"
+      href="https://nitzanm23.github.io/advantage/login.html"
+    />
+
+    <!-- Home screen install (Android, iOS) -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+
+    <!-- Social sharing preview (LinkedIn, Slack, WhatsApp, X); these require absolute URLs -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AdVantage" />
+    <meta property="og:title" content="Login or Sign Up | AdVantage" />
+    <meta
+      property="og:description"
+      content="Log in or create an AdVantage account to manage campaigns, landing pages, newsletters, and banners from one polished workspace."
+    />
+    <meta
+      property="og:url"
+      content="https://nitzanm23.github.io/advantage/login.html"
+    />
+    <meta
+      property="og:image"
+      content="https://nitzanm23.github.io/advantage/assets/images/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="AdVantage home page on desktop and phone, next to the project name and description"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Self-hosted fonts -->
+    <link rel="stylesheet" href="./vendor/fonts/fonts.css" />
+
+    <!-- Project styles -->
+    <link rel="stylesheet" href="./styles/base/tokens.css" />
+    <link rel="stylesheet" href="./styles/base/reset.css" />
+    <link rel="stylesheet" href="./styles/base/base.css" />
+    <link rel="stylesheet" href="./styles/base/layout.css" />
+    <link rel="stylesheet" href="./styles/components/navbar.css" />
+    <link rel="stylesheet" href="./styles/components/footer.css" />
+    <link rel="stylesheet" href="./styles/pages/login.css" />
+    <link rel="stylesheet" href="./styles/shared/workspace.css" />
+    <link rel="stylesheet" href="./styles/shared/product.css" />
+    <link rel="stylesheet" href="./styles/shared/studio.css" />
+
+    <!-- Project scripts -->
+    <script type="module" src="./scripts/pages/login.js"></script>
+    <script type="module" src="./scripts/components/product-shell.js"></script>
+  </head>
+
+  <body>
+    <div id="app-root" class="app-root">
+      <!-- ========== HEADER ========== -->
+      <header class="site-header">
+        <nav id="navbar" aria-label="Primary navigation"></nav>
+      </header>
+
+      <!-- ========== MAIN CONTENT ========== -->
+      <main class="page-wrapper auth-page page-enter">
+        <section class="auth" aria-labelledby="auth-page-title">
+          <h1 class="sr-only" id="auth-page-title">
+            Sign in or create an account
+          </h1>
+          <p
+            class="sr-only"
+            id="auth-mode-status"
+            role="status"
+            aria-live="polite"
+          ></p>
+          <div class="auth__shell">
+            <!-- ========== LOGIN PANEL ========== -->
+            <article
+              class="auth__panel auth__panel--login"
+              id="login-panel"
+              aria-labelledby="auth-title"
+            >
+              <form id="login-form" class="auth__form" novalidate>
+                <p class="auth__eyebrow">Welcome back</p>
+                <h2 id="auth-title" class="auth__title">Welcome back.</h2>
+                <p class="auth__description">
+                  Access your campaign workspace and continue building your
+                  marketing assets.
+                </p>
+
+                <div class="auth__field">
+                  <label class="auth__label" for="username-login"
+                    >Username</label
+                  >
+                  <div class="auth__input-shell">
+                    <input
+                      class="auth__input"
+                      id="username-login"
+                      name="username"
+                      type="text"
+                      autocomplete="username"
+                      placeholder="Username"
+                      required
+                    />
+                    <svg
+                      class="icon auth__input-icon"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <use href="./assets/icons/icons.svg#bxs-user"></use>
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="auth__field">
+                  <label class="auth__label" for="password-login"
+                    >Password</label
+                  >
+                  <div class="auth__input-shell">
+                    <input
+                      class="auth__input"
+                      id="password-login"
+                      name="password"
+                      type="password"
+                      autocomplete="current-password"
+                      placeholder="Password"
+                      required
+                    />
+                    <svg
+                      class="icon auth__input-icon"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <use href="./assets/icons/icons.svg#bxs-lock-alt"></use>
+                    </svg>
+                    <button
+                      class="auth__password-toggle"
+                      type="button"
+                      data-password-toggle
+                      data-target="password-login"
+                      aria-label="Show password"
+                      aria-pressed="false"
+                    >
+                      <svg class="icon" aria-hidden="true" focusable="false">
+                        <use href="./assets/icons/icons.svg#bx-show"></use>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="auth__form-row">
+                  <button
+                    class="auth__link-button"
+                    id="forgot-password-trigger"
+                    type="button"
+                  >
+                    Reset demo password
+                  </button>
+                </div>
+
+                <button class="btn btn-primary auth__submit" type="submit">
+                  Login
+                </button>
+
+                <p class="auth__switch-text">
+                  Don’t have an account?
+                  <button
+                    class="auth__link-button"
+                    type="button"
+                    data-auth-mode="register"
+                    aria-controls="register-panel"
+                  >
+                    Create account
+                  </button>
+                </p>
+              </form>
+            </article>
+
+            <!-- ========== REGISTER PANEL ========== -->
+            <article
+              class="auth__panel auth__panel--register"
+              id="register-panel"
+              inert
+              aria-hidden="true"
+              aria-labelledby="register-title"
+            >
+              <form id="register-form" class="auth__form" novalidate>
+                <p class="auth__eyebrow">Start building</p>
+                <h2 id="register-title" class="auth__title">Create Account</h2>
+                <p class="auth__description">
+                  Create a local demo account and explore the AdVantage SaaS
+                  workflow.
+                </p>
+
+                <div class="auth__field">
+                  <label class="auth__label" for="username-register"
+                    >Username</label
+                  >
+                  <div class="auth__input-shell">
+                    <input
+                      class="auth__input"
+                      id="username-register"
+                      name="username"
+                      type="text"
+                      autocomplete="username"
+                      placeholder="Username"
+                      required
+                    />
+                    <svg
+                      class="icon auth__input-icon"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <use href="./assets/icons/icons.svg#bxs-user"></use>
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="auth__field">
+                  <label class="auth__label" for="email-register">Email</label>
+                  <div class="auth__input-shell">
+                    <input
+                      class="auth__input"
+                      id="email-register"
+                      name="email"
+                      type="email"
+                      autocomplete="email"
+                      placeholder="Email"
+                      required
+                    />
+                    <svg
+                      class="icon auth__input-icon"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <use href="./assets/icons/icons.svg#bxs-envelope"></use>
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="auth__field">
+                  <label class="auth__label" for="password-register"
+                    >Password</label
+                  >
+                  <div class="auth__input-shell">
+                    <input
+                      class="auth__input"
+                      id="password-register"
+                      name="password"
+                      type="password"
+                      autocomplete="new-password"
+                      placeholder="Password"
+                      required
+                    />
+                    <svg
+                      class="icon auth__input-icon"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <use href="./assets/icons/icons.svg#bxs-lock-alt"></use>
+                    </svg>
+                    <button
+                      class="auth__password-toggle"
+                      type="button"
+                      data-password-toggle
+                      data-target="password-register"
+                      aria-label="Show password"
+                      aria-pressed="false"
+                    >
+                      <svg class="icon" aria-hidden="true" focusable="false">
+                        <use href="./assets/icons/icons.svg#bx-show"></use>
+                      </svg>
+                    </button>
+                  </div>
+                  <p class="auth__hint">
+                    Use 8-16 characters with uppercase, lowercase, number, and
+                    symbol.
+                  </p>
+                </div>
+
+                <button class="btn btn-primary auth__submit" type="submit">
+                  Create Account
+                </button>
+
+                <p class="auth__switch-text">
+                  Already have an account?
+                  <button
+                    class="auth__link-button"
+                    type="button"
+                    data-auth-mode="login"
+                    aria-controls="login-panel"
+                  >
+                    Login
+                  </button>
+                </p>
+              </form>
+            </article>
+
+            <!-- ========== VISUAL PANEL ========== -->
+            <aside
+              class="auth__visual"
+              aria-label="AdVantage workspace summary"
+            >
+              <div class="auth__visual-content">
+                <img
+                  class="auth__visual-logo"
+                  src="./assets/logos/logo.svg"
+                  width="389"
+                  height="121"
+                  alt="AdVantage"
+                  draggable="false"
+                />
+
+                <p class="auth__visual-kicker">A SPACE FOR YOUR NEXT IDEA</p>
+                <h2 class="auth__visual-title" data-auth-visual-title>
+                  Good ideas deserve a great launch.
+                </h2>
+
+                <p class="auth__visual-text" data-auth-visual-copy>
+                  Build your next campaign with connected landing pages,
+                  newsletters, and banners. New here? Let’s get you started.
+                </p>
+
+                <ul
+                  class="auth__feature-list"
+                  aria-label="Authentication page highlights"
+                >
+                  <li class="auth__feature-item">
+                    Local-first demo environment
+                  </li>
+                  <li class="auth__feature-item">No installation needed</li>
+                  <li class="auth__feature-item">Campaign asset workflow</li>
+                </ul>
+                <button
+                  class="auth__visual-switch"
+                  type="button"
+                  data-auth-mode="register"
+                  aria-controls="register-panel"
+                >
+                  Create an account
+                </button>
+                <p class="auth__visual-note">
+                  Your demo workspace stays in this browser.
+                </p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ========== SAMPLE WORKSPACE ========== -->
+        <section class="auth-demo" aria-label="Sample workspace">
+          <button class="btn btn-primary" type="button" data-open-demo>
+            Explore the sample workspace
+          </button>
+          <p>
+            Frontend demo: accounts and campaigns stay in this browser. Password
+            reset is a local demonstration, without email verification. Do not
+            use a real password.
+          </p>
+        </section>
+      </main>
+
+      <!-- ========== RESET PASSWORD MODAL ========== -->
+      <div id="reset-password-modal" class="modal-overlay auth-modal" hidden>
+        <section
+          class="modal-dialog auth-modal__dialog"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="reset-password-title"
+          aria-describedby="reset-password-description"
+        >
+          <form id="reset-password-form" class="auth-modal__form" novalidate>
+            <h2 id="reset-password-title" class="auth-modal__title">
+              Reset Password
+            </h2>
+            <p id="reset-password-description" class="auth-modal__description">
+              Enter your account email and choose a new password.
+            </p>
+
+            <div class="auth__field">
+              <label class="auth__label" for="reset-email">Account email</label>
+              <div class="auth__input-shell">
+                <input
+                  class="auth__input"
+                  id="reset-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="Email"
+                  required
+                />
+                <svg
+                  class="icon auth__input-icon"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <use href="./assets/icons/icons.svg#bxs-envelope"></use>
+                </svg>
+              </div>
+            </div>
+
+            <div class="auth__field">
+              <label class="auth__label" for="reset-new-password"
+                >New password</label
+              >
+              <div class="auth__input-shell">
+                <input
+                  class="auth__input"
+                  id="reset-new-password"
+                  name="newPassword"
+                  type="password"
+                  autocomplete="new-password"
+                  placeholder="New Password"
+                  required
+                />
+                <svg
+                  class="icon auth__input-icon"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <use href="./assets/icons/icons.svg#bxs-lock-alt"></use>
+                </svg>
+                <button
+                  class="auth__password-toggle"
+                  type="button"
+                  data-password-toggle
+                  data-target="reset-new-password"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="./assets/icons/icons.svg#bx-show"></use>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="auth__field">
+              <label class="auth__label" for="reset-confirm-password"
+                >Confirm new password</label
+              >
+              <div class="auth__input-shell">
+                <input
+                  class="auth__input"
+                  id="reset-confirm-password"
+                  name="confirmPassword"
+                  type="password"
+                  autocomplete="new-password"
+                  placeholder="Confirm Password"
+                  required
+                />
+                <svg
+                  class="icon auth__input-icon"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <use href="./assets/icons/icons.svg#bxs-lock-alt"></use>
+                </svg>
+                <button
+                  class="auth__password-toggle"
+                  type="button"
+                  data-password-toggle
+                  data-target="reset-confirm-password"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="./assets/icons/icons.svg#bx-show"></use>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="auth-modal__actions">
+              <button
+                class="btn btn-secondary dark-btn-secondary"
+                type="button"
+                data-close-reset-modal
+              >
+                Cancel
+              </button>
+              <button class="btn btn-primary" type="submit">
+                Update Password
+              </button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <!-- ========== REGISTRATION SUCCESS MODAL ========== -->
+      <div
+        id="registration-success-modal"
+        class="modal-overlay auth-modal"
+        hidden
+      >
+        <section
+          class="modal-dialog auth-modal__dialog"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="registration-success-title"
+          aria-describedby="registration-success-description"
+        >
+          <h2 id="registration-success-title" class="auth-modal__title">
+            Registration successful 🎉
+          </h2>
+          <p
+            id="registration-success-description"
+            class="auth-modal__description"
+          >
+            Your account has been created. You can now log in.
+          </p>
+          <button
+            class="btn btn-primary auth-modal__single-action"
+            type="button"
+            data-success-ok
+          >
+            Continue to Login
+          </button>
+        </section>
+      </div>
+
+      <!-- ========== TOAST REGION ========== -->
+      <div
+        id="toast-region"
+        class="toast-region"
+        aria-live="polite"
+        aria-atomic="true"
+      ></div>
+
+      <!-- ========== FOOTER ========== -->
+      <footer id="footer"></footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "advantage",
+  "private": true,
+  "description": "A local-first campaign workspace demo with automated tests for its core logic.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

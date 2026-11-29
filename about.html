@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    AdVantage: about page (portfolio demo).
+    Sections: Header, Hero, Numbers, Mission and Vision, Platform, Values, Technology, Team, Timeline, Footer.
+  -->
+
+  <head>
+    <!-- Basic Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Learn about AdVantage, a modern campaign workspace for creating, organizing, and managing landing pages, newsletters, and banners."
+    />
+    <meta name="author" content="NM Dev · Nitzan Mizrachi" />
+    <meta name="theme-color" content="#176d61" />
+    <meta name="color-scheme" content="light dark" />
+
+    <title>About | AdVantage</title>
+
+    <link rel="icon" href="./assets/icons/favicon.ico" type="image/x-icon" />
+    <link
+      rel="canonical"
+      href="https://nitzanm23.github.io/advantage/about.html"
+    />
+
+    <!-- Home screen install (Android, iOS) -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+
+    <!-- Social sharing preview (LinkedIn, Slack, WhatsApp, X); these require absolute URLs -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AdVantage" />
+    <meta property="og:title" content="About | AdVantage" />
+    <meta
+      property="og:description"
+      content="Learn about AdVantage, a modern campaign workspace for creating, organizing, and managing landing pages, newsletters, and banners."
+    />
+    <meta
+      property="og:url"
+      content="https://nitzanm23.github.io/advantage/about.html"
+    />
+    <meta
+      property="og:image"
+      content="https://nitzanm23.github.io/advantage/assets/images/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="AdVantage home page on desktop and phone, next to the project name and description"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Self-hosted fonts -->
+    <link rel="stylesheet" href="./vendor/fonts/fonts.css" />
+
+    <!-- Project styles -->
+    <link rel="stylesheet" href="./styles/base/tokens.css" />
+    <link rel="stylesheet" href="./styles/base/reset.css" />
+    <link rel="stylesheet" href="./styles/base/base.css" />
+    <link rel="stylesheet" href="./styles/base/layout.css" />
+    <link rel="stylesheet" href="./styles/components/navbar.css" />
+    <link rel="stylesheet" href="./styles/components/footer.css" />
+    <link rel="stylesheet" href="./styles/pages/about.css" />
+    <link rel="stylesheet" href="./styles/shared/workspace.css" />
+    <link rel="stylesheet" href="./styles/shared/product.css" />
+    <link rel="stylesheet" href="./styles/shared/studio.css" />
+
+    <!-- Project scripts -->
+    <script type="module" src="./scripts/pages/about.js"></script>
+    <script type="module" src="./scripts/components/product-shell.js"></script>
+  </head>
+
+  <body>
+    <div id="app-root" class="app-root">
+      <!-- ========== HEADER ========== -->
+      <header class="site-header">
+        <nav id="navbar" aria-label="Primary navigation"></nav>
+      </header>
+
+      <!-- ========== MAIN CONTENT ========== -->
+      <main class="page-wrapper about-page page-enter">
+        <section class="content layout-container" aria-labelledby="about-title">
+          <!-- ========== HERO SECTION ========== -->
+          <header class="about-hero fade-section" aria-labelledby="about-title">
+            <div class="about-hero__inner">
+              <div class="about-hero__text">
+                <p class="about-hero__eyebrow dark-eyebrow">Our story</p>
+
+                <h1 class="about-hero__title" id="about-title">
+                  About AdVantage
+                </h1>
+
+                <p class="about-hero__subtitle">
+                  AdVantage combines campaign planning, asset creation, and
+                  organized workflows into one polished workspace for landing
+                  pages, newsletters, and banners.
+                </p>
+
+                <p class="about-hero__user-line" id="about-user-line"></p>
+              </div>
+
+              <div class="about-hero__visual" aria-hidden="true">
+                <div class="about-illustration">
+                  <div
+                    class="about-illustration__card about-illustration__card--primary dark-card-background"
+                  ></div>
+                  <div
+                    class="about-illustration__card about-illustration__card--secondary dark-card-background"
+                  ></div>
+
+                  <div class="about-illustration__badge">
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="./assets/icons/icons.svg#bx-rocket"></use>
+                    </svg>
+                    <span>Campaign launched</span>
+                  </div>
+
+                  <div
+                    class="about-illustration__circle about-illustration__circle--one"
+                  ></div>
+                  <div
+                    class="about-illustration__circle about-illustration__circle--two"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <!-- ========== KPI SECTION ========== -->
+          <section
+            class="about-kpis fade-section"
+            aria-label="AdVantage in numbers"
+          >
+            <article class="about-kpi-card dark-card-background" data-kpi="25">
+              <p class="about-kpi-card__number">25</p>
+              <p class="about-kpi-card__label">
+                Pages, built without a framework
+              </p>
+            </article>
+
+            <article class="about-kpi-card dark-card-background" data-kpi="3">
+              <p class="about-kpi-card__number">3</p>
+              <p class="about-kpi-card__label">
+                Asset types: page, newsletter, banner
+              </p>
+            </article>
+
+            <article class="about-kpi-card dark-card-background" data-kpi="0">
+              <p class="about-kpi-card__number">0</p>
+              <p class="about-kpi-card__label">
+                Servers: it all runs in your browser
+              </p>
+            </article>
+          </section>
+
+          <!-- ========== MISSION SECTION ========== -->
+          <section
+            class="about-section fade-section"
+            aria-labelledby="mission-title"
+          >
+            <h2 class="section-title" id="mission-title">
+              Mission &amp; Vision
+            </h2>
+
+            <div class="about-info-grid">
+              <article class="about-info-card dark-card-background">
+                <h3>Our mission</h3>
+                <p>
+                  To give creators, marketers, and businesses a professional
+                  campaign workspace without requiring a large technical or
+                  design team.
+                </p>
+              </article>
+
+              <article class="about-info-card dark-card-background">
+                <h3>Our vision</h3>
+                <p>
+                  A world where launching, testing, and improving campaigns is
+                  fast, visual, structured, and accessible to every team.
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <!-- ========== PLATFORM SECTION ========== -->
+          <section
+            class="about-section about-platform fade-section"
+            aria-labelledby="platform-title"
+          >
+            <div class="about-platform__grid">
+              <div class="about-platform__text">
+                <h2 class="section-title" id="platform-title">
+                  The AdVantage platform
+                </h2>
+
+                <p class="section-intro">
+                  AdVantage is your central hub for building and managing
+                  campaigns across landing pages, newsletters, and banners.
+                </p>
+
+                <ul class="about-platform__list">
+                  <li>
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use
+                        href="./assets/icons/icons.svg#bx-check-circle"
+                      ></use>
+                    </svg>
+                    Unified workspace for all campaign assets.
+                  </li>
+
+                  <li>
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use
+                        href="./assets/icons/icons.svg#bx-check-circle"
+                      ></use>
+                    </svg>
+                    Live editors with real-time visual previews.
+                  </li>
+
+                  <li>
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use
+                        href="./assets/icons/icons.svg#bx-check-circle"
+                      ></use>
+                    </svg>
+                    Draft and publish flows for safer campaign work.
+                  </li>
+
+                  <li>
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use
+                        href="./assets/icons/icons.svg#bx-check-circle"
+                      ></use>
+                    </svg>
+                    Designed for creators, startups, teams, and agencies.
+                  </li>
+                </ul>
+              </div>
+
+              <div class="about-platform__visual">
+                <article
+                  class="about-mock-window dark-card-background"
+                  aria-label="AdVantage workspace mockup"
+                >
+                  <header class="about-mock-window__header">
+                    <span
+                      class="about-mock-window__dot about-mock-window__dot--red"
+                    ></span>
+                    <span
+                      class="about-mock-window__dot about-mock-window__dot--yellow"
+                    ></span>
+                    <span
+                      class="about-mock-window__dot about-mock-window__dot--green"
+                    ></span>
+                    <span class="about-mock-window__title"
+                      >AdVantage Workspace</span
+                    >
+                  </header>
+
+                  <div class="about-mock-window__body">
+                    <aside class="about-mock-window__sidebar">
+                      <span class="about-mock-window__pill is-active"
+                        >Campaigns</span
+                      >
+                      <span class="about-mock-window__pill">Landing pages</span>
+                      <span class="about-mock-window__pill">Newsletters</span>
+                      <span class="about-mock-window__pill">Banners</span>
+                    </aside>
+
+                    <div class="about-mock-window__main">
+                      <div class="about-mock-window__cards">
+                        <span></span>
+                        <span></span>
+                      </div>
+
+                      <div class="about-mock-window__chart">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- ========== VALUES SECTION ========== -->
+          <section
+            class="about-section fade-section"
+            aria-labelledby="values-title"
+          >
+            <h2 class="section-title" id="values-title">Core values</h2>
+
+            <div class="about-values-grid">
+              <article class="about-value-card dark-card-background">
+                <svg
+                  class="icon about-value-card__icon"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <use href="./assets/icons/icons.svg#bx-bulb"></use>
+                </svg>
+                <h3>Innovation</h3>
+                <p>
+                  We design modern workflows that keep campaign creation fast
+                  and flexible.
+                </p>
+              </article>
+
+              <article class="about-value-card dark-card-background">
+                <svg
+                  class="icon about-value-card__icon"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <use href="./assets/icons/icons.svg#bx-user-voice"></use>
+                </svg>
+                <h3>User-centric</h3>
+                <p>
+                  Every interaction is crafted around clarity, speed, and
+                  confidence.
+                </p>
+              </article>
+
+              <article class="about-value-card dark-card-background">
+                <svg
+                  class="icon about-value-card__icon"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <use href="./assets/icons/icons.svg#bx-line-chart"></use>
+                </svg>
+                <h3>Results</h3>
+                <p>
+                  We focus on outcomes: better campaigns, cleaner workflows, and
+                  faster launches.
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <!-- ========== TECHNOLOGY SECTION ========== -->
+          <section
+            class="about-section fade-section"
+            aria-labelledby="technology-title"
+          >
+            <h2 class="section-title" id="technology-title">
+              Built with modern technologies
+            </h2>
+
+            <p class="section-intro">
+              AdVantage is built as a modern frontend application with clean
+              architecture, reusable modules, local-first demo storage, and
+              accessible user interfaces.
+            </p>
+
+            <div class="about-tech-grid">
+              <span class="about-tech-chip">
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="./assets/icons/icons.svg#bxl-javascript"></use>
+                </svg>
+                JavaScript
+              </span>
+
+              <span class="about-tech-chip">
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="./assets/icons/icons.svg#bxl-html5"></use>
+                </svg>
+                HTML5
+              </span>
+
+              <span class="about-tech-chip">
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="./assets/icons/icons.svg#bxl-css3"></use>
+                </svg>
+                CSS3
+              </span>
+
+              <span class="about-tech-chip">
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="./assets/icons/icons.svg#bx-cloud"></use>
+                </svg>
+                Web APIs
+              </span>
+            </div>
+          </section>
+
+          <!-- ========== TEAM SECTION ========== -->
+          <section
+            class="about-section fade-section"
+            aria-labelledby="team-title"
+          >
+            <h2 class="section-title" id="team-title">Meet the team</h2>
+            <p class="about-team-note">
+              AdVantage is a demo brand, so the team below is fictional.
+            </p>
+
+            <div class="about-team-grid">
+              <article class="about-team-card dark-card-background">
+                <img
+                  class="about-team-card__avatar"
+                  src="./assets/images/team/alex.svg"
+                  width="92"
+                  height="92"
+                  alt=""
+                  loading="lazy"
+                />
+
+                <h3>Alex Morgan</h3>
+                <p class="about-team-card__role">Founder &amp; Product Lead</p>
+                <p class="about-team-card__description">
+                  Shapes the product direction and keeps every release
+                  meaningful.
+                </p>
+              </article>
+
+              <article class="about-team-card dark-card-background">
+                <img
+                  class="about-team-card__avatar"
+                  src="./assets/images/team/sophia.svg"
+                  width="92"
+                  height="92"
+                  alt=""
+                  loading="lazy"
+                />
+
+                <h3>Sophia Green</h3>
+                <p class="about-team-card__role">Design &amp; Experience</p>
+                <p class="about-team-card__description">
+                  Crafts interfaces that feel powerful, polished, and simple to
+                  use.
+                </p>
+              </article>
+
+              <article class="about-team-card dark-card-background">
+                <img
+                  class="about-team-card__avatar"
+                  src="./assets/images/team/daniel.svg"
+                  width="92"
+                  height="92"
+                  alt=""
+                  loading="lazy"
+                />
+
+                <h3>Daniel Rivera</h3>
+                <p class="about-team-card__role">Engineering</p>
+                <p class="about-team-card__description">
+                  Builds the system foundation for fast, reliable campaign
+                  workflows.
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <!-- ========== TIMELINE SECTION ========== -->
+          <section
+            class="about-section about-timeline-section fade-section"
+            aria-labelledby="timeline-title"
+          >
+            <h2 class="section-title" id="timeline-title">
+              How it came together
+            </h2>
+
+            <div class="about-timeline">
+              <article class="about-timeline__item fade-section">
+                <span class="about-timeline__dot" aria-hidden="true"></span>
+
+                <div class="about-timeline__content">
+                  <h3><span>Step 1</span> - The idea</h3>
+                  <p>
+                    One idea, many places: a launch needs a landing page, an
+                    email, and a banner that tell the same story.
+                  </p>
+                </div>
+              </article>
+
+              <article class="about-timeline__item fade-section">
+                <span class="about-timeline__dot" aria-hidden="true"></span>
+
+                <div class="about-timeline__content">
+                  <h3><span>Step 2</span> - The editors</h3>
+                  <p>
+                    A landing page, newsletter, and banner editor, each with a
+                    live preview, became the core of the workspace.
+                  </p>
+                </div>
+              </article>
+
+              <article class="about-timeline__item fade-section">
+                <span class="about-timeline__dot" aria-hidden="true"></span>
+
+                <div class="about-timeline__content">
+                  <h3><span>Step 3</span> - The workflow</h3>
+                  <p>
+                    Templates, linked assets, review states, backups, and HTML
+                    export connected the editors into one campaign workflow.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <!-- ========== FOOTER ========== -->
+      <footer id="footer"></footer>
+    </div>
+  </body>
+</html>

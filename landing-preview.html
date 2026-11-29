@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    AdVantage: landing page preview for signed-in users (portfolio demo).
+    Sections: Header, Preview Header, Landing Page (hero, services, testimonials, contact, footer), Footer.
+  -->
+
+  <head>
+    <!-- Basic Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Preview a campaign landing page created in AdVantage with hero content, services, testimonials, branding, contact CTA, and connected campaign banners."
+    />
+    <meta name="author" content="NM Dev · Nitzan Mizrachi" />
+    <meta name="theme-color" content="#176d61" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Signed-in workspace page: keep it out of search results -->
+    <meta name="robots" content="noindex" />
+
+    <title>Landing Preview | AdVantage</title>
+
+    <link rel="icon" href="./assets/icons/favicon.ico" type="image/x-icon" />
+
+    <!-- Home screen install (Android, iOS) -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+
+    <!-- Self-hosted fonts -->
+    <link rel="stylesheet" href="./vendor/fonts/fonts.css" />
+
+    <!-- Project styles -->
+    <link rel="stylesheet" href="./styles/base/tokens.css" />
+    <link rel="stylesheet" href="./styles/base/reset.css" />
+    <link rel="stylesheet" href="./styles/base/base.css" />
+    <link rel="stylesheet" href="./styles/base/layout.css" />
+    <link rel="stylesheet" href="./styles/components/navbar.css" />
+    <link rel="stylesheet" href="./styles/components/footer.css" />
+    <link rel="stylesheet" href="./styles/shared/editor.css" />
+    <link rel="stylesheet" href="./styles/shared/workspace.css" />
+    <link rel="stylesheet" href="./styles/shared/product.css" />
+    <link rel="stylesheet" href="./styles/shared/studio.css" />
+
+    <!-- Project scripts -->
+    <script type="module" src="./scripts/pages/landing-preview.js"></script>
+    <script type="module" src="./scripts/components/product-shell.js"></script>
+  </head>
+
+  <body>
+    <!-- ========== HEADER ========== -->
+    <header class="site-header">
+      <nav id="navbar" aria-label="Primary navigation"></nav>
+    </header>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="page-wrapper editor-page page-enter">
+      <section class="content layout-container" aria-labelledby="lp-title">
+        <!-- ========== PREVIEW HEADER ========== -->
+        <header class="editor-header dark-card-background">
+          <div class="editor-header__left">
+            <button
+              class="btn btn-secondary dark-btn-secondary btn-back"
+              id="preview-back"
+              type="button"
+            >
+              Back to campaign
+            </button>
+
+            <div class="editor-header__titles">
+              <h1 class="editor-title" id="lp-title">Landing page</h1>
+
+              <p class="editor-subtitle" id="lp-subtitle">
+                This is the live landing preview based on your saved template.
+              </p>
+            </div>
+          </div>
+
+          <div class="editor-header__right">
+            <span
+              class="editor-status-pill editor-status-pill--draft"
+              id="lp-status-pill"
+            >
+              Draft
+            </span>
+          </div>
+        </header>
+
+        <!-- ========== PREVIEW ERROR STATE ========== -->
+        <section
+          class="editor-preview-card dark-card-background"
+          id="preview-error-state"
+          hidden
+        >
+          <h2 class="editor-section-title">Unable to load landing preview</h2>
+          <p class="editor-section-subtitle" id="preview-error-message">
+            The requested landing page could not be loaded.
+          </p>
+        </section>
+
+        <!-- ========== PREVIEW LAYOUT ========== -->
+        <section class="editor-layout" id="preview-layout">
+          <section
+            class="editor-preview-card editor-preview-card--full dark-card-background"
+            aria-labelledby="landing-preview-title"
+          >
+            <h2 class="editor-section-title" id="landing-preview-title">
+              Landing preview
+            </h2>
+
+            <div class="landing-preview" id="landing-preview">
+              <!-- ========== PREVIEW HERO ========== -->
+              <section
+                class="landing-preview__hero"
+                id="preview-hero"
+                aria-labelledby="preview-hero-title"
+              >
+                <img
+                  src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+                  class="landing-preview__hero-logo fade-section"
+                  id="preview-hero-logo"
+                  alt=""
+                  draggable="false"
+                  loading="lazy"
+                  hidden
+                />
+
+                <h2 id="preview-hero-title" class="fade-section">
+                  Your Business Name
+                </h2>
+
+                <p id="preview-hero-subtitle" class="fade-section">
+                  Your tagline or main value proposition will appear here.
+                </p>
+
+                <button
+                  class="btn btn-primary preview-cta fade-section"
+                  id="preview-hero-cta"
+                  type="button"
+                >
+                  Get started today
+                </button>
+
+                <img
+                  src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+                  class="landing-preview__hero-image"
+                  id="preview-hero-image"
+                  alt="Campaign hero artwork"
+                  hidden
+                  decoding="async"
+                />
+                <div
+                  class="landing-preview__hero-banner fade-section"
+                  id="preview-hero-banner"
+                  hidden
+                ></div>
+              </section>
+
+              <!-- ========== PREVIEW SERVICES ========== -->
+              <section
+                class="landing-preview__section fade-section"
+                aria-labelledby="preview-services-title"
+              >
+                <h2
+                  class="landing-preview__section-title"
+                  id="preview-services-title"
+                >
+                  Our services
+                </h2>
+
+                <div class="landing-preview__services">
+                  <article class="service-card">
+                    <h3 id="preview-service1-title">Service One</h3>
+                    <p id="preview-service1-desc">
+                      Description of the first service.
+                    </p>
+                  </article>
+
+                  <article class="service-card">
+                    <h3 id="preview-service2-title">Service Two</h3>
+                    <p id="preview-service2-desc">
+                      Description of the second service.
+                    </p>
+                  </article>
+
+                  <article class="service-card">
+                    <h3 id="preview-service3-title">Service Three</h3>
+                    <p id="preview-service3-desc">
+                      Description of the third service.
+                    </p>
+                  </article>
+                </div>
+              </section>
+
+              <!-- ========== PREVIEW TESTIMONIALS ========== -->
+              <section
+                class="landing-preview__section fade-section"
+                aria-labelledby="preview-testimonials-title"
+              >
+                <h2
+                  class="landing-preview__section-title"
+                  id="preview-testimonials-title"
+                >
+                  What our clients say
+                </h2>
+
+                <div class="landing-preview__testimonials">
+                  <figure class="testimonial-card">
+                    <blockquote id="preview-test1-quote">
+                      “This is the best service I've ever used!”
+                    </blockquote>
+                    <figcaption id="preview-test1-author">
+                      - Happy Customer
+                    </figcaption>
+                  </figure>
+
+                  <figure class="testimonial-card">
+                    <blockquote id="preview-test2-quote">
+                      “Outstanding experience, highly recommend.”
+                    </blockquote>
+                    <figcaption id="preview-test2-author">
+                      - Satisfied Client
+                    </figcaption>
+                  </figure>
+
+                  <figure class="testimonial-card">
+                    <blockquote id="preview-test3-quote">
+                      “Professional and reliable service every time.”
+                    </blockquote>
+                    <figcaption id="preview-test3-author">
+                      - Loyal Customer
+                    </figcaption>
+                  </figure>
+                </div>
+              </section>
+
+              <!-- ========== PREVIEW CONTACT ========== -->
+              <section
+                class="landing-preview__section landing-preview__contact fade-section"
+                aria-labelledby="preview-contact-headline"
+              >
+                <h2 id="preview-contact-headline">Contact us</h2>
+
+                <button
+                  class="btn btn-secondary dark-btn-secondary"
+                  id="preview-contact-cta"
+                  type="button"
+                >
+                  Send message
+                </button>
+              </section>
+
+              <!-- ========== PREVIEW FOOTER ========== -->
+              <footer class="landing-preview__footer fade-section">
+                <p>
+                  © <span id="current-year-preview"></span>
+                  <span id="preview-footer-business-name"
+                    >Your Business Name</span
+                  >. All rights reserved.
+                </p>
+              </footer>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer id="footer"></footer>
+  </body>
+</html>

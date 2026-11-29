@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    AdVantage: security overview (portfolio demo).
+    Sections: Header, Hero, Security Pillars, Data Protection, How the Demo Works, Disclaimer, Footer.
+  -->
+
+  <head>
+    <!-- Basic Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Review the AdVantage security overview for this local-first demo, including authentication, browser storage, session expiration, user isolation, and demo security limitations."
+    />
+    <meta name="author" content="NM Dev · Nitzan Mizrachi" />
+    <meta name="theme-color" content="#176d61" />
+    <meta name="color-scheme" content="light dark" />
+
+    <title>Security Overview | AdVantage</title>
+
+    <link rel="icon" href="./assets/icons/favicon.ico" type="image/x-icon" />
+    <link
+      rel="canonical"
+      href="https://nitzanm23.github.io/advantage/security.html"
+    />
+
+    <!-- Home screen install (Android, iOS) -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+
+    <!-- Social sharing preview (LinkedIn, Slack, WhatsApp, X); these require absolute URLs -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AdVantage" />
+    <meta property="og:title" content="Security Overview | AdVantage" />
+    <meta
+      property="og:description"
+      content="Review the AdVantage security overview for this local-first demo, including authentication, browser storage, session expiration, user isolation, and demo security limitations."
+    />
+    <meta
+      property="og:url"
+      content="https://nitzanm23.github.io/advantage/security.html"
+    />
+    <meta
+      property="og:image"
+      content="https://nitzanm23.github.io/advantage/assets/images/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="AdVantage home page on desktop and phone, next to the project name and description"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Self-hosted fonts -->
+    <link rel="stylesheet" href="./vendor/fonts/fonts.css" />
+
+    <!-- Project styles -->
+    <link rel="stylesheet" href="./styles/base/tokens.css" />
+    <link rel="stylesheet" href="./styles/base/reset.css" />
+    <link rel="stylesheet" href="./styles/base/base.css" />
+    <link rel="stylesheet" href="./styles/base/layout.css" />
+    <link rel="stylesheet" href="./styles/components/navbar.css" />
+    <link rel="stylesheet" href="./styles/components/footer.css" />
+    <link rel="stylesheet" href="./styles/pages/security.css" />
+    <link rel="stylesheet" href="./styles/shared/workspace.css" />
+    <link rel="stylesheet" href="./styles/shared/product.css" />
+    <link rel="stylesheet" href="./styles/shared/studio.css" />
+
+    <!-- Project scripts -->
+    <script type="module" src="./scripts/pages/security.js"></script>
+    <script type="module" src="./scripts/components/product-shell.js"></script>
+  </head>
+
+  <body>
+    <div id="app-root" class="app-root">
+      <!-- ========== HEADER ========== -->
+      <header class="site-header">
+        <nav id="navbar" aria-label="Primary navigation"></nav>
+      </header>
+
+      <!-- ========== MAIN CONTENT ========== -->
+      <main class="page-wrapper security-page page-enter">
+        <section
+          class="content layout-container"
+          aria-labelledby="security-title"
+        >
+          <!-- ========== HERO SECTION ========== -->
+          <header
+            class="security-hero fade-section"
+            aria-labelledby="security-title"
+          >
+            <p class="security-hero__eyebrow dark-eyebrow">Trust and safety</p>
+
+            <h1 class="security-title" id="security-title">
+              Security Overview
+            </h1>
+
+            <p class="security-subtitle">
+              Learn how AdVantage protects the demo workspace through local
+              authentication, browser-based storage boundaries, session checks,
+              and clear security limitations.
+            </p>
+          </header>
+
+          <!-- ========== SECURITY PILLARS ========== -->
+          <section
+            class="security-section fade-section"
+            aria-labelledby="security-pillars-title"
+          >
+            <header class="security-section__header">
+              <h2 class="security-section__title" id="security-pillars-title">
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="./assets/icons/icons.svg#bx-shield"></use>
+                </svg>
+                Core Security Pillars
+              </h2>
+
+              <p class="section-subtitle">
+                This demo is local-first, but the structure is designed to
+                reflect security concepts used in real SaaS products.
+              </p>
+            </header>
+
+            <div class="security-pillars-grid">
+              <article class="security-pillar-card dark-card-background">
+                <div class="security-pillar-card__icon">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="./assets/icons/icons.svg#bx-lock-alt"></use>
+                  </svg>
+                </div>
+
+                <h3>Authentication</h3>
+
+                <p>
+                  Demo login uses salted SHA-256 hashing and session validation
+                  instead of storing active workspace access directly in the UI.
+                </p>
+              </article>
+
+              <article class="security-pillar-card dark-card-background">
+                <div class="security-pillar-card__icon">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="./assets/icons/icons.svg#bx-data"></use>
+                  </svg>
+                </div>
+
+                <h3>Data Storage</h3>
+
+                <p>
+                  User data, sessions, campaigns, and assets are stored locally
+                  in browser storage. No backend server is used in this demo.
+                </p>
+              </article>
+
+              <article class="security-pillar-card dark-card-background">
+                <div class="security-pillar-card__icon">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="./assets/icons/icons.svg#bx-check-shield"></use>
+                  </svg>
+                </div>
+
+                <h3>Session Integrity</h3>
+
+                <p>
+                  Sessions include expiration timestamps and protected pages
+                  check authentication before rendering workspace content.
+                </p>
+              </article>
+
+              <article class="security-pillar-card dark-card-background">
+                <div class="security-pillar-card__icon">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="./assets/icons/icons.svg#bx-layer"></use>
+                  </svg>
+                </div>
+
+                <h3>User Isolation</h3>
+
+                <p>
+                  Each demo user owns an isolated campaign collection,
+                  preventing one user from accessing another user’s saved
+                  workspace data.
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <!-- ========== DATA PROTECTION ========== -->
+          <section
+            class="security-section fade-section"
+            aria-labelledby="data-protection-title"
+          >
+            <header class="security-section__header">
+              <h2 class="security-section__title" id="data-protection-title">
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="./assets/icons/icons.svg#bx-lock-open"></use>
+                </svg>
+                How We Protect Demo Data
+              </h2>
+            </header>
+
+            <ul class="security-protection-list">
+              <li class="dark-card-background">
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="./assets/icons/icons.svg#bx-lock-alt"></use>
+                </svg>
+                Passwords are salted and hashed with SHA-256 in the local demo
+                flow.
+              </li>
+
+              <li class="dark-card-background">
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="./assets/icons/icons.svg#bx-check-shield"></use>
+                </svg>
+                Sessions include expiration timestamps and are checked by
+                protected routes.
+              </li>
+
+              <li class="dark-card-background">
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="./assets/icons/icons.svg#bx-folder-open"></use>
+                </svg>
+                Campaign data is scoped per user to simulate workspace
+                isolation.
+              </li>
+
+              <li class="dark-card-background">
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="./assets/icons/icons.svg#bx-data"></use>
+                </svg>
+                No real analytics, payments, backend APIs, or tracking systems
+                are used.
+              </li>
+
+              <li class="dark-card-background">
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="./assets/icons/icons.svg#bx-cloud"></use>
+                </svg>
+                Demo data is not uploaded, synced, or shared with external
+                services.
+              </li>
+            </ul>
+          </section>
+
+          <!-- ========== ARCHITECTURE DIAGRAM ========== -->
+          <section
+            class="security-section fade-section"
+            aria-labelledby="architecture-title"
+          >
+            <header class="security-section__header">
+              <h2 class="security-section__title" id="architecture-title">
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="./assets/icons/icons.svg#bx-network-chart"></use>
+                </svg>
+                How the Demo Works
+              </h2>
+            </header>
+
+            <figure class="security-flow dark-card-background">
+              <figcaption class="security-flow__caption">
+                Every step runs in your browser. There is no server and no
+                database, so your data never leaves this device.
+              </figcaption>
+
+              <div class="security-flow__lane">
+                <h3 class="security-flow__title">Signing in</h3>
+                <ol class="security-flow__steps">
+                  <li class="security-flow__step">
+                    <strong>Login form</strong>
+                    <span>You enter a username and password.</span>
+                  </li>
+                  <li class="security-flow__step">
+                    <strong>SHA-256 hash</strong>
+                    <span
+                      >The password is hashed with a random 16-byte salt.</span
+                    >
+                  </li>
+                  <li class="security-flow__step">
+                    <strong>localStorage</strong>
+                    <span
+                      >Only the salt and the hash are saved, never the
+                      password.</span
+                    >
+                  </li>
+                </ol>
+              </div>
+
+              <div class="security-flow__lane">
+                <h3 class="security-flow__title">Opening a workspace page</h3>
+                <ol class="security-flow__steps">
+                  <li class="security-flow__step">
+                    <strong>Session</strong>
+                    <span>Saved at sign-in and valid for 24 hours.</span>
+                  </li>
+                  <li class="security-flow__step">
+                    <strong>Auth guard</strong>
+                    <span
+                      >Checks the session before the page renders, or sends you
+                      to log in.</span
+                    >
+                  </li>
+                  <li class="security-flow__step">
+                    <strong>Your workspace</strong>
+                    <span>Shows only the campaigns of the signed-in user.</span>
+                  </li>
+                </ol>
+              </div>
+
+              <p class="security-flow__note">
+                Hashing in the browser is for this demo only. A real product
+                checks passwords on a server, with a slow hash such as Argon2 or
+                bcrypt.
+              </p>
+            </figure>
+          </section>
+
+          <!-- ========== DISCLAIMER ========== -->
+          <section
+            class="security-disclaimer fade-section"
+            aria-label="Security demo disclaimer"
+          >
+            <p>
+              This is a demo version of AdVantage and does not involve real
+              production servers, databases, payment systems, or
+              enterprise-grade infrastructure. Security behavior is simulated
+              for educational, portfolio, and frontend architecture purposes.
+            </p>
+          </section>
+        </section>
+      </main>
+
+      <!-- ========== FOOTER ========== -->
+      <footer id="footer"></footer>
+    </div>
+  </body>
+</html>

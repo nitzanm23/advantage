@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    AdVantage: newsletter editor for signed-in users (portfolio demo).
+    Sections: Header, Editor Header, Newsletter Form, Live Preview, Footer.
+  -->
+
+  <head>
+    <!-- Basic Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Create and customize professional campaign newsletters in AdVantage with subject lines, preheaders, branding, content blocks, promotions, CTAs, and publishing controls."
+    />
+    <meta name="author" content="NM Dev · Nitzan Mizrachi" />
+    <meta name="theme-color" content="#176d61" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Signed-in workspace page: keep it out of search results -->
+    <meta name="robots" content="noindex" />
+
+    <title>Newsletter Editor | AdVantage</title>
+
+    <link rel="icon" href="./assets/icons/favicon.ico" type="image/x-icon" />
+
+    <!-- Home screen install (Android, iOS) -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+
+    <!-- Self-hosted fonts -->
+    <link rel="stylesheet" href="./vendor/fonts/fonts.css" />
+
+    <!-- Project styles -->
+    <link rel="stylesheet" href="./styles/base/tokens.css" />
+    <link rel="stylesheet" href="./styles/base/reset.css" />
+    <link rel="stylesheet" href="./styles/base/base.css" />
+    <link rel="stylesheet" href="./styles/base/layout.css" />
+    <link rel="stylesheet" href="./styles/components/navbar.css" />
+    <link rel="stylesheet" href="./styles/components/footer.css" />
+    <link rel="stylesheet" href="./styles/shared/editor.css" />
+    <link rel="stylesheet" href="./styles/shared/workspace.css" />
+    <link rel="stylesheet" href="./styles/shared/product.css" />
+    <link rel="stylesheet" href="./styles/shared/studio.css" />
+
+    <!-- Project scripts -->
+    <script type="module" src="./scripts/pages/newsletter-editor.js"></script>
+    <script type="module" src="./scripts/components/product-shell.js"></script>
+  </head>
+
+  <body>
+    <!-- ========== HEADER ========== -->
+    <header class="site-header">
+      <nav id="navbar" aria-label="Primary navigation"></nav>
+    </header>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="page-wrapper editor-page page-enter">
+      <section class="content layout-container" aria-labelledby="editor-title">
+        <!-- ========== EDITOR HEADER ========== -->
+        <header class="editor-header dark-card-background">
+          <div class="editor-header__left">
+            <button
+              class="btn btn-secondary btn-back dark-btn-secondary"
+              id="editor-back"
+              type="button"
+            >
+              Back to campaign
+            </button>
+
+            <div class="editor-header__titles">
+              <h1 class="editor-title" id="editor-title">Newsletter</h1>
+
+              <p class="editor-subtitle" id="editor-subtitle">
+                Design a professional newsletter with subject, preheader, hero
+                content, promotion, CTA, and footer details.
+              </p>
+            </div>
+          </div>
+
+          <div class="editor-header__right">
+            <span
+              class="editor-status-pill editor-status-pill--draft"
+              id="editor-status-pill"
+            >
+              Draft
+            </span>
+          </div>
+        </header>
+
+        <!-- ========== EDITOR LAYOUT ========== -->
+        <section class="editor-layout">
+          <!-- ========== FORM CARD ========== -->
+          <section
+            class="editor-form-card dark-card-background"
+            aria-labelledby="newsletter-settings-title"
+          >
+            <h2 class="editor-section-title" id="newsletter-settings-title">
+              Newsletter settings
+            </h2>
+
+            <form id="newsletter-form" class="editor-form" novalidate>
+              <!-- ========== GENERAL SETTINGS ========== -->
+              <section aria-labelledby="newsletter-general-title">
+                <h3
+                  class="editor-section-subtitle"
+                  id="newsletter-general-title"
+                >
+                  General settings
+                </h3>
+
+                <div class="form-row">
+                  <label for="newsletter-name">Name</label>
+                  <input
+                    id="newsletter-name"
+                    type="text"
+                    placeholder="Winter sale - December newsletter"
+                    minlength="3"
+                    maxlength="80"
+                    autocomplete="off"
+                    required
+                  />
+                  <small class="field-error" id="newsletter-error-name"></small>
+                </div>
+
+                <div class="form-row">
+                  <label>Local preview URL</label>
+                  <p class="field-readonly" id="newsletter-url">
+                    No saved preview yet
+                  </p>
+                </div>
+              </section>
+
+              <hr class="editor-divider" />
+
+              <!-- ========== EMAIL BASICS ========== -->
+              <section aria-labelledby="newsletter-email-basics-title">
+                <h3
+                  class="editor-section-subtitle"
+                  id="newsletter-email-basics-title"
+                >
+                  Email basics
+                </h3>
+
+                <div class="form-row">
+                  <label for="newsletter-subject">Subject</label>
+                  <input
+                    id="newsletter-subject"
+                    type="text"
+                    placeholder="Don't miss our biggest sale of the year"
+                    minlength="3"
+                    maxlength="120"
+                    autocomplete="off"
+                    required
+                  />
+                  <small
+                    class="field-error"
+                    id="newsletter-error-subject"
+                  ></small>
+                </div>
+
+                <div class="form-row">
+                  <label for="newsletter-preheader">Preheader</label>
+                  <input
+                    id="newsletter-preheader"
+                    type="text"
+                    placeholder="Early access, exclusive deals, and more."
+                    maxlength="160"
+                    autocomplete="off"
+                  />
+                  <small class="field-helper">
+                    This short preview line appears next to the subject in many
+                    inboxes.
+                  </small>
+                </div>
+
+                <div class="form-row">
+                  <label for="newsletter-from-name">From / business name</label>
+                  <input
+                    id="newsletter-from-name"
+                    type="text"
+                    placeholder="Your Business Inc."
+                    maxlength="80"
+                    autocomplete="off"
+                  />
+                </div>
+              </section>
+
+              <hr class="editor-divider" />
+
+              <!-- ========== BRANDING AND STYLES ========== -->
+              <section aria-labelledby="newsletter-branding-title">
+                <h3
+                  class="editor-section-subtitle"
+                  id="newsletter-branding-title"
+                >
+                  Branding &amp; styles
+                </h3>
+
+                <div class="form-row">
+                  <label for="newsletter-logo-url">Logo URL</label>
+                  <input
+                    id="newsletter-logo-url"
+                    type="url"
+                    placeholder="https://example.com/logo.png"
+                    autocomplete="off"
+                  />
+                </div>
+
+                <div class="form-row">
+                  <label for="newsletter-logo-file">Or upload logo</label>
+                  <input
+                    id="newsletter-logo-file"
+                    type="file"
+                    accept="image/*"
+                  />
+                  <small class="field-helper">
+                    Uploaded images are stored locally with this newsletter as a
+                    data URL.
+                  </small>
+                </div>
+
+                <div class="form-row form-row-inline">
+                  <div class="form-row">
+                    <label for="newsletter-bg-color">Background</label>
+                    <input
+                      id="newsletter-bg-color"
+                      type="color"
+                      value="#ffffff"
+                    />
+                  </div>
+
+                  <div class="form-row">
+                    <label for="newsletter-text-color">Text</label>
+                    <input
+                      id="newsletter-text-color"
+                      type="color"
+                      value="#0f172a"
+                    />
+                  </div>
+
+                  <div class="form-row">
+                    <label for="newsletter-accent-color">Accent / CTA</label>
+                    <input
+                      id="newsletter-accent-color"
+                      type="color"
+                      value="#176d61"
+                    />
+                  </div>
+                </div>
+              </section>
+
+              <hr class="editor-divider" />
+
+              <!-- ========== MAIN CONTENT ========== -->
+              <section aria-labelledby="newsletter-main-content-title">
+                <h3
+                  class="editor-section-subtitle"
+                  id="newsletter-main-content-title"
+                >
+                  Main content
+                </h3>
+
+                <div class="form-row">
+                  <label for="newsletter-title">Title inside the email</label>
+                  <input
+                    id="newsletter-title"
+                    type="text"
+                    placeholder="Your newsletter title"
+                    maxlength="120"
+                    autocomplete="off"
+                  />
+                </div>
+
+                <div class="form-row">
+                  <label for="newsletter-subtitle">Subtitle</label>
+                  <input
+                    id="newsletter-subtitle"
+                    type="text"
+                    placeholder="A short, catchy subtitle that makes people want to read more."
+                    maxlength="180"
+                    autocomplete="off"
+                  />
+                </div>
+
+                <div class="form-row">
+                  <label for="newsletter-hero-image-url">Hero image URL</label>
+                  <input
+                    id="newsletter-hero-image-url"
+                    type="url"
+                    placeholder="https://example.com/hero-image.jpg"
+                    autocomplete="off"
+                  />
+                </div>
+
+                <div class="form-row">
+                  <label for="newsletter-hero-image-file"
+                    >Or upload hero image</label
+                  >
+                  <input
+                    id="newsletter-hero-image-file"
+                    type="file"
+                    accept="image/*"
+                  />
+                  <small class="field-helper">
+                    Large visual shown under the newsletter title and subtitle.
+                  </small>
+                </div>
+
+                <div class="form-row">
+                  <label for="newsletter-heading">Main story heading</label>
+                  <input
+                    id="newsletter-heading"
+                    type="text"
+                    placeholder="Main story heading"
+                    maxlength="120"
+                    autocomplete="off"
+                  />
+                </div>
+
+                <div class="form-row">
+                  <label for="newsletter-body-text">Main body text</label>
+                  <textarea
+                    id="newsletter-body-text"
+                    rows="5"
+                    placeholder="Write a concise, friendly message that explains the offer and next steps."
+                  ></textarea>
+                </div>
+              </section>
+
+              <hr class="editor-divider" />
+
+              <!-- ========== PROMOTION BLOCK ========== -->
+              <section aria-labelledby="newsletter-promo-title-section">
+                <h3
+                  class="editor-section-subtitle"
+                  id="newsletter-promo-title-section"
+                >
+                  Promotion block
+                </h3>
+
+                <div class="form-row">
+                  <label for="newsletter-promo-title">Promotion title</label>
+                  <input
+                    id="newsletter-promo-title"
+                    type="text"
+                    placeholder="Special promotion!"
+                    maxlength="100"
+                    autocomplete="off"
+                  />
+                </div>
+
+                <div class="form-row">
+                  <label for="newsletter-promo-text">Promotion text</label>
+                  <textarea
+                    id="newsletter-promo-text"
+                    rows="3"
+                    placeholder="Get 50% off on your next purchase this week only."
+                  ></textarea>
+                </div>
+
+                <div class="form-row">
+                  <label for="newsletter-promo-bg-color"
+                    >Promotion background color</label
+                  >
+                  <input
+                    id="newsletter-promo-bg-color"
+                    type="color"
+                    value="#16a34a"
+                  />
+                </div>
+              </section>
+
+              <hr class="editor-divider" />
+
+              <!-- ========== CALL TO ACTION ========== -->
+              <section aria-labelledby="newsletter-cta-title">
+                <h3 class="editor-section-subtitle" id="newsletter-cta-title">
+                  Call-to-action
+                </h3>
+
+                <div class="form-row">
+                  <label for="nl-cta-text">CTA text</label>
+                  <input
+                    id="nl-cta-text"
+                    type="text"
+                    placeholder="Read more"
+                    maxlength="40"
+                    autocomplete="off"
+                  />
+                </div>
+
+                <div class="form-row">
+                  <label for="nl-cta-link-type">CTA link type</label>
+                  <select id="nl-cta-link-type">
+                    <option value="">None</option>
+                    <option value="url">External URL</option>
+                    <option value="landing">
+                      Landing page from this campaign
+                    </option>
+                  </select>
+                  <small class="field-helper">
+                    Choose whether the button opens an external link or one of
+                    this campaign’s landing pages.
+                  </small>
+                </div>
+
+                <div class="form-row" id="nl-cta-url-row" hidden>
+                  <label for="nl-cta-url">CTA URL</label>
+                  <input
+                    id="nl-cta-url"
+                    type="url"
+                    placeholder="https://example.com/promo"
+                  />
+                </div>
+
+                <div class="form-row" id="nl-cta-landing-row" hidden>
+                  <label for="nl-cta-landing">CTA landing page</label>
+                  <select id="nl-cta-landing">
+                    <option value="">No landing page</option>
+                  </select>
+                  <small class="field-helper">
+                    The button will point to the selected landing page URL if it
+                    is published.
+                  </small>
+                </div>
+              </section>
+
+              <hr class="editor-divider" />
+
+              <!-- ========== FOOTER CONTENT ========== -->
+              <section aria-labelledby="newsletter-footer-title">
+                <h3
+                  class="editor-section-subtitle"
+                  id="newsletter-footer-title"
+                >
+                  Footer
+                </h3>
+
+                <div class="form-row">
+                  <label for="newsletter-footer-text">Footer text</label>
+                  <textarea
+                    id="newsletter-footer-text"
+                    rows="3"
+                    placeholder="Address, contact details, unsubscribe link, or legal text."
+                  ></textarea>
+                </div>
+              </section>
+
+              <p
+                class="form-global-error"
+                role="alert"
+                id="newsletter-global-error"
+                hidden
+              ></p>
+
+              <!-- ========== FORM ACTIONS ========== -->
+              <div class="editor-actions">
+                <button
+                  class="btn btn-secondary dark-btn-secondary"
+                  id="btn-save-draft"
+                  type="submit"
+                >
+                  Save draft
+                </button>
+
+                <button class="btn btn-primary" id="btn-publish" type="button">
+                  Save &amp; mark ready
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- ========== LIVE PREVIEW ========== -->
+          <section
+            class="editor-preview-card dark-card-background"
+            aria-labelledby="newsletter-preview-title"
+          >
+            <h2 class="editor-section-title" id="newsletter-preview-title">
+              Newsletter preview
+            </h2>
+
+            <div class="newsletter-preview" id="newsletter-preview">
+              <div class="newsletter-preview__inner">
+                <!-- ========== PREVIEW TOP BAR ========== -->
+                <div class="newsletter-preview__topbar fade-section">
+                  <span id="preview-nl-from">From: Your Business Inc.</span>
+                  <span id="preview-nl-subject">Your Newsletter Subject</span>
+                  <span id="preview-nl-preheader">
+                    Short preheader text that appears in the inbox…
+                  </span>
+                </div>
+
+                <!-- ========== PREVIEW HEADER ========== -->
+                <header class="newsletter-preview__header">
+                  <img
+                    src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+                    class="newsletter-preview__logo fade-section"
+                    id="preview-nl-logo"
+                    alt=""
+                    draggable="false"
+                    loading="lazy"
+                    hidden
+                  />
+                </header>
+
+                <!-- ========== PREVIEW BODY ========== -->
+                <div class="newsletter-preview__body">
+                  <h2
+                    class="newsletter-preview__title fade-section"
+                    id="preview-nl-title"
+                  >
+                    Your Newsletter Title
+                  </h2>
+
+                  <p
+                    class="newsletter-preview__subtitle fade-section"
+                    id="preview-nl-subtitle"
+                  >
+                    A short, catchy subtitle that makes people want to read
+                    more.
+                  </p>
+
+                  <img
+                    src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+                    class="newsletter-preview__hero-image fade-section"
+                    id="preview-nl-hero-image"
+                    alt=""
+                    hidden
+                    draggable="false"
+                    loading="lazy"
+                  />
+
+                  <h2
+                    class="newsletter-preview__heading fade-section"
+                    id="preview-nl-heading"
+                  >
+                    Main Story Heading
+                  </h2>
+
+                  <p
+                    class="newsletter-preview__text fade-section"
+                    id="preview-nl-text"
+                  >
+                    This is the main body of your newsletter. Tell your story
+                    here in a couple of short, readable paragraphs.
+                  </p>
+
+                  <button
+                    class="btn btn-primary fade-section"
+                    id="preview-nl-cta"
+                    type="button"
+                  >
+                    Read more
+                  </button>
+
+                  <section
+                    class="newsletter-preview__promo fade-section"
+                    id="preview-nl-promo"
+                  >
+                    <h3
+                      class="newsletter-preview__promo-title"
+                      id="preview-nl-promo-title"
+                    >
+                      Special promotion!
+                    </h3>
+
+                    <p
+                      class="newsletter-preview__promo-text"
+                      id="preview-nl-promo-text"
+                    >
+                      Get 50% off on your next purchase this week only.
+                    </p>
+                  </section>
+                </div>
+
+                <!-- ========== PREVIEW FOOTER ========== -->
+                <footer class="newsletter-preview__footer fade-section">
+                  <p>
+                    ©
+                    <span id="preview-nl-business-name">Your Business Inc.</span
+                    >. All rights reserved.
+                  </p>
+
+                  <p
+                    class="newsletter-preview__footer-text"
+                    id="preview-nl-footer-text"
+                  >
+                    You receive this email because you subscribed to our
+                    updates.
+                  </p>
+                </footer>
+              </div>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer id="footer"></footer>
+  </body>
+</html>

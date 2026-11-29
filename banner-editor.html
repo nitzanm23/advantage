@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    AdVantage: banner editor for signed-in users (portfolio demo).
+    Sections: Header, Editor Header, Banner Form, Live Preview, Footer.
+  -->
+
+  <head>
+    <!-- Basic Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Create reusable promotional banners for landing pages, newsletters, and campaigns inside AdVantage."
+    />
+    <meta name="author" content="NM Dev · Nitzan Mizrachi" />
+    <meta name="theme-color" content="#176d61" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Signed-in workspace page: keep it out of search results -->
+    <meta name="robots" content="noindex" />
+
+    <title>Banner Editor | AdVantage</title>
+
+    <link rel="icon" href="./assets/icons/favicon.ico" type="image/x-icon" />
+
+    <!-- Home screen install (Android, iOS) -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+
+    <!-- Self-hosted fonts -->
+    <link rel="stylesheet" href="./vendor/fonts/fonts.css" />
+
+    <!-- Project styles -->
+    <link rel="stylesheet" href="./styles/base/tokens.css" />
+    <link rel="stylesheet" href="./styles/base/reset.css" />
+    <link rel="stylesheet" href="./styles/base/base.css" />
+    <link rel="stylesheet" href="./styles/base/layout.css" />
+    <link rel="stylesheet" href="./styles/components/navbar.css" />
+    <link rel="stylesheet" href="./styles/components/footer.css" />
+    <link rel="stylesheet" href="./styles/shared/editor.css" />
+    <link rel="stylesheet" href="./styles/shared/workspace.css" />
+    <link rel="stylesheet" href="./styles/shared/product.css" />
+    <link rel="stylesheet" href="./styles/shared/studio.css" />
+
+    <!-- Project scripts -->
+    <script type="module" src="./scripts/pages/banner-editor.js"></script>
+    <script type="module" src="./scripts/components/product-shell.js"></script>
+  </head>
+
+  <body>
+    <!-- ========== HEADER ========== -->
+    <header class="site-header">
+      <nav id="navbar" aria-label="Primary navigation"></nav>
+    </header>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="page-wrapper editor-page page-enter">
+      <section class="content layout-container" aria-labelledby="editor-title">
+        <!-- ========== EDITOR HEADER ========== -->
+        <header class="editor-header dark-card-background">
+          <div class="editor-header__left">
+            <button
+              class="btn btn-secondary dark-btn-secondary btn-back"
+              id="editor-back"
+              type="button"
+            >
+              Back to campaign
+            </button>
+
+            <div class="editor-header__titles">
+              <h1 class="editor-title" id="editor-title">Banner</h1>
+
+              <p class="editor-subtitle" id="editor-subtitle">
+                Create reusable promotional banners for landing pages,
+                newsletters, homepage sections, and campaign promotions.
+              </p>
+            </div>
+          </div>
+
+          <div class="editor-header__right">
+            <span
+              class="editor-status-pill editor-status-pill--draft"
+              id="editor-status-pill"
+            >
+              Draft
+            </span>
+          </div>
+        </header>
+
+        <!-- ========== EDITOR LAYOUT ========== -->
+        <section class="editor-layout">
+          <!-- ========== FORM CARD ========== -->
+          <section
+            class="editor-form-card dark-card-background"
+            aria-labelledby="banner-settings-title"
+          >
+            <h2 class="editor-section-title" id="banner-settings-title">
+              Banner settings
+            </h2>
+
+            <form id="banner-form" class="editor-form" novalidate>
+              <!-- ========== GENERAL SETTINGS ========== -->
+              <section aria-labelledby="banner-general-title">
+                <h3 class="editor-section-subtitle" id="banner-general-title">
+                  General settings
+                </h3>
+
+                <div class="form-row">
+                  <label for="banner-name"> Name </label>
+
+                  <input
+                    id="banner-name"
+                    type="text"
+                    placeholder="Homepage hero - Winter sale"
+                    minlength="3"
+                    maxlength="80"
+                    autocomplete="off"
+                    required
+                  />
+
+                  <small class="field-error" id="banner-error-name"></small>
+                </div>
+
+                <div class="form-row">
+                  <label for="banner-orientation"> Orientation </label>
+
+                  <select id="banner-orientation">
+                    <option value="landscape">Landscape</option>
+
+                    <option value="portrait">Portrait</option>
+
+                    <option value="square">Square</option>
+                  </select>
+                </div>
+
+                <div class="form-row">
+                  <label> Local preview URL </label>
+
+                  <p class="field-readonly" id="banner-url">
+                    No saved preview yet
+                  </p>
+                </div>
+              </section>
+
+              <hr class="editor-divider" />
+
+              <!-- ========== BACKGROUND ========== -->
+              <section aria-labelledby="banner-background-title">
+                <h3
+                  class="editor-section-subtitle"
+                  id="banner-background-title"
+                >
+                  Background
+                </h3>
+
+                <div class="form-row">
+                  <label for="banner-bg-type"> Background type </label>
+
+                  <select id="banner-bg-type">
+                    <option value="color">Solid color</option>
+
+                    <option value="image">Image</option>
+                  </select>
+                </div>
+
+                <div class="form-row form-row-inline">
+                  <div class="form-row">
+                    <label for="banner-bg-color"> Background color </label>
+
+                    <input id="banner-bg-color" type="color" value="#0f766e" />
+                  </div>
+
+                  <div class="form-row">
+                    <label for="banner-bg-image-url">
+                      Background image URL
+                    </label>
+
+                    <input
+                      id="banner-bg-image-url"
+                      type="url"
+                      placeholder="https://example.com/banner-bg.jpg"
+                      autocomplete="off"
+                    />
+
+                    <small class="field-helper">
+                      Used when the background type is set to image.
+                    </small>
+
+                    <small
+                      class="field-error"
+                      id="banner-error-bg-image"
+                    ></small>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <label for="banner-bg-image-file"> Or upload image </label>
+
+                  <input
+                    id="banner-bg-image-file"
+                    type="file"
+                    accept="image/*"
+                  />
+
+                  <small class="field-helper">
+                    Uploaded images are stored locally with this banner as a
+                    data URL.
+                  </small>
+                </div>
+              </section>
+
+              <hr class="editor-divider" />
+
+              <!-- ========== CONTENT ========== -->
+              <section aria-labelledby="banner-content-title">
+                <h3 class="editor-section-subtitle" id="banner-content-title">
+                  Content
+                </h3>
+
+                <div class="form-row">
+                  <label for="banner-text"> Main text </label>
+
+                  <textarea
+                    id="banner-text"
+                    rows="3"
+                    placeholder="Big seasonal promotion with a short, punchy message."
+                  ></textarea>
+
+                  <small class="field-error" id="banner-error-text"></small>
+                </div>
+
+                <div class="form-row">
+                  <label for="banner-cta-text"> Call-to-action text </label>
+
+                  <input
+                    id="banner-cta-text"
+                    type="text"
+                    placeholder="Shop now"
+                    maxlength="40"
+                    autocomplete="off"
+                  />
+                </div>
+
+                <div class="form-row">
+                  <label for="banner-cta-url"> CTA link </label>
+
+                  <input
+                    id="banner-cta-url"
+                    type="url"
+                    placeholder="https://example.com/landing"
+                    autocomplete="off"
+                  />
+
+                  <small class="field-helper">
+                    Users will be redirected to this URL when clicking the
+                    banner CTA.
+                  </small>
+                </div>
+              </section>
+
+              <hr class="editor-divider" />
+
+              <!-- ========== STYLES ========== -->
+              <section aria-labelledby="banner-styles-title">
+                <h3 class="editor-section-subtitle" id="banner-styles-title">
+                  Styles
+                </h3>
+
+                <div class="form-row">
+                  <label for="banner-font"> Font family </label>
+
+                  <select id="banner-font">
+                    <option value="system">System default</option>
+
+                    <option
+                      value="'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+                    >
+                      Modern Sans (Inter)
+                    </option>
+
+                    <option value="'Georgia', 'Times New Roman', serif">
+                      Elegant Serif
+                    </option>
+
+                    <option
+                      value="'Courier New', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+                    >
+                      Monospace
+                    </option>
+                  </select>
+                </div>
+
+                <div class="form-row">
+                  <label for="banner-align"> Content alignment </label>
+
+                  <select id="banner-align">
+                    <option value="center">Center</option>
+
+                    <option value="left">Left</option>
+
+                    <option value="right">Right</option>
+                  </select>
+                </div>
+              </section>
+
+              <hr class="editor-divider" />
+
+              <!-- ========== PLACEMENTS ========== -->
+              <section aria-labelledby="banner-placement-title">
+                <h3 class="editor-section-subtitle" id="banner-placement-title">
+                  Suggested placements
+                </h3>
+
+                <div class="banner-placements">
+                  <label class="banner-placement-item">
+                    <input id="placement-homepage" type="checkbox" />
+
+                    Homepage hero
+                  </label>
+
+                  <label class="banner-placement-item">
+                    <input id="placement-landing-hero" type="checkbox" />
+
+                    Landing page - hero
+                  </label>
+
+                  <label class="banner-placement-item">
+                    <input id="placement-landing-inline" type="checkbox" />
+
+                    Landing page - inline section
+                  </label>
+
+                  <label class="banner-placement-item">
+                    <input id="placement-newsletter" type="checkbox" />
+
+                    Newsletter
+                  </label>
+                </div>
+              </section>
+
+              <p
+                class="form-global-error"
+                role="alert"
+                id="banner-global-error"
+                hidden
+              ></p>
+
+              <!-- ========== FORM ACTIONS ========== -->
+              <div class="editor-actions">
+                <button
+                  class="btn btn-secondary dark-btn-secondary"
+                  id="btn-save-draft"
+                  type="submit"
+                >
+                  Save draft
+                </button>
+
+                <button class="btn btn-primary" id="btn-publish" type="button">
+                  Save &amp; mark ready
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- ========== LIVE PREVIEW ========== -->
+          <section
+            class="editor-preview-card dark-card-background"
+            aria-labelledby="banner-preview-title"
+          >
+            <h2 class="editor-section-title" id="banner-preview-title">
+              Live preview
+            </h2>
+
+            <div
+              class="banner-preview banner-preview--landscape"
+              id="banner-preview"
+            >
+              <div
+                class="banner-preview__inner banner-preview__inner--align-center"
+              >
+                <p class="fade-section" id="preview-banner-text">
+                  Big seasonal promotion - add a short and compelling message
+                  here.
+                </p>
+
+                <button
+                  class="banner-preview__cta fade-section"
+                  id="preview-banner-cta"
+                  type="button"
+                >
+                  Shop now
+                </button>
+              </div>
+            </div>
+
+            <div class="banner-placements" id="preview-banner-placements"></div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer id="footer"></footer>
+  </body>
+</html>
