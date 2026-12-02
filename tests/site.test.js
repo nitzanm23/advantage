@@ -24,9 +24,12 @@ const symbols = new Set(
 function scriptFiles(dir = "scripts") {
   return readdirSync(resolve(root, dir), { withFileTypes: true }).flatMap(
     (entry) =>
-      entry.isDirectory()
-        ? scriptFiles(`${dir}/${entry.name}`)
-        : [`${dir}/${entry.name}`],
+      // Hidden system files such as macOS .DS_Store are not project files
+      entry.name.startsWith(".")
+        ? []
+        : entry.isDirectory()
+          ? scriptFiles(`${dir}/${entry.name}`)
+          : [`${dir}/${entry.name}`],
   );
 }
 
