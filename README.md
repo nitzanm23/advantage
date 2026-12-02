@@ -140,6 +140,7 @@ The tests run the real modules in Node with an in-memory `localStorage` (`tests/
 advantage/
 ├── *.html                # 25 pages: public site, login, workspace, editors, previews, 404
 ├── manifest.webmanifest  # home screen name, colors, and icons (install as an app)
+├── sitemap.xml           # page list for search engines, linked from the root robots.txt
 ├── package.json          # "npm test" script and Node version; no dependencies
 ├── components/           # navbar and footer markup, loaded into every page
 ├── assets/
