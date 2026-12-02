@@ -15,6 +15,7 @@ import {
 } from "./storage.js";
 
 // --- Crypto Helpers ---
+/** A random hex salt from the Web Crypto API. */
 export function generateSalt(length = APP_CONSTANTS.SALT_LENGTH) {
   const bytes = new Uint8Array(length);
 
@@ -53,32 +54,36 @@ export async function hashPasswordWithSalt(password, salt) {
 }
 
 // --- Normalization Helpers ---
+/** The current time as an ISO string. */
 export function createTimestamp() {
   return new Date().toISOString();
 }
 
+/** Trims a value and collapses repeated whitespace. */
 export function normalizeText(value) {
   return String(value || "")
     .trim()
     .replace(/\s+/g, " ");
 }
 
+/** `normalizeText`, lowercased, for case-insensitive comparisons. */
 export function normalizeLower(value) {
   return normalizeText(value).toLowerCase();
 }
 
+/** A trimmed, lowercased slug. */
 export function normalizeSlug(value) {
   return String(value || "")
     .trim()
     .toLowerCase();
 }
 
+/** True for an object that is not null or an array. */
 export function isPlainObject(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
 // --- User Helpers ---
-
 /**
  * Creates a normalized persisted application user model.
  *
@@ -109,12 +114,14 @@ export function createUser({ username, email, passwordHash, salt }) {
   };
 }
 
+/** The user with this username (case-insensitive), or null. */
 export function findUserByUsername(users, username) {
   const target = normalizeLower(username);
 
   return users.find((user) => normalizeLower(user.username) === target) || null;
 }
 
+/** The user with this email (case-insensitive), or null. */
 export function findUserByEmail(users, email) {
   const target = normalizeLower(email);
 
@@ -157,6 +164,7 @@ export function createSession(user) {
 }
 
 // --- Campaign Helpers ---
+/** The user's campaign list, created if it is missing. */
 export function ensureCampaignsList(user) {
   if (!user.campaignsList) {
     user.campaignsList = [];
@@ -165,6 +173,7 @@ export function ensureCampaignsList(user) {
   return user.campaignsList;
 }
 
+/** The campaign's asset lists, created if missing, with every asset's metadata sanitized. */
 export function ensureAssetsContainer(campaign) {
   campaign.assets ||= {};
   campaign.assets.landingPages ||= [];
@@ -236,6 +245,10 @@ export function remapAssetLinks(campaign, idMap) {
   }
 }
 
+/**
+ * The name itself if no campaign uses it, otherwise "Name (Copy)", "Name (Copy 2)", and so on
+ * (case-insensitive).
+ */
 export function generateUniqueCampaignName(baseName, campaigns) {
   const base = normalizeText(baseName) || "Untitled campaign";
   const existingNames = new Set(
@@ -368,6 +381,10 @@ export function createAssetModel({ name, url = null, meta }) {
 }
 
 // --- Current User Helpers ---
+/**
+ * Loads the saved users and finds the signed-in one.
+ * @returns {{ users: object[], index: number }}
+ */
 export function loadAndFindCurrentUser(connectedUser) {
   if (!connectedUser) {
     throw new Error("No connected user");

@@ -12,6 +12,11 @@ export function element(tag, className = "", text = "") {
   if (text) node.textContent = text;
   return node;
 }
+
+/**
+ * Shows a toast in a shared live region (at most three at a time). Errors stay until closed; other
+ * toasts close after 7 seconds unless they have focus.
+ */
 export function notify(message, { error = false } = {}) {
   let region = document.getElementById("product-notifications");
   if (!region) {
@@ -37,6 +42,11 @@ export function notify(message, { error = false } = {}) {
       if (!toast.contains(document.activeElement)) toast.remove();
     }, 7000);
 }
+
+/**
+ * Asks for confirmation in a modal dialog.
+ * @returns {Promise<boolean>} true if the user confirmed
+ */
 export function confirmAction({ title, message, confirmText = "Continue" }) {
   return new Promise((resolve) => {
     const dialog = element("dialog", "product-dialog");
@@ -72,6 +82,7 @@ export function confirmAction({ title, message, confirmText = "Continue" }) {
     cancel.focus();
   });
 }
+
 /** Keep focus in the existing custom dialogs without changing their page handlers. */
 export function enhanceDialogs() {
   let active = null,

@@ -4,6 +4,7 @@
  * The "Workspace tools" panel (backup, restore, export) and other shared workspace controls.
  */
 
+/* ========== WORKSPACE TOOLS ========== */
 .workspace-tools {
   margin: 24px clamp(16px, 3vw, 40px);
   padding: clamp(16px, 3vw, 28px);

@@ -87,17 +87,24 @@ export const TEMPLATE_PRESETS = [
   },
 ];
 
+// --- Template helpers ---
+/** A copy of a template preset. Throws for an unknown key. */
 export function getTemplate(key) {
   const preset = TEMPLATE_PRESETS.find((item) => item.key === key);
   if (!preset) throw new Error("Choose an available template.");
   return structuredClone(preset);
 }
 
+/** Path of a template's bundled artwork. */
 export function templateArtwork(key) {
   getTemplate(key);
   return `./assets/images/templates/${key}-art.webp`;
 }
 
+/**
+ * A complete campaign built from a template, with a linked landing page, newsletter, and banner.
+ * Used for previews and as the base of a new draft.
+ */
 export function buildTemplateCampaign(key, imageUrl = templateArtwork(key)) {
   const preset = getTemplate(key);
   const now = new Date().toISOString();

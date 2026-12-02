@@ -6,7 +6,6 @@
  */
 
 // --- Utilities ---
-
 /**
  * Recursively freezes nested objects to enforce immutable runtime configuration.
  *
@@ -27,7 +26,6 @@ function deepFreeze(object) {
 }
 
 // --- Environment Metadata ---
-
 /**
  * Immutable application environment metadata.
  *
@@ -42,7 +40,6 @@ export const ENV = deepFreeze({
 });
 
 // --- App Constants ---
-
 /**
  * Shared application runtime constants.
  *
@@ -80,7 +77,6 @@ export const STORAGE_KEYS = Object.freeze({
 });
 
 // --- Pages ---
-
 /**
  * Static application page filenames.
  *
@@ -99,7 +95,6 @@ export const PAGES = deepFreeze({
 });
 
 // --- Routes ---
-
 /**
  * Application route paths derived from page definitions.
  *
@@ -138,7 +133,6 @@ export const PUBLIC_PAGES = Object.freeze([
 ]);
 
 // --- Defaults ---
-
 /**
  * Shared default application values.
  *
@@ -153,7 +147,6 @@ export const DEFAULTS = deepFreeze({
 });
 
 // --- Validation Patterns ---
-
 /**
  * Shared validation patterns used across forms and authentication flows.
  *

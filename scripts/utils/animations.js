@@ -9,7 +9,6 @@ import { getElements } from "./dom.js";
 import { PAGE_LOADED_EVENT } from "../components/page-loader.js";
 
 // --- Configuration ---
-
 /**
  * Default runtime configuration for scroll reveal behavior.
  *
@@ -56,7 +55,6 @@ function applyStaggerDelay(elements, delayMs) {
 }
 
 // --- Scroll Reveal ---
-
 /**
  * Initializes reveal-on-scroll behavior for matching elements.
  *
@@ -113,7 +111,6 @@ export function initScrollReveal(options = {}) {
 }
 
 // --- Lifecycle Init ---
-
 /**
  * Delays scroll reveal initialization until the page loader dispatches its ready event.
  *

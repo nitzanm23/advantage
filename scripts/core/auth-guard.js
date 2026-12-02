@@ -9,7 +9,6 @@ import { PAGES, PUBLIC_PAGES, ROUTES } from "./config.js";
 import { appState } from "./app-state.js";
 
 // --- Configuration ---
-
 /**
  * Default authentication guard redirect behavior.
  *
@@ -47,7 +46,6 @@ function redirectTo(path) {
 }
 
 // --- Guard ---
-
 /**
  * Authenticated application user.
  *

@@ -13,6 +13,8 @@ import { getCampaignReadiness } from "../features/campaign-progress.js";
 import { downloadCampaign } from "../features/workspace-tools.js";
 import { runWhenDomReady } from "../utils/dom.js";
 
+// --- Campaign workflow guide ---
+/** The plan, build, review, and export steps of a campaign, with the next step highlighted. */
 function campaignGuide(campaign) {
   const readiness = getCampaignReadiness(campaign);
   const section = element("section", "campaign-journey");
@@ -100,6 +102,8 @@ function campaignGuide(campaign) {
   section.append(heading, list, footer);
   return section;
 }
+
+/** Shows or updates the guide on the campaign page. */
 function refreshGuide() {
   const id = new URLSearchParams(location.search).get("id");
   if (!id || !document.querySelector(".campaign-page")) return;
@@ -110,6 +114,11 @@ function refreshGuide() {
   if (old) old.replaceWith(guide);
   else document.querySelector(".campaign-hero")?.after(guide);
 }
+
+// --- Dashboard ---
+/**
+ * Fills the dashboard's "Pick up where you left off" card with the most recently edited campaign.
+ */
 function refreshDashboard() {
   const aside = document.querySelector(".dashboard-highlight");
   if (!aside) return;
@@ -143,6 +152,9 @@ function refreshDashboard() {
   link.href = `./campaign.html?id=${encodeURIComponent(campaign.id)}`;
   aside.append(label, heading, copy, progress, count, link);
 }
+
+// --- Setup ---
+/** Adds the shared workspace features to the page once the DOM is ready. */
 function init() {
   const main = document.querySelector("main");
   if (!main) return;

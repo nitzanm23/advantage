@@ -12,7 +12,6 @@ import { initScrollReveal } from "../utils/animations.js";
 import { runWhenDomReady } from "../utils/dom.js";
 
 // --- Configuration ---
-
 /**
  * Runtime configuration for security page visual effects and scroll interactions.
  *
@@ -36,7 +35,6 @@ function initEffects() {
 }
 
 // --- Init ---
-
 /**
  * Initializes the scroll reveal.
  */

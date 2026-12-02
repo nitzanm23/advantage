@@ -13,7 +13,6 @@ import { REGEX_PATTERNS } from "../core/config.js";
 import { getElement, getElements, runWhenDomReady } from "../utils/dom.js";
 
 // --- Configuration ---
-
 /**
  * Runtime configuration for contact form validation, UI state classes, and interactive effects.
  *
@@ -143,7 +142,6 @@ function readForm() {
 }
 
 // --- Validation ---
-
 /**
  * Validates normalized contact form data and renders field validation feedback.
  *
@@ -207,7 +205,6 @@ function handleFormSubmit(event) {
 }
 
 // --- Contact Card Interaction ---
-
 /**
  * Synchronizes a selected contact card topic with the contact form topic selector.
  *

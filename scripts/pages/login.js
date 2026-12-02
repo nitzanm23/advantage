@@ -25,7 +25,6 @@ function getPostLoginRoute() {
 }
 
 // --- Configuration ---
-
 /**
  * Runtime configuration for authentication flows, redirects, modals, and toast behavior.
  *
@@ -68,7 +67,6 @@ const MESSAGES = Object.freeze({
 });
 
 // --- State ---
-
 /**
  * Mutable runtime state for modal focus restoration.
  *
@@ -137,7 +135,6 @@ const dom = Object.freeze({
 });
 
 // --- Toasts ---
-
 /**
  * Renders a temporary toast notification inside the shared toast region.
  *
@@ -278,7 +275,6 @@ function togglePasswordVisibility(button) {
 }
 
 // --- Modals ---
-
 /**
  * Opens a modal dialog and stores the previously focused element for accessibility restoration.
  *
@@ -328,7 +324,6 @@ function closeRegistrationSuccessModal() {
 }
 
 // --- Form Values ---
-
 /**
  * Reads and normalizes login form values.
  *
@@ -368,7 +363,6 @@ function getResetValues() {
 }
 
 // --- Validation ---
-
 /**
  * Validates login form values and renders validation feedback.
  *
@@ -462,7 +456,6 @@ function validateReset(values) {
 }
 
 // --- Form Handlers ---
-
 /**
  * Handles authenticated login submission and redirect orchestration.
  *
@@ -635,7 +628,6 @@ function wireEvents() {
 }
 
 // --- Init ---
-
 /**
  * Initializes authentication mode handling, validation flows, demo data, and modal interactions.
  *

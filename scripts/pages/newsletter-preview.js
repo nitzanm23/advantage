@@ -16,7 +16,6 @@ import { getElement, runWhenDomReady } from "../utils/dom.js";
 import { appState } from "../core/app-state.js";
 
 // --- Configuration ---
-
 /**
  * Runtime configuration for newsletter preview rendering,
  * CTA handling, fallback content, and visual effects.
@@ -73,7 +72,6 @@ const CONFIG = Object.freeze({
 });
 
 // --- State ---
-
 /**
  * Mutable runtime state for newsletter preview routing,
  * hydrated asset data, and normalized rendering metadata.
@@ -180,16 +178,16 @@ const dom = Object.freeze({
   previewNlFooterText: () => getElement("#preview-nl-footer-text"),
 });
 
-// Content colors are independent of the workspace light/dark setting.
+/** Content colors are independent of the workspace light/dark setting. */
 function getThemeDefaultBgColor(currentColor) {
   return currentColor || CONFIG.styles.bgColor;
 }
+
 function getThemeDefaultTextColor(currentColor) {
   return currentColor || CONFIG.styles.textColor;
 }
 
 // --- URL Helpers ---
-
 /**
  * Resolves URL-derived newsletter preview routing parameters.
  *
@@ -251,7 +249,6 @@ function normalizeMeta(asset) {
 }
 
 // --- Error State ---
-
 /**
  * Switches the preview UI into an error-state presentation mode.
  *
@@ -272,7 +269,6 @@ function showErrorState(message) {
 }
 
 // --- Data Access ---
-
 /**
  * Loads and hydrates newsletter preview runtime state from persisted campaign assets.
  *
@@ -341,7 +337,6 @@ function setStatusPill(statusKey) {
 }
 
 // --- CTA Helpers ---
-
 /**
  * Resolves the effective CTA destination URL from normalized newsletter preview metadata.
  *
@@ -409,7 +404,6 @@ function renderPreviewHeroImage(heroImageUrl) {
 }
 
 // --- Header Rendering ---
-
 /**
  * Renders newsletter preview header metadata and publication state.
  */
@@ -428,7 +422,6 @@ function renderHeader() {
 }
 
 // --- Preview Rendering ---
-
 /**
  * Applies normalized preview shell styling and theme-aware rendering colors.
  */
@@ -604,7 +597,6 @@ function initEffects() {
 }
 
 // --- Init ---
-
 /**
  * Initializes newsletter preview authentication,
  * state hydration, rendering, and visual interactions.

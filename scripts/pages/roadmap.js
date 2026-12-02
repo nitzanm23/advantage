@@ -12,7 +12,6 @@ import { initScrollReveal } from "../utils/animations.js";
 import { getElement, getElements, runWhenDomReady } from "../utils/dom.js";
 
 // --- Configuration ---
-
 /**
  * Runtime configuration for roadmap filtering,
  * visible card synchronization, and visual effects.
@@ -48,7 +47,6 @@ const CONFIG = Object.freeze({
 });
 
 // --- State ---
-
 /**
  * Mutable roadmap filtering runtime state.
  *
@@ -69,7 +67,6 @@ const dom = Object.freeze({
 });
 
 // --- Filter Helpers ---
-
 /**
  * Determines whether a roadmap card should remain visible for the active filter.
  *
@@ -133,7 +130,6 @@ function applyRoadmapFilter(filter) {
 }
 
 // --- Events ---
-
 /**
  * Handles roadmap filter chip interactions.
  *
@@ -161,7 +157,6 @@ function initEffects() {
 }
 
 // --- Init ---
-
 /**
  * Initializes roadmap filtering, the column counts, and the scroll reveal.
  */

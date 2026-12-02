@@ -1,15 +1,14 @@
 /**
  * AdVantage: editor workspace.
  *
- * Shared editor tools: the preview size switcher (fit, desktop, tablet, mobile), the expanded
- * preview, and a contrast warning for the text and background colors.
+ * Shared editor tools: Setup, Content, and Design tabs, the preview size switcher (fit, desktop,
+ * tablet, mobile), the expanded preview, and a contrast warning for the text and background colors.
  */
 
 import { contrastRatio } from "../utils/colors.js";
 import { element, notify } from "../components/ui.js";
 import { buildPreviewUrl } from "../utils/urls.js";
 
-/** Organize existing fields without changing their IDs, values, or page event handlers. */
 /**
  * Uploaded images are saved as data URLs in the same field as a typed image URL. Instead of a
  * long "data:image/webp;base64,…" string, the field then shows a thumbnail with a Remove button.
@@ -44,9 +43,15 @@ function showUploadedImages(form) {
   }
 }
 
+/**
+ * Organizes an editor form into Setup, Content, and Design tabs without changing its fields,
+ * values, or page event handlers.
+ */
 export function initEditorWorkspace(form, type) {
   if (!form) return;
   showUploadedImages(form);
+
+  // --- Setup, Content, and Design tabs ---
   const sections = [...form.querySelectorAll(":scope > section")];
   const tablist = element("div", "editor-tabs");
   tablist.setAttribute("role", "tablist");
@@ -119,6 +124,8 @@ export function initEditorWorkspace(form, type) {
   form.insertBefore(tablist, form.firstChild);
   for (const group of groups) form.insertBefore(group.panel, anchor);
   choose(0);
+
+  // --- Validation errors and upload hints ---
   document.addEventListener("editor:invalid", () => {
     const error = [...form.querySelectorAll(".field-error")].find((node) =>
       node.textContent.trim(),
@@ -151,6 +158,8 @@ export function initEditorWorkspace(form, type) {
     input.setAttribute("aria-describedby", note.id);
     input.after(note);
   });
+
+  // --- Contrast warning ---
   const foreground = form.querySelector(
     "#newsletter-text-color,#hero-text-color",
   );
@@ -171,6 +180,8 @@ export function initEditorWorkspace(form, type) {
     form.addEventListener("change", check);
     check();
   }
+
+  // --- Responsive preview frame ---
   const previewCard = document.querySelector(".editor-preview-card");
   const root = previewCard?.querySelector(
     "#landing-preview,#newsletter-preview,#banner-preview",
@@ -222,6 +233,8 @@ export function initEditorWorkspace(form, type) {
     "preview-help",
     "Live layout preview. Buttons are visual here; open the saved preview to test supported interactions.",
   );
+
+  // --- Expanded preview ---
   const expand = element("button", "preview-expand", "Expand preview");
   expand.type = "button";
   expand.setAttribute("aria-pressed", "false");
@@ -262,6 +275,8 @@ export function initEditorWorkspace(form, type) {
   heading?.after(toolbar);
   root.hidden = true;
   root.setAttribute("aria-hidden", "true");
+
+  // --- Device sizes ---
   let width = 0,
     timer,
     contentHeight = 860;
@@ -318,6 +333,8 @@ export function initEditorWorkspace(form, type) {
     });
     buttons.append(button);
   }
+
+  // --- Rendering the preview ---
   // Inline trusted local CSS: opaque frames must not depend on same-origin stylesheet access.
   const stylesReady = Promise.all(
     ["base/tokens", "base/reset", "base/base", "shared/editor"].map(

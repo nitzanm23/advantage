@@ -9,7 +9,6 @@ import { getElement, getElements, runWhenDomReady } from "../utils/dom.js";
 import { appState } from "../core/app-state.js";
 
 // --- Configuration ---
-
 /**
  * Runtime configuration for shared footer loading, routing behavior, and protected navigation.
  *
@@ -46,7 +45,6 @@ const dom = Object.freeze({
 });
 
 // --- Template Loading ---
-
 /**
  * Fetches the shared footer HTML template from the component directory.
  *
@@ -112,7 +110,6 @@ function guardProtectedLinks(isLoggedIn) {
 }
 
 // --- Init ---
-
 /**
  * Loads and initializes the shared footer component lifecycle.
  *

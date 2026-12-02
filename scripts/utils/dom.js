@@ -6,10 +6,12 @@
  */
 
 // --- Selectors ---
+/** The first element matching `selector`, or null. */
 export function getElement(selector, root = document) {
   return root.querySelector(selector);
 }
 
+/** Every element matching `selector`, as an array. */
 export function getElements(selector, root = document) {
   return [...root.querySelectorAll(selector)];
 }
@@ -33,12 +35,14 @@ export function getRequiredElement(selector, root = document) {
 }
 
 // --- Events ---
+/** Adds an event listener if the element exists. */
 export function on(element, eventName, handler, options) {
   if (!element) return;
 
   element.addEventListener(eventName, handler, options);
 }
 
+/** Adds the same listener to every element. */
 export function onAll(elements, eventName, handler, options) {
   elements.forEach((element) => {
     on(element, eventName, handler, options);
@@ -74,7 +78,6 @@ export function delegate(root, eventName, selector, handler, options) {
 }
 
 // --- Bootstrap ---
-
 /**
  * Executes a callback immediately or after DOMContentLoaded depending on document readiness.
  *

@@ -5,6 +5,7 @@
  * workflow guide, notifications, and dark theme fixes. Loaded after the page styles.
  */
 
+/* ========== BASE AND TYPOGRAPHY ========== */
 body {
   line-height: 1.65;
   overflow-x: clip;
@@ -32,6 +33,7 @@ textarea {
   font: inherit;
 }
 
+/* ========== BUTTONS ========== */
 button {
   touch-action: manipulation;
 }
@@ -90,6 +92,7 @@ button:disabled {
   transform: none;
 }
 
+/* ========== FORMS AND FOCUS ========== */
 a,
 button,
 input,
@@ -133,6 +136,7 @@ select {
   padding-right: 38px !important;
 }
 
+/* ========== SKIP LINK AND BREADCRUMB ========== */
 .skip-link {
   position: fixed;
   top: 10px;
@@ -175,6 +179,7 @@ select {
   font-weight: 600;
 }
 
+/* ========== NAVBAR AND PAGE HEROES ========== */
 /* A calm sage identity around the original logo and footer. */
 #navbar {
   background: var(--color-surface);
@@ -247,6 +252,7 @@ html[data-theme="dark"] .home-hero__title-gradient {
   margin: 0 0 8px;
 }
 
+/* ========== CARDS AND SUMMARIES ========== */
 /* Workspace cards and summaries. */
 .dashboard-hero__content,
 .campaign-hero__content {
@@ -344,6 +350,7 @@ html[data-theme="dark"]
   scroll-margin-top: 100px;
 }
 
+/* ========== CAMPAIGN WORKFLOW GUIDE ========== */
 .campaign-journey {
   border: 1px solid var(--color-border-soft);
   border-radius: 18px;
@@ -445,6 +452,7 @@ html[data-theme="dark"]
   flex-shrink: 0;
 }
 
+/* ========== WORKSPACE TOOLS ========== */
 /* Secondary tools stay available without taking over each screen. */
 .workspace-tools--compact {
   margin: 8px 0 0;
@@ -512,6 +520,7 @@ html[data-theme="dark"]
   border-color: var(--color-border-subtle);
 }
 
+/* ========== EDITOR ========== */
 /* Editing is a focused workspace, with real isolated viewport previews. */
 .editor-header {
   padding: 24px;
@@ -665,6 +674,7 @@ html[data-theme="dark"]
   line-height: 1.6;
 }
 
+/* ========== PREVIEW TOOLBAR AND DEVICES ========== */
 .preview-toolbar {
   display: flex;
   align-items: center;
@@ -738,6 +748,7 @@ html[data-theme="dark"]
   margin-top: 6px;
 }
 
+/* ========== NOTIFICATIONS AND DIALOGS ========== */
 /* Shared feedback and dialog behavior. */
 .product-notifications {
   position: fixed;
@@ -830,6 +841,7 @@ html[data-theme="dark"]
   overflow-y: auto;
 }
 
+/* ========== RESPONSIVE ========== */
 @media (min-width: 1500px) {
   .editor-layout {
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
@@ -944,6 +956,7 @@ html[data-theme="dark"]
   }
 }
 
+/* ========== REDUCED MOTION ========== */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -954,6 +967,7 @@ html[data-theme="dark"]
   }
 }
 
+/* ========== THEME-AWARE NAVBAR AND SUMMARY ========== */
 /* Header wrapper and summary foregrounds inherit the same surfaces in both themes. */
 #navbar .navbar,
 #navbar.is-scrolled .navbar {
@@ -972,7 +986,6 @@ html[data-theme="dark"]
 }
 
 #navbar .navbar__theme-toggle,
-#navbar .navbar__button,
 #navbar .navbar__button {
   color: var(--color-text-primary);
   border: 1px solid var(--color-border-subtle);
@@ -1007,6 +1020,7 @@ html[data-theme="dark"]
   }
 }
 
+/* ========== PREVIEW AND DASHBOARD DETAILS ========== */
 .preview-devices {
   flex-wrap: wrap;
   max-width: 100%;
@@ -1053,6 +1067,7 @@ html[data-theme="dark"]
   background: #b6e6ce;
 }
 
+/* ========== CONTRAST WARNING ========== */
 .contrast-feedback {
   font-size: 0.875rem;
   padding: 12px;
@@ -1068,6 +1083,7 @@ html[data-theme="dark"]
   color: #713f12;
 }
 
+/* ========== HOME HERO OVERFLOW ========== */
 .home-hero__inner > * {
   min-width: 0;
 }

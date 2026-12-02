@@ -5,6 +5,7 @@
  * real content previews. Loaded last, after the page styles.
  */
 
+/* ========== STUDIO TOKENS ========== */
 :root {
   --studio-ink: #183b2a;
   --studio-paper: #f4f1e8;
@@ -16,6 +17,8 @@
   --studio-paper: #10241c;
   --studio-line: #2b4737;
 }
+
+/* ========== PAGE BASE AND HERO ========== */
 .home-page,
 .template-page {
   background:
@@ -117,12 +120,13 @@ html[data-theme="dark"] .template-page {
   font-size: 0.8125rem;
   color: var(--color-text-secondary);
   margin-top: 22px;
-  transform: translateY(16px);
 }
 .studio-caption-mark {
   color: var(--color-link);
   font-size: 22px;
 }
+
+/* ========== SHOWCASE WINDOW ========== */
 .studio-showcase {
   position: relative;
   background: var(--color-surface);
@@ -220,6 +224,8 @@ html[data-theme="dark"] .template-page {
   padding: 5px 30px 5px 10px;
   max-width: 180px;
 }
+
+/* ========== ASSET COVERS ========== */
 /* A thumbnail is a text-and-image composition of actual asset metadata. */
 .asset-cover {
   --cover-bg: #e7eee4;
@@ -411,6 +417,8 @@ html[data-theme="dark"] .template-page {
 .asset-cover--banners.asset-cover--large {
   min-height: 300px;
 }
+
+/* ========== TEMPLATE GALLERY ========== */
 /* Template collection. */
 .studio-template-section {
   padding: 44px 0 70px;
@@ -509,6 +517,8 @@ html[data-theme="dark"] .template-page {
   font-weight: 600;
   padding: 5px 0;
 }
+
+/* ========== TEMPLATES PAGE ========== */
 .template-page {
   padding: calc(var(--layout-navbar-height-desktop) + 42px) 0 70px;
 }
@@ -568,6 +578,8 @@ html[data-theme="dark"] .template-page {
   margin: 0 auto;
   text-align: center;
 }
+
+/* ========== CAMPAIGN CARDS ========== */
 /* Campaigns now present their actual contents. */
 .campaign-card {
   overflow: hidden;
@@ -621,6 +633,8 @@ html[data-theme="dark"] .template-page {
 .campaign-asset-card__actions {
   margin-top: auto;
 }
+
+/* ========== EXPANDED PREVIEW ========== */
 /* More room to judge a design, plus recognizable device frames. */
 .preview-expand {
   border: 1px solid var(--color-border-soft);
@@ -731,6 +745,7 @@ html[data-theme="dark"] .template-page {
   outline-offset: 3px;
 }
 
+/* ========== HOME SECTIONS ========== */
 .home-section {
   padding-block: 40px;
 }
@@ -753,6 +768,8 @@ html[data-theme="dark"] .template-page {
     transform: translateY(0);
   }
 }
+
+/* ========== RESPONSIVE ========== */
 @media (max-width: 1100px) {
   .studio-hero {
     gap: 28px;
@@ -964,6 +981,8 @@ html[data-theme="dark"] .template-page {
     font-size: 0.75rem;
   }
 }
+
+/* ========== REDUCED MOTION ========== */
 @media (prefers-reduced-motion: reduce) {
   .asset-cover,
   .template-card,

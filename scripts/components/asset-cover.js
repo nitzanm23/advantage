@@ -109,6 +109,10 @@ export function createAssetCover(type, asset, { large = false } = {}) {
   return root;
 }
 
+/**
+ * The cover for a campaign card: its first landing page, newsletter, or banner, or a placeholder
+ * with the campaign name.
+ */
 export function createCampaignCover(campaign) {
   for (const type of ["landingPages", "newsletters", "banners"]) {
     const asset = campaign.assets?.[type]?.[0];

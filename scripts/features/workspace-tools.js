@@ -11,6 +11,7 @@ import { exportCampaignHtml } from "./exporter.js";
 import { confirmAction, notify } from "../components/ui.js";
 import { runWhenDomReady } from "../utils/dom.js";
 
+/** Exports a campaign as an HTML file named after it. */
 export function downloadCampaign(campaignId) {
   const campaign = appState.getCampaignById(campaignId);
   if (!campaign) throw new Error("Choose a campaign first.");
@@ -33,6 +34,7 @@ export function downloadCampaign(campaignId) {
     "Campaign HTML downloaded. External images still need an internet connection.",
   );
 }
+
 function init() {
   if (!document.querySelector(".dashboard-page,.campaigns-page,.campaign-page"))
     return;

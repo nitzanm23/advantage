@@ -8,6 +8,10 @@
 /** Accessible mode switching; animation belongs to the auth stylesheet. */
 const focusTimers = new WeakMap();
 
+/**
+ * Switches the login page between the sign-in and register panels: only the active panel is
+ * reachable, and the side panel text, URL, and focus follow.
+ */
 export function switchAuthMode(
   root,
   mode,

@@ -13,7 +13,6 @@ import { clearAppStorage } from "../core/storage.js";
 import { getElement, runWhenDomReady } from "../utils/dom.js";
 
 // --- Configuration ---
-
 /**
  * Runtime configuration for cookies page interactions and confirmation messaging.
  *
@@ -42,7 +41,6 @@ const dom = Object.freeze({
 });
 
 // --- Data Management ---
-
 /**
  * Clears local demo storage data and redirects the user to the homepage.
  */

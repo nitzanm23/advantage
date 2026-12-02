@@ -15,7 +15,6 @@ import { getElement, runWhenDomReady } from "../utils/dom.js";
 import { appState } from "../core/app-state.js";
 
 // --- Configuration ---
-
 /**
  * Runtime configuration for landing preview rendering, theme-aware defaults, banner presentation, and visual effects.
  *
@@ -75,7 +74,6 @@ const CONFIG = Object.freeze({
 });
 
 // --- State ---
-
 /**
  * Mutable runtime state for landing preview routing, hydrated asset data, and normalized preview metadata.
  *
@@ -206,7 +204,6 @@ function getThemeDefaultHeroTextColor(currentColor) {
 }
 
 // --- URL Helpers ---
-
 /**
  * Resolves URL-derived landing preview routing parameters.
  *
@@ -333,7 +330,6 @@ function normalizeBannerMeta(banner) {
 }
 
 // --- Error State ---
-
 /**
  * Switches the preview UI into an error-state presentation mode.
  *
@@ -354,7 +350,6 @@ function showErrorState(message) {
 }
 
 // --- Data Loading ---
-
 /**
  * Loads and hydrates landing preview runtime state from persisted campaign assets.
  *
@@ -445,7 +440,6 @@ function renderHeroLogo(logoUrl) {
 }
 
 // --- Banner Rendering ---
-
 /**
  * Renders the connected hero banner preview from normalized banner metadata.
  */
@@ -685,7 +679,6 @@ function initEffects() {
 }
 
 // --- Init ---
-
 /**
  * Initializes landing preview authentication, state hydration, rendering, and visual interactions.
  */

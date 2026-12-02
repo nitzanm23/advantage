@@ -24,7 +24,6 @@ import { getElement, runWhenDomReady } from "../utils/dom.js";
 import { appState } from "../core/app-state.js";
 
 // --- Configuration ---
-
 /**
  * Runtime configuration for landing page editing, preview rendering, validation, banner integration, and theme-aware defaults.
  *
@@ -100,7 +99,6 @@ const CONFIG = Object.freeze({
 });
 
 // --- State ---
-
 /**
  * Mutable runtime state for landing page editor routing, campaign context, and loaded asset data.
  *
@@ -309,7 +307,6 @@ function syncHeroStylesWithTheme() {
 }
 
 // --- URL Helpers ---
-
 /**
  * Resolves URL-derived landing editor routing parameters.
  *
@@ -464,7 +461,6 @@ function normalizeBannerMeta(banner) {
 }
 
 // --- Data Access ---
-
 /**
  * Safely resolves campaign and landing asset references from runtime routing parameters.
  *
@@ -776,7 +772,6 @@ function validateLandingUniqueness(data) {
 }
 
 // --- File Upload ---
-
 /**
  * Processes uploaded hero logo images and converts them into preview-ready data URLs.
  *
@@ -801,7 +796,6 @@ async function handleHeroLogoFileChange(event) {
 }
 
 // --- Banner Preview Rendering ---
-
 /**
  * Renders a normalized banner preview inside the landing hero preview slot.
  *
@@ -911,7 +905,6 @@ function renderHeroBannerPreview(campaign, bannerId) {
 }
 
 // --- Live Preview ---
-
 /**
  * Synchronizes the landing page live preview from normalized editor form state.
  */
@@ -1066,7 +1059,6 @@ function renderHeroLogo(logoUrl) {
 }
 
 // --- Save Operations ---
-
 /**
  * Builds a normalized persistence patch payload for landing page updates.
  *
@@ -1247,7 +1239,6 @@ function initEffects() {
 }
 
 // --- Init ---
-
 /**
  * Initializes landing editor routing, state hydration, live preview rendering, and editor interactions.
  */

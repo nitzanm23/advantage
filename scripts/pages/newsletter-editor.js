@@ -24,7 +24,6 @@ import { getElement, runWhenDomReady } from "../utils/dom.js";
 import { appState } from "../core/app-state.js";
 
 // --- Configuration ---
-
 /**
  * Runtime configuration for newsletter editing, CTA handling,
  * validation, preview rendering, uploads, and theme-aware defaults.
@@ -97,7 +96,6 @@ const CONFIG = Object.freeze({
 });
 
 // --- State ---
-
 /**
  * Mutable runtime state for newsletter editor routing,
  * hydrated campaign data, and active asset context.
@@ -245,19 +243,20 @@ const dom = Object.freeze({
   previewNlFooterText: () => getElement("#preview-nl-footer-text"),
 });
 
-// Content colors are independent of the workspace light/dark setting.
+/** Content colors are independent of the workspace light/dark setting. */
 function getThemeDefaultBgColor(currentColor) {
   return currentColor || CONFIG.styles.bgColor;
 }
+
 function getThemeDefaultTextColor(currentColor) {
   return currentColor || CONFIG.styles.textColor;
 }
+
 function syncNewsletterStylesWithTheme() {
   updatePreviewFromForm();
 }
 
 // --- URL Helpers ---
-
 /**
  * Resolves URL-derived newsletter editor routing parameters.
  *
@@ -338,7 +337,6 @@ function normalizeMeta(asset) {
 }
 
 // --- Data Access ---
-
 /**
  * Safely resolves campaign and newsletter asset references from routing parameters.
  *
@@ -402,7 +400,6 @@ function setStatusPill(statusKey) {
 }
 
 // --- Landing Selection ---
-
 /**
  * Populates landing-page CTA selection options from the active campaign context.
  *
@@ -641,7 +638,6 @@ function validateNewsletterUniqueness(data) {
 }
 
 // --- File Upload ---
-
 /**
  * Resolves the effective CTA destination URL from normalized newsletter form data.
  *
@@ -670,7 +666,6 @@ function bindImageUpload(fileInputId, targetInputId) {
 }
 
 // --- CTA Helpers ---
-
 /**
  * Resolves the effective CTA destination URL from normalized newsletter form data.
  *
@@ -851,7 +846,6 @@ function renderPreviewCta(data) {
 }
 
 // --- Save Operations ---
-
 /**
  * Builds a normalized persistence patch payload for newsletter updates.
  *
@@ -1017,7 +1011,6 @@ function initEffects() {
 }
 
 // --- Init ---
-
 /**
  * Initializes newsletter editor routing, hydration,
  * preview rendering, CTA synchronization, and visual interactions.

@@ -13,7 +13,9 @@ import {
 } from "../core/models.js";
 import { sanitizeMetadata } from "../utils/media.js";
 
+// --- Backup ---
 const TYPES = ["landingPages", "newsletters", "banners"];
+/** The signed-in user's campaigns as a versioned JSON backup. */
 export function createBackup(state) {
   if (!state.connectedUser) throw new Error("Sign in first.");
   return JSON.stringify(
@@ -27,6 +29,12 @@ export function createBackup(state) {
     2,
   );
 }
+
+/**
+ * Restores a backup as new draft campaigns. Rejects files over 4 MB, other formats, and prototype-
+ * pollution keys.
+ * @returns {number} how many campaigns were restored
+ */
 export function restoreBackup(state, text) {
   if (!state.connectedUser) throw new Error("Sign in first.");
   if (new TextEncoder().encode(text).length > 4 * 1024 * 1024)
@@ -110,6 +118,9 @@ export function restoreBackup(state, text) {
   state.connectedUser = user;
   return data.campaigns.length;
 }
+
+// --- Download ---
+/** Downloads text as a file. */
 export function downloadFile(name, text, type = "application/json") {
   const url = URL.createObjectURL(new Blob([text], { type }));
   const anchor = document.createElement("a");

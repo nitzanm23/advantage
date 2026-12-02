@@ -12,6 +12,10 @@ import {
 } from "./templates.js";
 import { createAssetCover } from "../components/asset-cover.js";
 
+/**
+ * The showcase window on the home and templates pages: switches between templates and between the
+ * landing page, newsletter, and banner.
+ */
 export function initShowcase(root, initialKey = "launch") {
   if (!root) return;
   let key = initialKey,

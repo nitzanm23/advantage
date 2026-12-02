@@ -13,7 +13,6 @@ import { getElement, runWhenDomReady } from "../utils/dom.js";
 import { appState } from "../core/app-state.js";
 
 // --- Configuration ---
-
 /**
  * Runtime configuration for page interaction selectors and visual effects.
  *
@@ -30,7 +29,6 @@ const CONFIG = Object.freeze({
 });
 
 // --- State ---
-
 /**
  * Mutable runtime state for authenticated user personalization.
  *
@@ -48,7 +46,6 @@ const dom = Object.freeze({
 });
 
 // --- User Context ---
-
 /**
  * Safely resolves the currently authenticated user from application state.
  *

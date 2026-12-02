@@ -7,7 +7,11 @@
 
 import { STORAGE_KEYS } from "./config.js";
 
-/** A failed or corrupt read must never silently overwrite a user's workspace. */
+// --- Reading ---
+/**
+ * Parses saved JSON. Throws on corrupt data, so a failed read never silently overwrites a user's
+ * workspace.
+ */
 export function safeParse(json, fallback) {
   if (!json) return fallback;
   try {
@@ -18,6 +22,8 @@ export function safeParse(json, fallback) {
     );
   }
 }
+
+/** Reads a key, with a clear error when the browser blocks storage. */
 function get(storage, key) {
   try {
     return storage.getItem(key);
@@ -27,6 +33,9 @@ function get(storage, key) {
     );
   }
 }
+
+// --- Users ---
+/** The saved users. Throws if the saved data is invalid, so it is never replaced by accident. */
 export function loadUsersFromStorage() {
   const users = safeParse(get(localStorage, STORAGE_KEYS.USERS), []);
   if (
@@ -44,6 +53,8 @@ export function loadUsersFromStorage() {
   }
   return users;
 }
+
+/** Saves the users. A full quota throws a clear error and nothing is saved. */
 export function saveUsersToStorage(users) {
   const json = JSON.stringify(users);
   try {
@@ -66,6 +77,9 @@ export function saveUsersToStorage(users) {
       window.dispatchEvent(new CustomEvent("workspace:changed")),
     );
 }
+
+// --- Session ---
+/** The saved session (this tab's copy first, then the persistent one), or null. */
 export function loadSessionFromStorage() {
   let raw = null;
   try {
@@ -80,6 +94,11 @@ export function loadSessionFromStorage() {
     return null;
   }
 }
+
+/**
+ * Saves the session in localStorage, and a copy for this tab in sessionStorage. Throws if storage
+ * is blocked.
+ */
 export function saveSessionToStorage(session) {
   const json = JSON.stringify(session);
   try {
@@ -95,6 +114,8 @@ export function saveSessionToStorage(session) {
     /* Persistent session already saved. */
   }
 }
+
+/** Removes the session from both stores. */
 export function clearSessionFromStorage() {
   try {
     localStorage.removeItem(STORAGE_KEYS.SESSION);
@@ -108,6 +129,7 @@ export function clearSessionFromStorage() {
   }
 }
 
+// --- Reset ---
 /** Removes only this project's keys: other projects on the same origin keep their data. */
 export function clearAppStorage() {
   for (const key of Object.values(STORAGE_KEYS)) {

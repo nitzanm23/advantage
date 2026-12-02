@@ -9,7 +9,6 @@ import { APP_CONSTANTS } from "../core/config.js";
 import { getElement, runWhenDomReady } from "../utils/dom.js";
 
 // --- Configuration ---
-
 /**
  * Global lifecycle event dispatched after the application UI is fully revealed.
  *
@@ -18,7 +17,6 @@ import { getElement, runWhenDomReady } from "../utils/dom.js";
 export const PAGE_LOADED_EVENT = "advantage:page-loaded";
 
 // --- State ---
-
 /**
  * Mutable page loader runtime state.
  *
@@ -38,7 +36,6 @@ const dom = Object.freeze({
 });
 
 // --- Lifecycle ---
-
 /**
  * Dispatches the shared application page-ready lifecycle event.
  */
@@ -47,7 +44,6 @@ function dispatchPageLoadedEvent() {
 }
 
 // --- Loader ---
-
 /**
  * Reveals the application UI and synchronizes accessibility and lifecycle state.
  */
@@ -71,7 +67,6 @@ function revealPage() {
 }
 
 // --- Init ---
-
 /**
  * Initializes loader timing and safe application reveal behavior.
  */

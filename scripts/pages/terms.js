@@ -12,7 +12,6 @@ import { initScrollReveal } from "../utils/animations.js";
 import { getElement, getElements, runWhenDomReady } from "../utils/dom.js";
 
 // --- Configuration ---
-
 /**
  * Runtime configuration for terms-page smooth navigation,
  * scroll offsets, and visual effects.
@@ -40,7 +39,6 @@ const dom = Object.freeze({
 });
 
 // --- Scroll Helpers ---
-
 /**
  * Smoothly scrolls the viewport to a targeted terms-page section while accounting for fixed layout offsets.
  *
@@ -63,7 +61,6 @@ function scrollToSection(sectionId) {
 }
 
 // --- Events ---
-
 /**
  * Handles terms-page table-of-contents navigation interactions.
  *
@@ -93,7 +90,6 @@ function initEffects() {
 }
 
 // --- Init ---
-
 /**
  * Initializes smooth in-page navigation and the scroll reveal.
  */

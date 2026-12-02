@@ -24,7 +24,6 @@ import { getElement, runWhenDomReady } from "../utils/dom.js";
 import { appState } from "../core/app-state.js";
 
 // --- Configuration ---
-
 /**
  * Runtime configuration for banner editor defaults, validation, routing modes, and UI selectors.
  *
@@ -75,7 +74,6 @@ const CONFIG = Object.freeze({
 });
 
 // --- State ---
-
 /**
  * Mutable runtime state for banner editor session data and URL parameters.
  *
@@ -460,7 +458,6 @@ function validateBannerUniqueness(data) {
 }
 
 // --- File Upload ---
-
 /**
  * Handles banner background image uploads and converts supported images into preview-ready data URLs.
  *
@@ -629,7 +626,6 @@ function updatePreviewFromForm() {
 }
 
 // --- Save Operations ---
-
 /**
  * Builds a normalized banner asset patch payload for persistence.
  *

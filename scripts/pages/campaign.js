@@ -18,7 +18,6 @@ import { notify } from "../components/ui.js";
 import { createIcon } from "../utils/icons.js";
 
 // --- Configuration ---
-
 /**
  * Runtime configuration for campaign asset management, routing, formatting, and UI behavior.
  *
@@ -81,7 +80,6 @@ const CONFIG = Object.freeze({
 });
 
 // --- State ---
-
 /**
  * Mutable runtime state for campaign rendering, modal flows, and asset operations.
  *
@@ -229,7 +227,6 @@ function formatUpdatedAt(value) {
 }
 
 // --- Campaign Helpers ---
-
 /**
  * Computes the current campaign lifecycle status from campaign dates and draft state.
  *
@@ -317,7 +314,6 @@ function resolveAssetListElements(type) {
 }
 
 // --- Navigation ---
-
 /**
  * Builds an editor navigation URL for a campaign asset.
  *
@@ -772,7 +768,6 @@ function renderCampaignPage() {
 }
 
 // --- Refresh ---
-
 /**
  * Reloads the current campaign from application state and refreshes the rendered UI.
  */

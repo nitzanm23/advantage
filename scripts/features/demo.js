@@ -8,6 +8,10 @@
 import { appState } from "../core/app-state.js";
 import { createTemplateCampaign } from "./template-service.js";
 
+/**
+ * Signs in the shared demo account (created on first use) and gives it a sample campaign if it has
+ * none.
+ */
 export async function openDemoWorkspace() {
   appState.init();
   const username = "demo_visitor";

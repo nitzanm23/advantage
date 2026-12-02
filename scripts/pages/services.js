@@ -14,7 +14,6 @@ import { getElement, runWhenDomReady } from "../utils/dom.js";
 import { appState } from "../core/app-state.js";
 
 // --- Configuration ---
-
 /**
  * Runtime configuration for the welcome line, the calls to action, and the scroll reveal.
  *
@@ -39,7 +38,6 @@ const CONFIG = Object.freeze({
 });
 
 // --- State ---
-
 /**
  * Mutable services page runtime state for authenticated user personalization.
  *
@@ -58,7 +56,6 @@ const dom = Object.freeze({
 });
 
 // --- User Context ---
-
 /**
  * Safely resolves the currently authenticated application user.
  *
@@ -127,7 +124,6 @@ function initEffects() {
 }
 
 // --- Init ---
-
 /**
  * Initializes the welcome line, the calls to action, and the scroll reveal.
  */

@@ -13,7 +13,6 @@ import { initScrollReveal } from "../utils/animations.js";
 import { getElement, getElements, runWhenDomReady } from "../utils/dom.js";
 
 // --- Configuration ---
-
 /**
  * Runtime configuration for help center search, accordion interactions, quick navigation, and visual effects.
  *
@@ -130,7 +129,6 @@ function handleSearchInput(event) {
 }
 
 // --- Quick Links ---
-
 /**
  * Scrolls smoothly to a targeted help center section from a quick-link interaction.
  *
@@ -158,7 +156,6 @@ function wireQuickLinkEvents() {
 }
 
 // --- Accordion Helpers ---
-
 /**
  * Resolves the interactive accordion elements for a help center accordion item.
  *
@@ -224,7 +221,6 @@ function syncAccordionHeights() {
 }
 
 // --- Accordion Events ---
-
 /**
  * Handles help center accordion toggle interactions.
  *

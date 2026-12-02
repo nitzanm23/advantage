@@ -10,7 +10,6 @@ import { appState } from "../core/app-state.js";
 import { initThemeToggle } from "../core/theme.js";
 
 // --- Configuration ---
-
 /**
  * Runtime configuration for shared navbar loading, authentication-aware navigation,
  * mobile menu behavior, routing, and scroll-state management.
@@ -78,7 +77,6 @@ const dom = Object.freeze({
 });
 
 // --- Template Loading ---
-
 /**
  * Fetches the shared navbar HTML template from the component directory.
  *
@@ -240,7 +238,6 @@ function toggleMobileMenu() {
 }
 
 // --- Auth ---
-
 /**
  * Clears the authenticated session and redirects the user to the public homepage.
  */
@@ -251,7 +248,6 @@ function logout() {
 }
 
 // --- Events ---
-
 /**
  * Registers navbar interaction, accessibility, and authentication-aware event handlers.
  *
@@ -281,7 +277,6 @@ function wireEvents(isLoggedIn) {
 }
 
 // --- Init ---
-
 /**
  * Loads and initializes the shared navbar component lifecycle.
  *

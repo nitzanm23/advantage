@@ -17,7 +17,6 @@ body {
 }
 
 /* ========== DARK MODE FOUNDATION ========== */
-
 /* general */
 html[data-theme="dark"] body {
   background: var(--gradient-app-background);

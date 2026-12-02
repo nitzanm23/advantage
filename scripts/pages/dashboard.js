@@ -16,7 +16,6 @@ import { appState } from "../core/app-state.js";
 import { createIcon } from "../utils/icons.js";
 
 // --- Configuration ---
-
 /**
  * Runtime configuration for dashboard rendering, campaign aggregation, quick-create flows, and UI behavior.
  *
@@ -64,7 +63,6 @@ const ASSET_LABELS = Object.freeze({
 });
 
 // --- State ---
-
 /**
  * Mutable runtime state for dashboard quick-create interactions and live clock updates.
  *
@@ -191,7 +189,6 @@ function formatUpdatedAt(value) {
 }
 
 // --- Campaign Helpers ---
-
 /**
  * Computes the current lifecycle state of a campaign from draft and date metadata.
  *
@@ -497,7 +494,6 @@ function renderHighlight(campaigns) {
 }
 
 // --- Greeting & Clock ---
-
 /**
  * Resolves a contextual greeting message from the current hour.
  *
@@ -548,7 +544,6 @@ function startClock() {
 }
 
 // --- Quick Create Modal ---
-
 /**
  * Opens the quick-create asset modal and populates campaign selection options.
  *

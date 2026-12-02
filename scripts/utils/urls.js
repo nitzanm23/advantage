@@ -4,6 +4,10 @@
  * Builds the preview page URL of an asset from its type, campaign, and id.
  */
 
+/**
+ * The preview page URL for an asset, with the campaign, asset, and optional slug in the query
+ * string.
+ */
 export function buildPreviewUrl(
   type,
   campaignId,

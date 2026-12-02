@@ -13,7 +13,6 @@ import { initScrollReveal } from "../utils/animations.js";
 import { getElements, runWhenDomReady } from "../utils/dom.js";
 
 // --- Configuration ---
-
 /**
  * Runtime configuration for FAQ accordion behavior, animation selectors, and accessibility state classes.
  *
@@ -53,7 +52,6 @@ const dom = Object.freeze({
 });
 
 // --- Accordion Helpers ---
-
 /**
  * Resolves the interactive accordion elements for a FAQ item container.
  *
@@ -115,7 +113,6 @@ function syncOpenAnswerHeights() {
 }
 
 // --- Events ---
-
 /**
  * Handles FAQ accordion toggle interactions.
  *

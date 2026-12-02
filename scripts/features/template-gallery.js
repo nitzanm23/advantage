@@ -9,6 +9,7 @@ import { TEMPLATE_PRESETS, buildTemplateCampaign } from "./templates.js";
 import { createAssetCover } from "../components/asset-cover.js";
 import { element } from "../components/ui.js";
 
+/** Renders a card for every template, with a preview button and a "Use template" action. */
 export function renderTemplateGallery(root, { onPreview } = {}) {
   if (!root) return;
   root.replaceChildren();

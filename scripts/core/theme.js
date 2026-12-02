@@ -9,7 +9,6 @@ import { DEFAULTS, STORAGE_KEYS } from "./config.js";
 import { setIcon } from "../utils/icons.js";
 
 // --- Configuration ---
-
 /**
  * Runtime configuration for application theme management,
  * persistence, UI synchronization, and document theme state.
@@ -41,7 +40,6 @@ const CONFIG = Object.freeze({
 });
 
 // --- Theme State ---
-
 /**
  * Resolves the preferred operating-system color scheme.
  *
@@ -126,7 +124,6 @@ export function toggleTheme() {
 }
 
 // --- UI Sync ---
-
 /**
  * Synchronizes theme-toggle UI elements with the active runtime theme state.
  *
@@ -158,7 +155,6 @@ function updateThemeToggleUI(theme) {
 }
 
 // --- Init ---
-
 /**
  * Initializes shared theme-toggle interactions and UI synchronization behavior.
  */

@@ -12,6 +12,8 @@ export function readableText(color = "#ffffff") {
     ? "#172b2b"
     : "#ffffff";
 }
+
+/** WCAG contrast ratio of two hex colors (1 to 21), or null if either color is invalid. */
 export function contrastRatio(first, second) {
   const luminance = (color) => {
     let hex = String(color).replace("#", "");

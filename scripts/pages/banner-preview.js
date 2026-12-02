@@ -16,7 +16,6 @@ import { getElement, runWhenDomReady } from "../utils/dom.js";
 import { appState } from "../core/app-state.js";
 
 // --- Configuration ---
-
 /**
  * Runtime configuration for banner preview defaults and visual effect selectors.
  *
@@ -53,7 +52,6 @@ const CONFIG = Object.freeze({
 });
 
 // --- State ---
-
 /**
  * Mutable runtime state for loaded banner preview data and URL parameters.
  *
@@ -168,7 +166,6 @@ function showErrorState(message) {
 }
 
 // --- Data Access ---
-
 /**
  * Loads and normalizes the requested banner asset from application state.
  *

@@ -7,6 +7,7 @@
 
 /** Raster uploads are bounded and resized before entering browser storage. */
 export const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
+/** Throws unless the file is a JPG, PNG, WebP, or GIF smaller than 2 MB. */
 export function validateImageFile(file) {
   if (
     !file ||
@@ -17,6 +18,8 @@ export function validateImageFile(file) {
   if (file.size > MAX_IMAGE_BYTES)
     throw new Error("Choose an image smaller than 2 MB.");
 }
+
+/** Validates an uploaded image, scales it to at most 1280 px, and returns it as a WebP data URL. */
 export async function readImageUpload(file) {
   validateImageFile(file);
   const url = URL.createObjectURL(file);
@@ -48,6 +51,11 @@ export async function readImageUpload(file) {
     URL.revokeObjectURL(url);
   }
 }
+
+/**
+ * The URL if it is safe to save and render, otherwise "". Allows web, mail, phone, and relative
+ * links; with `image`, only http(s) and base64 raster images.
+ */
 export function safeUrl(value, { image = false } = {}) {
   const text = String(value || "").trim();
   if (!text) return "";

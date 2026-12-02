@@ -16,7 +16,6 @@ const INK = "#172b2b";
 const SOFT = "#e6f2ed";
 
 // --- Safe values ---
-
 const HTML_ENTITIES = {
   "&": "&amp;",
   "<": "&lt;",
@@ -53,7 +52,6 @@ function absoluteUrl(value) {
 }
 
 // --- Building blocks ---
-
 function image(value, alt) {
   const url = absoluteUrl(safeUrl(value, { image: true }));
   return url ? `<img src="${escape(url)}" alt="${escape(alt)}">` : "";
@@ -77,7 +75,6 @@ function list(items, render) {
 }
 
 // --- Assets ---
-
 function renderLanding(asset, campaign, title) {
   const meta = asset.meta || {};
   const content = meta.content || {};
@@ -165,6 +162,7 @@ ${button(content.ctaText, content.ctaUrl)}
 </article>`;
 }
 
+/** One asset as escaped HTML for the export. */
 export function renderAsset(type, asset, campaign) {
   const title = `<h2>${escape(asset.name)}</h2>`;
   if (type === "landingPages") return renderLanding(asset, campaign, title);
@@ -173,7 +171,6 @@ export function renderAsset(type, asset, campaign) {
 }
 
 // --- Document ---
-
 const EXPORT_CSS = `
 body { margin: 0; background: #f4f7f5; color: ${INK}; font: 17px/1.65 system-ui, sans-serif; }
 main { max-width: 1000px; margin: auto; padding: 24px; }
@@ -191,6 +188,9 @@ a:focus-visible { outline: 3px solid #f59e0b; outline-offset: 4px; }
 @media print { body { background: #ffffff; } article { break-inside: avoid; } }
 `;
 
+/**
+ * The whole campaign (landing pages, newsletters, and banners) as one self-contained HTML document.
+ */
 export function exportCampaignHtml(campaign) {
   const assets = ["landingPages", "newsletters", "banners"]
     .flatMap((type) =>

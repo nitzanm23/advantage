@@ -15,7 +15,6 @@ import { getElement, getElements, runWhenDomReady } from "../utils/dom.js";
 import { appState } from "../core/app-state.js";
 
 // --- Configuration ---
-
 /**
  * Runtime configuration for homepage personalization, smooth scrolling, visual effects, and motion preferences.
  *
@@ -52,7 +51,6 @@ const CONFIG = Object.freeze({
 });
 
 // --- State ---
-
 /**
  * Mutable homepage runtime state for authenticated personalization and motion preferences.
  *
@@ -93,7 +91,6 @@ function applyReducedMotionClass() {
 }
 
 // --- Authentication Helpers ---
-
 /**
  * Safely resolves the currently authenticated application user.
  *
@@ -183,7 +180,6 @@ function renderHomepagePersonalization() {
 }
 
 // --- Smooth Scroll ---
-
 /**
  * Handles animated in-page anchor navigation interactions.
  *
@@ -228,9 +224,7 @@ function initEffects() {
 }
 
 // --- Environment ---
-
 // --- Init ---
-
 /**
  * Initializes homepage personalization, motion preferences, navigation behavior, and visual effects.
  */

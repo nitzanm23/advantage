@@ -14,7 +14,6 @@ import { getElement, getElements, runWhenDomReady } from "../utils/dom.js";
 import { appState } from "../core/app-state.js";
 
 // --- Configuration ---
-
 /**
  * Runtime configuration for KPI animation behavior and DOM selectors.
  *
@@ -43,7 +42,6 @@ const CONFIG = Object.freeze({
 });
 
 // --- State ---
-
 /**
  * Mutable runtime state for personalization and KPI animation tracking.
  *
@@ -71,7 +69,6 @@ function detectReducedMotionPreference() {
 }
 
 // --- User Context ---
-
 /**
  * Safely resolves the currently authenticated user from application state.
  *

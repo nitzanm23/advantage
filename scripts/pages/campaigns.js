@@ -19,7 +19,6 @@ import { appState } from "../core/app-state.js";
 import { createIcon } from "../utils/icons.js";
 
 // --- Configuration ---
-
 /**
  * Runtime configuration for campaigns management, filtering, modal behavior, routing, and rendering.
  *
@@ -71,7 +70,6 @@ const CONFIG = Object.freeze({
 });
 
 // --- State ---
-
 /**
  * Mutable runtime state for campaigns filtering, modal flows, and expanded card behavior.
  *
@@ -198,7 +196,6 @@ function formatUpdatedAt(value) {
 }
 
 // --- Campaign Helpers ---
-
 /**
  * Computes the current lifecycle state of a campaign from draft and date metadata.
  *
