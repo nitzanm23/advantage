@@ -1,3 +1,10 @@
+/**
+ * AdVantage: campaign tests.
+ *
+ * Campaign dates and validation, per-user data, unique names and slugs, duplicates, deletes, and
+ * the workflow.
+ */
+
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {

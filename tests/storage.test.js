@@ -1,3 +1,10 @@
+/**
+ * AdVantage: storage tests.
+ *
+ * The storage key convention, an empty browser, corrupt data, a full quota, and clearing only this
+ * project's data.
+ */
+
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import { resetStorage } from "./helpers/browser.js";

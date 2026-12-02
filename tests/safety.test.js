@@ -1,3 +1,9 @@
+/**
+ * AdVantage: safety tests.
+ *
+ * Safe URLs and images, cleaned metadata, the escaped HTML export, and the WCAG contrast helpers.
+ */
+
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { safeUrl, sanitizeMetadata } from "../scripts/utils/media.js";

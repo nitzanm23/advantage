@@ -1,3 +1,10 @@
+/**
+ * AdVantage: account tests.
+ *
+ * Registration with salted hashes, validation, login and 24-hour sessions, logout, and password
+ * reset.
+ */
+
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import { resetStorage } from "./helpers/browser.js";

@@ -1,3 +1,10 @@
+/**
+ * AdVantage: site tests.
+ *
+ * Static checks with no browser: local files, self-hosted assets, icons, page metadata, ARIA
+ * references, indexing, and README links.
+ */
+
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";

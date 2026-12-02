@@ -1,5 +1,5 @@
 /**
- * AdVantage tests: browser storage for Node.
+ * AdVantage: browser storage for tests in Node.
  *
  * The core modules read localStorage and sessionStorage, which Node does not have. Importing this
  * file first installs an in-memory version of both on globalThis. Node already provides crypto,

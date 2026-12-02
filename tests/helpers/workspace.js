@@ -1,5 +1,5 @@
 /**
- * AdVantage tests: a signed-in workspace.
+ * AdVantage: a signed-in workspace for tests.
  *
  * Registers and logs in a user through the real user service, so campaign tests start from the
  * same state as a visitor who just signed in.

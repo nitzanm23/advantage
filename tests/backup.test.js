@@ -1,3 +1,9 @@
+/**
+ * AdVantage: template and backup tests.
+ *
+ * Templates that build linked assets, new drafts from a template, and restoring backups safely.
+ */
+
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { signedInWorkspace } from "./helpers/workspace.js";
