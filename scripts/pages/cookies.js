@@ -7,6 +7,7 @@
 import "../components/navbar.js";
 import "../components/footer.js";
 
+import { confirmAction } from "../components/ui.js";
 import { initScrollReveal } from "../utils/animations.js";
 import { ROUTES } from "../core/config.js";
 import { clearAppStorage } from "../core/storage.js";
@@ -50,8 +51,12 @@ function clearLocalDemoData() {
   window.location.href = ROUTES.HOME;
 }
 
-function handleClearDataClick() {
-  const confirmed = window.confirm(CONFIG.messages.clearDataConfirmation);
+async function handleClearDataClick() {
+  const confirmed = await confirmAction({
+    title: "Reset the demo?",
+    message: CONFIG.messages.clearDataConfirmation,
+    confirmText: "Clear my data",
+  });
 
   if (!confirmed) return;
 
