@@ -232,6 +232,7 @@
 }
 
 .field-readonly {
+  display: block;
   padding: 0.45rem 0.75rem;
   border: 1px dashed var(--color-border-soft);
   border-radius: var(--radius-md);
