@@ -15,7 +15,7 @@ import { appState } from "../core/app-state.js";
 
 // --- Configuration ---
 /**
- * Runtime configuration for KPI animation behavior and DOM selectors.
+ * About page settings: selectors and the number card animation.
  *
  * @type {Readonly<{
  *   selectors: Readonly<{
@@ -43,7 +43,7 @@ const CONFIG = Object.freeze({
 
 // --- State ---
 /**
- * Mutable runtime state for personalization and KPI animation tracking.
+ * The signed-in user, which number cards have animated, and the motion preference.
  *
  * @type {{
  *   user: { username: string } | null;
@@ -70,7 +70,7 @@ function detectReducedMotionPreference() {
 
 // --- User Context ---
 /**
- * Safely resolves the currently authenticated user from application state.
+ * The signed-in user, or null (also when the saved data cannot be read).
  *
  * @returns {{ username: string } | null}
  */
@@ -114,7 +114,7 @@ function formatKpiValue(value, suffix) {
 }
 
 /**
- * Animates a KPI counter from zero to its target value using an eased progress curve.
+ * Counts a number card up from zero to its value, easing out.
  *
  * @param {HTMLElement} card - KPI card element containing counter metadata.
  */

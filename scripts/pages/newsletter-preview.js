@@ -17,8 +17,8 @@ import { appState } from "../core/app-state.js";
 
 // --- Configuration ---
 /**
- * Runtime configuration for newsletter preview rendering,
- * CTA handling, fallback content, and visual effects.
+ * Newsletter preview settings: the asset type, call to action types, default text, colors, and
+ * selectors.
  *
  * @type {Readonly<{
  *   assetType: string;
@@ -73,8 +73,7 @@ const CONFIG = Object.freeze({
 
 // --- State ---
 /**
- * Mutable runtime state for newsletter preview routing,
- * hydrated asset data, and normalized rendering metadata.
+ * The campaign, the newsletter and its settings, and the URL parameters.
  *
  * @type {{
  *   campaign: object | null;
@@ -99,7 +98,7 @@ const state = {
 };
 
 /**
- * URL-derived newsletter preview routing parameters.
+ * Parameters read from the preview's URL.
  *
  * @typedef {Object} NewsletterPreviewParams
  * @property {string | null} campaignId
@@ -108,7 +107,7 @@ const state = {
  */
 
 /**
- * Normalized newsletter preview metadata used by the rendering layer.
+ * The newsletter's settings, with defaults filled in, as the preview draws them.
  *
  * @typedef {Object} NormalizedNewsletterMeta
  * @property {string} status
@@ -189,7 +188,7 @@ function getThemeDefaultTextColor(currentColor) {
 
 // --- URL Helpers ---
 /**
- * Resolves URL-derived newsletter preview routing parameters.
+ * Reads the preview's URL parameters.
  *
  * @returns {NewsletterPreviewParams}
  */
@@ -205,7 +204,7 @@ function getParams() {
 
 // --- Normalization Helpers ---
 /**
- * Normalizes persisted newsletter metadata into preview-safe rendering structures.
+ * The newsletter's saved settings, with defaults for anything missing.
  *
  * @param {object} asset
  * @returns {NormalizedNewsletterMeta}
@@ -250,7 +249,7 @@ function normalizeMeta(asset) {
 
 // --- Error State ---
 /**
- * Switches the preview UI into an error-state presentation mode.
+ * Replaces the preview with an error message.
  *
  * @param {string} message
  */
@@ -270,7 +269,7 @@ function showErrorState(message) {
 
 // --- Data Access ---
 /**
- * Loads and hydrates newsletter preview runtime state from persisted campaign assets.
+ * Finds the newsletter from the URL in the saved campaign.
  *
  * @returns {boolean}
  */
@@ -338,7 +337,7 @@ function setStatusPill(statusKey) {
 
 // --- CTA Helpers ---
 /**
- * Resolves the effective CTA destination URL from normalized newsletter preview metadata.
+ * Where the call to action leads: its URL, or the chosen landing page's URL.
  *
  * @param {NormalizedNewsletterMeta} meta
  * @returns {string}
@@ -405,7 +404,7 @@ function renderPreviewHeroImage(heroImageUrl) {
 
 // --- Header Rendering ---
 /**
- * Renders newsletter preview header metadata and publication state.
+ * Fills in the page's title and subtitle.
  */
 function renderHeader() {
   if (dom.nlpTitle()) {
@@ -423,7 +422,7 @@ function renderHeader() {
 
 // --- Preview Rendering ---
 /**
- * Applies normalized preview shell styling and theme-aware rendering colors.
+ * Applies the newsletter's colors to the preview frame.
  */
 function renderPreviewShell() {
   if (dom.previewInner()) {
@@ -433,7 +432,7 @@ function renderPreviewShell() {
 }
 
 /**
- * Renders normalized email header metadata for the newsletter preview.
+ * Fills in the email header: sender, subject, and preheader.
  */
 function renderEmailHeaders() {
   const content = state.meta.content;
@@ -456,7 +455,7 @@ function renderEmailHeaders() {
 }
 
 /**
- * Renders the main newsletter preview content and branding sections.
+ * Fills in the newsletter's main content.
  */
 function renderMainContent() {
   const content = state.meta.content;
@@ -486,7 +485,7 @@ function renderMainContent() {
 }
 
 /**
- * Renders newsletter promotion content and promotion visibility state.
+ * Draws the promotion, or hides it when there is none.
  */
 function renderPromotion() {
   const content = state.meta.content;
@@ -512,7 +511,7 @@ function renderPromotion() {
 }
 
 /**
- * Renders and synchronizes the newsletter CTA preview button interaction state.
+ * Draws the call to action button. It opens its link in a new tab when there is one.
  */
 function renderCta() {
   const ctaButton = dom.previewNlCta();
@@ -545,7 +544,7 @@ function renderCta() {
 }
 
 /**
- * Renders newsletter footer branding and subscription messaging.
+ * Fills in the footer.
  */
 function renderFooter() {
   const content = state.meta.content;
@@ -562,7 +561,7 @@ function renderFooter() {
 }
 
 /**
- * Renders the complete newsletter preview experience from hydrated runtime state.
+ * Draws the whole newsletter preview.
  */
 function renderNewsletterPreview() {
   renderPageTitle();
@@ -598,8 +597,7 @@ function initEffects() {
 
 // --- Init ---
 /**
- * Initializes newsletter preview authentication,
- * state hydration, rendering, and visual interactions.
+ * Loads the newsletter and draws it. Redraws it when the theme changes.
  */
 function initNewsletterPreviewPage() {
   const user = guardPage({ requireAuth: true });

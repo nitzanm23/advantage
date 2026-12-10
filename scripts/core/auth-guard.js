@@ -10,7 +10,8 @@ import { appState } from "./app-state.js";
 
 // --- Configuration ---
 /**
- * Default authentication guard redirect behavior.
+ * Where the guard sends visitors by default: signed-out visitors to the login page, signed-in users
+ * to the dashboard.
  *
  * @type {Readonly<{
  *   defaultProtectedRedirect: string;
@@ -23,7 +24,7 @@ const CONFIG = Object.freeze({
 });
 
 /**
- * Authentication guard runtime options.
+ * Options for the page guard.
  *
  * @typedef {Object} GuardPageOptions
  * @property {boolean} [requireAuth]
@@ -47,7 +48,7 @@ function redirectTo(path) {
 
 // --- Guard ---
 /**
- * Authenticated application user.
+ * The signed-in user.
  *
  * @typedef {Object} AuthenticatedUser
  * @property {string} username

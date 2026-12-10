@@ -73,7 +73,10 @@ export function safeUrl(value, { image = false } = {}) {
   return text;
 }
 
-/** Copy only bounded JSON metadata. Sanitize URL fields before persistence/rendering. */
+/**
+ * A copy of asset metadata that holds only plain JSON values, within limits on nesting, size, and
+ * entries. Every field whose name ends in "url" passes through safeUrl. Throws for anything else.
+ */
 export function sanitizeMetadata(value, depth = 0, key = "") {
   if (depth > 12) throw new Error("Asset metadata is too deeply nested.");
   if (typeof value === "string") {

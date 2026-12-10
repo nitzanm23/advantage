@@ -7,7 +7,7 @@
 
 // --- Utilities ---
 /**
- * Recursively freezes nested objects to enforce immutable runtime configuration.
+ * Freezes an object and every object inside it.
  *
  * @template T
  * @param {T} object
@@ -27,7 +27,7 @@ function deepFreeze(object) {
 
 // --- Environment Metadata ---
 /**
- * Immutable application environment metadata.
+ * App name and mode.
  *
  * @type {Readonly<{
  *   APP_NAME: string;
@@ -41,7 +41,7 @@ export const ENV = deepFreeze({
 
 // --- App Constants ---
 /**
- * Shared application runtime constants.
+ * Loader delay, session length, and salt length.
  *
  * @type {Readonly<{
  *   LOADER_DELAY_MS: number;
@@ -62,7 +62,7 @@ const STORAGE_NAMESPACE = "advantage";
 const STORAGE_VERSION = "v1";
 
 /**
- * Local storage keys used throughout the application.
+ * localStorage keys for the users, the session, and the theme.
  *
  * @type {Readonly<{
  *   USERS: string;
@@ -78,7 +78,7 @@ export const STORAGE_KEYS = Object.freeze({
 
 // --- Pages ---
 /**
- * Static application page filenames.
+ * File names of the main pages.
  *
  * @type {Readonly<{
  *   HOME: string;
@@ -96,7 +96,7 @@ export const PAGES = deepFreeze({
 
 // --- Routes ---
 /**
- * Application route paths derived from page definitions.
+ * Page paths built from PAGES.
  *
  * @type {Readonly<{
  *   HOME: string;
@@ -134,7 +134,7 @@ export const PUBLIC_PAGES = Object.freeze([
 
 // --- Defaults ---
 /**
- * Shared default application values.
+ * Default role of a new user and the default theme.
  *
  * @type {Readonly<{
  *   USER_ROLE: string;
@@ -148,7 +148,7 @@ export const DEFAULTS = deepFreeze({
 
 // --- Validation Patterns ---
 /**
- * Shared validation patterns used across forms and authentication flows.
+ * Rules for usernames, email addresses, and passwords.
  *
  * @type {Readonly<{
  *   USERNAME: RegExp;

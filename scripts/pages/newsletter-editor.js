@@ -25,8 +25,8 @@ import { appState } from "../core/app-state.js";
 
 // --- Configuration ---
 /**
- * Runtime configuration for newsletter editing, CTA handling,
- * validation, preview rendering, uploads, and theme-aware defaults.
+ * Newsletter editor settings: the asset type, edit modes, validation limits, call to action types,
+ * defaults, colors, and selectors.
  *
  * @type {Readonly<{
  *   assetType: string;
@@ -97,8 +97,7 @@ const CONFIG = Object.freeze({
 
 // --- State ---
 /**
- * Mutable runtime state for newsletter editor routing,
- * hydrated campaign data, and active asset context.
+ * The campaign and newsletter being edited, and the URL parameters.
  *
  * @type {{
  *   campaign: object | null;
@@ -123,7 +122,7 @@ const state = {
 };
 
 /**
- * URL-derived newsletter editor routing parameters.
+ * Parameters read from the editor's URL.
  *
  * @typedef {Object} NewsletterEditorParams
  * @property {string | null} campaignId
@@ -133,7 +132,7 @@ const state = {
  */
 
 /**
- * Normalized newsletter editor form payload.
+ * Values from the newsletter form.
  *
  * @typedef {Object} NewsletterFormData
  * @property {string} name
@@ -258,7 +257,7 @@ function syncNewsletterStylesWithTheme() {
 
 // --- URL Helpers ---
 /**
- * Resolves URL-derived newsletter editor routing parameters.
+ * Reads the editor's URL parameters.
  *
  * @returns {NewsletterEditorParams}
  */
@@ -274,7 +273,7 @@ function getParams() {
 }
 
 /**
- * Builds a public newsletter preview URL for published newsletter assets.
+ * The preview link of a newsletter.
  *
  * @param {string} baseOrigin
  * @param {string} campaignId
@@ -293,7 +292,7 @@ function normalizeText(value) {
 }
 
 /**
- * Normalizes persisted newsletter metadata into editor-safe runtime structures.
+ * The newsletter's saved settings, with defaults for anything missing.
  *
  * @param {object} asset
  * @returns {object}
@@ -338,7 +337,7 @@ function normalizeMeta(asset) {
 
 // --- Data Access ---
 /**
- * Safely resolves campaign and newsletter asset references from routing parameters.
+ * Finds the campaign and the newsletter from the URL. Either is null when it is not found.
  *
  * @param {NewsletterEditorParams} params
  * @returns {{
@@ -401,7 +400,7 @@ function setStatusPill(statusKey) {
 
 // --- Landing Selection ---
 /**
- * Populates landing-page CTA selection options from the active campaign context.
+ * Lists the campaign's landing pages as call to action choices.
  *
  * @param {object} campaign
  * @param {object} meta
@@ -501,7 +500,7 @@ function fillForm(asset, meta) {
 }
 
 /**
- * Reads and normalizes the current newsletter editor form state.
+ * Reads the form into a newsletter object, with text trimmed.
  *
  * @returns {NewsletterFormData}
  */
@@ -566,7 +565,7 @@ function setGlobalError(message) {
 }
 
 /**
- * Validates normalized newsletter editor form data and renders validation feedback.
+ * Checks the newsletter and shows an error next to each field that fails.
  *
  * @param {NewsletterFormData} data
  * @returns {boolean}
@@ -601,7 +600,7 @@ function validateForm(data) {
 }
 
 /**
- * Validates newsletter uniqueness constraints within the active campaign scope.
+ * Checks that no other newsletter in this campaign has the same name.
  *
  * @param {NewsletterFormData} data
  * @returns {boolean}
@@ -639,10 +638,11 @@ function validateNewsletterUniqueness(data) {
 
 // --- File Upload ---
 /**
- * Resolves the effective CTA destination URL from normalized newsletter form data.
+ * When an image is chosen in `fileInputId`, resizes it and puts it in `targetInputId` as a data
+ * URL.
  *
- * @param {NewsletterFormData} data
- * @returns {string}
+ * @param {string} fileInputId
+ * @param {string} targetInputId
  */
 function bindImageUpload(fileInputId, targetInputId) {
   const input = getElement(fileInputId);
@@ -667,7 +667,7 @@ function bindImageUpload(fileInputId, targetInputId) {
 
 // --- CTA Helpers ---
 /**
- * Resolves the effective CTA destination URL from normalized newsletter form data.
+ * Where the call to action leads: its URL, or the chosen landing page's URL.
  *
  * @param {NewsletterFormData} data
  * @returns {string}
@@ -731,7 +731,7 @@ function renderPreviewHeroImage(heroImageUrl) {
 }
 
 /**
- * Synchronizes the newsletter live preview from normalized editor form state.
+ * Updates the live preview from the form.
  */
 function updatePreviewFromForm() {
   const data = readForm();
@@ -816,7 +816,7 @@ function updatePreviewFromForm() {
 }
 
 /**
- * Renders and synchronizes the newsletter CTA preview button state and interaction behavior.
+ * Updates the preview's call to action button. It opens its link in a new tab when there is one.
  *
  * @param {NewsletterFormData} data
  */
@@ -847,7 +847,7 @@ function renderPreviewCta(data) {
 
 // --- Save Operations ---
 /**
- * Builds a normalized persistence patch payload for newsletter updates.
+ * The changes to save for this newsletter, with the given status.
  *
  * @param {'draft' | 'published'} status
  * @returns {{
@@ -881,7 +881,7 @@ function buildNewsletterPatch(status) {
 }
 
 /**
- * Validates and persists newsletter updates for the requested publishing state.
+ * Checks the newsletter and saves it as a draft or as ready.
  *
  * @param {'draft' | 'published'} status
  */
@@ -1012,8 +1012,8 @@ function initEffects() {
 
 // --- Init ---
 /**
- * Initializes newsletter editor routing, hydration,
- * preview rendering, CTA synchronization, and visual interactions.
+ * Loads the newsletter from the URL, fills the form, and starts the live preview. A missing
+ * campaign or newsletter sends the visitor back.
  */
 function initNewsletterEditorPage() {
   const user = guardPage({ requireAuth: true });

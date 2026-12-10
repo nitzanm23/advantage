@@ -20,7 +20,8 @@ import { createIcon } from "../utils/icons.js";
 
 // --- Configuration ---
 /**
- * Runtime configuration for campaigns management, filtering, modal behavior, routing, and rendering.
+ * Campaigns page settings: renewal length, minimum name length, card animation delay, URL
+ * parameters, filters, date format, and selectors.
  *
  * @type {Readonly<{
  *   renewalDays: number;
@@ -71,7 +72,8 @@ const CONFIG = Object.freeze({
 
 // --- State ---
 /**
- * Mutable runtime state for campaigns filtering, modal flows, and expanded card behavior.
+ * The filter and search, the expanded card, the campaign dialog (mode, campaign being edited), the
+ * campaign to delete, and where focus was before a dialog opened.
  *
  * @type {{
  *   filter: string;
@@ -94,7 +96,7 @@ const state = {
 };
 
 /**
- * Computed campaign lifecycle status metadata.
+ * A campaign's status: key, label, and CSS class.
  *
  * @typedef {Object} CampaignStatus
  * @property {string} key
@@ -103,7 +105,7 @@ const state = {
  */
 
 /**
- * Normalized campaign form payload.
+ * Values from the campaign dialog.
  *
  * @typedef {Object} CampaignFormValues
  * @property {string} name
@@ -197,7 +199,7 @@ function formatUpdatedAt(value) {
 
 // --- Campaign Helpers ---
 /**
- * Computes the current lifecycle state of a campaign from draft and date metadata.
+ * Whether the campaign is a draft, upcoming, active, or ended.
  *
  * @param {object} campaign
  * @returns {CampaignStatus}
@@ -264,7 +266,7 @@ function getAssetCounts(campaign) {
 }
 
 /**
- * Filters and sorts campaigns using the active search query and status filter state.
+ * The campaigns that match the search and the status filter, earliest start date first.
  *
  * @param {object[]} campaigns
  * @returns {object[]}
@@ -383,7 +385,7 @@ function getCampaignFormValues() {
 }
 
 /**
- * Validates normalized campaign form data and renders validation feedback.
+ * Checks the campaign dialog and shows an error next to each field that fails.
  *
  * @param {CampaignFormValues} values
  * @returns {boolean}
@@ -544,7 +546,7 @@ function openCampaign(campaignId) {
 }
 
 /**
- * Renews an ended campaign by assigning a fresh active date range.
+ * Restarts an ended campaign: it runs from now for CONFIG.renewalDays days.
  *
  * @param {object} campaign
  */
@@ -698,7 +700,7 @@ function createExpandedArea(status, counts) {
 }
 
 /**
- * Creates a rendered campaign management card with actions, metadata, and expandable details.
+ * Builds a campaign card with its details and actions.
  *
  * @param {object} campaign
  * @param {number} index
@@ -863,7 +865,7 @@ function renderSubtitle(campaigns) {
 }
 
 /**
- * Renders the filtered campaigns collection into the campaigns grid.
+ * Draws the campaigns that match the search and filter.
  */
 function renderCampaignsList() {
   const grid = dom.campaignsGrid();

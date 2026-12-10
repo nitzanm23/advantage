@@ -10,7 +10,7 @@ import { PAGE_LOADED_EVENT } from "../components/page-loader.js";
 
 // --- Configuration ---
 /**
- * Default runtime configuration for scroll reveal behavior.
+ * Default scroll reveal settings.
  *
  * @type {Readonly<{
  *   selector: string;
@@ -31,7 +31,7 @@ const DEFAULT_CONFIG = Object.freeze({
 });
 
 /**
- * Scroll reveal runtime configuration overrides.
+ * Settings that override the defaults.
  *
  * @typedef {Object} ScrollRevealOptions
  * @property {string} [selector]
@@ -56,7 +56,7 @@ function applyStaggerDelay(elements, delayMs) {
 
 // --- Scroll Reveal ---
 /**
- * Initializes reveal-on-scroll behavior for matching elements.
+ * Fades in matching elements as they scroll into view.
  *
  * @param {ScrollRevealOptions} [options] - Optional scroll reveal configuration.
  * @returns {IntersectionObserver | null}
@@ -112,7 +112,7 @@ export function initScrollReveal(options = {}) {
 
 // --- Lifecycle Init ---
 /**
- * Delays scroll reveal initialization until the page loader dispatches its ready event.
+ * Starts the scroll reveal once the page loader has finished.
  *
  * @param {ScrollRevealOptions} [options] - Optional scroll reveal configuration.
  */

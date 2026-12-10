@@ -25,7 +25,8 @@ import { appState } from "../core/app-state.js";
 
 // --- Configuration ---
 /**
- * Runtime configuration for landing page editing, preview rendering, validation, banner integration, and theme-aware defaults.
+ * Landing page editor settings: the asset type, edit modes, validation limits, default colors and
+ * text, banner defaults, and selectors.
  *
  * @type {Readonly<{
  *   assetType: string;
@@ -100,7 +101,7 @@ const CONFIG = Object.freeze({
 
 // --- State ---
 /**
- * Mutable runtime state for landing page editor routing, campaign context, and loaded asset data.
+ * The campaign and landing page being edited, and the URL parameters.
  *
  * @type {{
  *   campaign: object | null;
@@ -125,7 +126,7 @@ const state = {
 };
 
 /**
- * URL-derived landing editor routing parameters.
+ * Parameters read from the editor's URL.
  *
  * @typedef {Object} LandingEditorParams
  * @property {string | null} campaignId
@@ -135,7 +136,7 @@ const state = {
  */
 
 /**
- * Normalized landing page editor form payload.
+ * Values from the landing page form.
  *
  * @typedef {Object} LandingFormData
  * @property {string} name
@@ -253,7 +254,7 @@ function isDarkTheme() {
 }
 
 /**
- * Resolves theme-aware fallback colors while preserving customized user selections.
+ * Keeps a color the user chose. A color still at a theme default becomes this theme's default.
  *
  * @param {string} currentColor
  * @param {string} lightDefault
@@ -308,7 +309,7 @@ function syncHeroStylesWithTheme() {
 
 // --- URL Helpers ---
 /**
- * Resolves URL-derived landing editor routing parameters.
+ * Reads the editor's URL parameters.
  *
  * @returns {LandingEditorParams}
  */
@@ -324,7 +325,7 @@ function getParams() {
 }
 
 /**
- * Builds a public landing preview URL for a published landing page asset.
+ * The preview link of a landing page.
  *
  * @param {string} baseOrigin
  * @param {string} campaignId
@@ -350,7 +351,7 @@ function normalizeSlug(value) {
 }
 
 /**
- * Normalizes persisted landing asset metadata into editor-safe runtime structures.
+ * The landing page's saved settings, with defaults for anything missing.
  *
  * @param {object} asset
  * @returns {object}
@@ -422,7 +423,7 @@ function normalizeMeta(asset) {
 }
 
 /**
- * Normalizes persisted banner metadata into preview-safe rendering structures.
+ * The connected banner's saved settings, with defaults for anything missing.
  *
  * @param {object} banner
  * @returns {object}
@@ -462,7 +463,7 @@ function normalizeBannerMeta(banner) {
 
 // --- Data Access ---
 /**
- * Safely resolves campaign and landing asset references from runtime routing parameters.
+ * Finds the campaign and the landing page from the URL. Either is null when it is not found.
  *
  * @param {LandingEditorParams} params
  * @returns {{
@@ -612,7 +613,7 @@ function fillForm(asset, meta) {
 }
 
 /**
- * Reads and normalizes the current landing editor form state.
+ * Reads the form into a landing page object, with text trimmed.
  *
  * @returns {LandingFormData}
  */
@@ -694,7 +695,7 @@ function setGlobalError(message) {
 }
 
 /**
- * Validates normalized landing editor form data and renders validation feedback.
+ * Checks the landing page and shows an error next to each field that fails.
  *
  * @param {LandingFormData} data
  * @returns {boolean}
@@ -727,7 +728,7 @@ function validateForm(data) {
 }
 
 /**
- * Validates landing page uniqueness constraints within the active campaign scope.
+ * Checks that no other landing page in this campaign has the same name or slug.
  *
  * @param {LandingFormData} data
  * @returns {boolean}
@@ -773,7 +774,7 @@ function validateLandingUniqueness(data) {
 
 // --- File Upload ---
 /**
- * Processes uploaded hero logo images and converts them into preview-ready data URLs.
+ * Reads an uploaded logo, resizes it, and puts it in the form as a data URL.
  *
  * @param {Event} event
  */
@@ -797,7 +798,7 @@ async function handleHeroLogoFileChange(event) {
 
 // --- Banner Preview Rendering ---
 /**
- * Renders a normalized banner preview inside the landing hero preview slot.
+ * Shows the connected banner in the preview's hero.
  *
  * @param {object | null} campaign
  * @param {string} bannerId
@@ -906,7 +907,7 @@ function renderHeroBannerPreview(campaign, bannerId) {
 
 // --- Live Preview ---
 /**
- * Synchronizes the landing page live preview from normalized editor form state.
+ * Updates the live preview from the form.
  */
 function updatePreviewFromForm() {
   const data = readForm();
@@ -1060,7 +1061,7 @@ function renderHeroLogo(logoUrl) {
 
 // --- Save Operations ---
 /**
- * Builds a normalized persistence patch payload for landing page updates.
+ * The changes to save for this landing page, with the given status.
  *
  * @param {'draft' | 'published'} status
  * @returns {{
@@ -1104,7 +1105,7 @@ function buildLandingPatch(status) {
 }
 
 /**
- * Validates and persists landing page updates for the requested publishing state.
+ * Checks the landing page and saves it as a draft or as ready.
  *
  * @param {'draft' | 'published'} status
  */
@@ -1240,7 +1241,8 @@ function initEffects() {
 
 // --- Init ---
 /**
- * Initializes landing editor routing, state hydration, live preview rendering, and editor interactions.
+ * Loads the landing page from the URL, fills the form, and starts the live preview. A missing
+ * campaign or landing page sends the visitor back.
  */
 function initLandingEditorPage() {
   const user = guardPage({ requireAuth: true });

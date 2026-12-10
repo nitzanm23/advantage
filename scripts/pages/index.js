@@ -16,7 +16,7 @@ import { appState } from "../core/app-state.js";
 
 // --- Configuration ---
 /**
- * Runtime configuration for homepage personalization, smooth scrolling, visual effects, and motion preferences.
+ * Home page settings: selectors, CSS classes, and text.
  *
  * @type {Readonly<{
  *   selectors: Readonly<{
@@ -52,7 +52,7 @@ const CONFIG = Object.freeze({
 
 // --- State ---
 /**
- * Mutable homepage runtime state for authenticated personalization and motion preferences.
+ * The signed-in user and the motion preference.
  *
  * @type {{
  *   user: object | null;
@@ -92,7 +92,7 @@ function applyReducedMotionClass() {
 
 // --- Authentication Helpers ---
 /**
- * Safely resolves the currently authenticated application user.
+ * The signed-in user, or null (also when the saved data cannot be read).
  *
  * @returns {object | null}
  */
@@ -170,7 +170,8 @@ function renderDashboardLinks() {
 }
 
 /**
- * Synchronizes homepage personalization state across hero content and dashboard-aware navigation.
+ * Sets the hero text, the calls to action, and the dashboard links for a signed-in or signed-out
+ * visitor.
  */
 function renderHomepagePersonalization() {
   renderHeroSubtitle();
@@ -181,7 +182,7 @@ function renderHomepagePersonalization() {
 
 // --- Smooth Scroll ---
 /**
- * Handles animated in-page anchor navigation interactions.
+ * Scrolls smoothly to the section of an in-page link.
  *
  * @param {MouseEvent} event
  */
@@ -226,7 +227,7 @@ function initEffects() {
 // --- Environment ---
 // --- Init ---
 /**
- * Initializes homepage personalization, motion preferences, navigation behavior, and visual effects.
+ * Sets up the welcome text, the links, smooth scrolling, and the home page effects.
  */
 function initHomepage() {
   state.prefersReducedMotion = detectReducedMotionPreference();

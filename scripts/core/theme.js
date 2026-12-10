@@ -10,8 +10,7 @@ import { setIcon } from "../utils/icons.js";
 
 // --- Configuration ---
 /**
- * Runtime configuration for application theme management,
- * persistence, UI synchronization, and document theme state.
+ * Theme settings: the two themes, the attribute on <html>, and the toggle's selectors.
  *
  * @type {Readonly<{
  *   themes: Readonly<{
@@ -41,7 +40,7 @@ const CONFIG = Object.freeze({
 
 // --- Theme State ---
 /**
- * Resolves the preferred operating-system color scheme.
+ * The system color scheme: "dark" or "light".
  *
  * @returns {string}
  */
@@ -60,7 +59,7 @@ function getStoredTheme() {
 }
 
 /**
- * Determines whether a provided theme value is supported by the application runtime.
+ * True for a theme this app supports.
  *
  * @param {string | null} theme
  * @returns {boolean}
@@ -70,7 +69,7 @@ function isValidTheme(theme) {
 }
 
 /**
- * Resolves the initial application theme from persisted preferences or system defaults.
+ * The saved theme, or the system's if none is saved.
  *
  * @returns {string}
  */
@@ -85,7 +84,8 @@ export function getInitialTheme() {
 }
 
 /**
- * Applies a normalized theme across the document runtime and synchronizes persisted preferences.
+ * Sets the theme on <html>, saves it, updates the toggle, and fires advantage:theme-change. An
+ * unknown theme falls back to light.
  *
  * @param {string} theme
  */
@@ -111,7 +111,7 @@ export function applyTheme(theme) {
 }
 
 /**
- * Toggles the active application theme between light and dark modes.
+ * Switches between light and dark.
  */
 export function toggleTheme() {
   const currentTheme = document.documentElement.getAttribute(CONFIG.attribute);
@@ -125,7 +125,7 @@ export function toggleTheme() {
 
 // --- UI Sync ---
 /**
- * Synchronizes theme-toggle UI elements with the active runtime theme state.
+ * Updates the toggle's icon and label for the current theme.
  *
  * @param {string} theme
  */
@@ -156,7 +156,7 @@ function updateThemeToggleUI(theme) {
 
 // --- Init ---
 /**
- * Initializes shared theme-toggle interactions and UI synchronization behavior.
+ * Connects the theme toggle and shows the current theme on it.
  */
 export function initThemeToggle() {
   const toggle = document.querySelector(CONFIG.selectors.themeToggle);

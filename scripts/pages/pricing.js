@@ -14,7 +14,7 @@ import { appState } from "../core/app-state.js";
 
 // --- Configuration ---
 /**
- * Runtime configuration for the pricing page buttons and the scroll reveal.
+ * Selectors and text on the pricing page.
  *
  * @type {Readonly<{
  *   selectors: Readonly<{
@@ -38,7 +38,7 @@ const CONFIG = Object.freeze({
 
 // --- State ---
 /**
- * Mutable pricing page runtime state for authenticated user personalization.
+ * The signed-in user.
  *
  * @type {{
  *   user: object | null;
@@ -55,7 +55,7 @@ const dom = Object.freeze({
 
 // --- User Context ---
 /**
- * Safely resolves the currently authenticated application user.
+ * The signed-in user, or null (also when the saved data cannot be read).
  *
  * @returns {object | null}
  */
@@ -75,7 +75,7 @@ function resolveAuthenticatedUser() {
 }
 
 /**
- * Synchronizes the pricing page primary CTA with the current authentication state.
+ * Points the main button at the dashboard when signed in, or at sign-up when signed out.
  */
 function renderPrimaryCta() {
   const cta = dom.pricingPrimaryCta();

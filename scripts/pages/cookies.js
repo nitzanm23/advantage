@@ -15,7 +15,7 @@ import { getElement, runWhenDomReady } from "../utils/dom.js";
 
 // --- Configuration ---
 /**
- * Runtime configuration for cookies page interactions and confirmation messaging.
+ * Cookies page settings: selectors and messages.
  *
  * @type {Readonly<{
  *   selectors: Readonly<{
@@ -43,7 +43,7 @@ const dom = Object.freeze({
 
 // --- Data Management ---
 /**
- * Clears local demo storage data and redirects the user to the homepage.
+ * Deletes this demo's saved data and goes to the home page.
  */
 function clearLocalDemoData() {
   clearAppStorage();

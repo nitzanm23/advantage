@@ -10,7 +10,7 @@ import { getElement, runWhenDomReady } from "../utils/dom.js";
 
 // --- Configuration ---
 /**
- * Global lifecycle event dispatched after the application UI is fully revealed.
+ * Fired on window once the loader is gone and the page can start its animations.
  *
  * @type {string}
  */
@@ -18,7 +18,7 @@ export const PAGE_LOADED_EVENT = "advantage:page-loaded";
 
 // --- State ---
 /**
- * Mutable page loader runtime state.
+ * Whether the page has been revealed.
  *
  * @type {{
  *   isRevealed: boolean;
@@ -37,7 +37,7 @@ const dom = Object.freeze({
 
 // --- Lifecycle ---
 /**
- * Dispatches the shared application page-ready lifecycle event.
+ * Fires PAGE_LOADED_EVENT.
  */
 function dispatchPageLoadedEvent() {
   window.dispatchEvent(new CustomEvent(PAGE_LOADED_EVENT));
@@ -45,7 +45,7 @@ function dispatchPageLoadedEvent() {
 
 // --- Loader ---
 /**
- * Reveals the application UI and synchronizes accessibility and lifecycle state.
+ * Hides the loader and makes the page usable again (removes inert and aria-busy). Runs only once.
  */
 function revealPage() {
   if (state.isRevealed) return;
@@ -68,7 +68,7 @@ function revealPage() {
 
 // --- Init ---
 /**
- * Initializes loader timing and safe application reveal behavior.
+ * Reveals the page after the loader delay, or at once when the page has no loader.
  */
 function initPageLoader() {
   const body = dom.body();

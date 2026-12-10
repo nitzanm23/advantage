@@ -14,7 +14,7 @@ import { getElement, getElements, runWhenDomReady } from "../utils/dom.js";
 
 // --- Configuration ---
 /**
- * Runtime configuration for contact form validation, UI state classes, and interactive effects.
+ * Contact page settings: selectors, CSS classes, error messages, and the success message.
  *
  * @type {Readonly<{
  *   selectors: Readonly<{
@@ -58,7 +58,7 @@ const CONFIG = Object.freeze({
 });
 
 /**
- * Normalized contact form payload.
+ * Values from the contact form.
  *
  * @typedef {Object} ContactFormData
  * @property {string} name
@@ -127,7 +127,7 @@ function setStatus(message, type = "") {
 }
 
 /**
- * Reads and normalizes the current contact form values.
+ * Reads the contact form, with text trimmed.
  *
  * @returns {ContactFormData}
  */
@@ -143,7 +143,7 @@ function readForm() {
 
 // --- Validation ---
 /**
- * Validates normalized contact form data and renders field validation feedback.
+ * Checks the contact form and shows an error next to each field that fails.
  *
  * @param {ContactFormData} data
  * @returns {boolean}
@@ -206,7 +206,7 @@ function handleFormSubmit(event) {
 
 // --- Contact Card Interaction ---
 /**
- * Synchronizes a selected contact card topic with the contact form topic selector.
+ * Puts the clicked card's topic in the form and moves to the topic field.
  *
  * @param {MouseEvent} event
  */

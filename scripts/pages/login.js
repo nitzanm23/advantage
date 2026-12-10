@@ -26,7 +26,8 @@ function getPostLoginRoute() {
 
 // --- Configuration ---
 /**
- * Runtime configuration for authentication flows, redirects, modals, and toast behavior.
+ * Login page settings: toast timing, the redirect delay, and the URL parameter that opens the sign-
+ * up form.
  *
  * @type {Readonly<{
  *   toastDurationMs: number;
@@ -45,7 +46,7 @@ const CONFIG = Object.freeze({
 });
 
 /**
- * Shared authentication validation and feedback messages.
+ * Messages for the login, sign-up, and reset forms.
  *
  * @type {Readonly<{
  *   invalidUsername: string;
@@ -68,7 +69,7 @@ const MESSAGES = Object.freeze({
 
 // --- State ---
 /**
- * Mutable runtime state for modal focus restoration.
+ * Where focus was before a dialog opened.
  *
  * @type {{
  *   lastFocusedElement: Element | null;
@@ -79,7 +80,7 @@ const state = {
 };
 
 /**
- * Normalized login form payload.
+ * Values from the login form.
  *
  * @typedef {Object} LoginFormValues
  * @property {string} username
@@ -87,7 +88,7 @@ const state = {
  */
 
 /**
- * Normalized registration form payload.
+ * Values from the sign-up form.
  *
  * @typedef {Object} RegisterFormValues
  * @property {string} username
@@ -96,7 +97,7 @@ const state = {
  */
 
 /**
- * Normalized password reset form payload.
+ * Values from the password reset form.
  *
  * @typedef {Object} ResetFormValues
  * @property {string} email
@@ -136,7 +137,7 @@ const dom = Object.freeze({
 
 // --- Toasts ---
 /**
- * Renders a temporary toast notification inside the shared toast region.
+ * Shows a short message in the toast area.
  *
  * @param {string} message
  * @param {'info' | 'success' | 'warning' | 'error'} [type='info']
@@ -249,7 +250,7 @@ function resetPasswordVisibility(root = document) {
 }
 
 /**
- * Toggles password field visibility and synchronizes accessibility state attributes.
+ * Shows or hides a password, and updates the button's state, label, and icon.
  *
  * @param {HTMLElement} button
  */
@@ -276,7 +277,7 @@ function togglePasswordVisibility(button) {
 
 // --- Modals ---
 /**
- * Opens a modal dialog and stores the previously focused element for accessibility restoration.
+ * Opens a dialog and remembers where focus was.
  *
  * @param {HTMLElement | null} modal
  * @param {HTMLElement | null} focusTarget
@@ -290,7 +291,7 @@ function openModal(modal, focusTarget) {
 }
 
 /**
- * Closes a modal dialog and restores the previously focused element.
+ * Closes a dialog and moves focus back to where it was.
  *
  * @param {HTMLElement | null} modal
  */
@@ -325,7 +326,7 @@ function closeRegistrationSuccessModal() {
 
 // --- Form Values ---
 /**
- * Reads and normalizes login form values.
+ * Reads the login form, with text trimmed.
  *
  * @returns {LoginFormValues}
  */
@@ -337,7 +338,7 @@ function getLoginValues() {
 }
 
 /**
- * Reads and normalizes registration form values.
+ * Reads the sign-up form, with text trimmed.
  *
  * @returns {RegisterFormValues}
  */
@@ -350,7 +351,7 @@ function getRegisterValues() {
 }
 
 /**
- * Reads and normalizes password reset form values.
+ * Reads the password reset form, with text trimmed.
  *
  * @returns {ResetFormValues}
  */
@@ -364,7 +365,7 @@ function getResetValues() {
 
 // --- Validation ---
 /**
- * Validates login form values and renders validation feedback.
+ * Checks the login form and shows an error next to each field that fails.
  *
  * @param {LoginFormValues} values
  * @returns {boolean}
@@ -390,7 +391,7 @@ function validateLogin(values) {
 }
 
 /**
- * Validates registration form values and renders validation feedback.
+ * Checks the sign-up form and shows an error next to each field that fails.
  *
  * @param {RegisterFormValues} values
  * @returns {boolean}
@@ -423,7 +424,7 @@ function validateRegister(values) {
 }
 
 /**
- * Validates password reset form values and renders validation feedback.
+ * Checks the password reset form and shows an error next to each field that fails.
  *
  * @param {ResetFormValues} values
  * @returns {boolean}
@@ -457,7 +458,7 @@ function validateReset(values) {
 
 // --- Form Handlers ---
 /**
- * Handles authenticated login submission and redirect orchestration.
+ * Signs the user in, then goes to the dashboard, or back to the template they picked.
  *
  * @param {SubmitEvent} event
  * @returns {Promise<void>}
@@ -484,7 +485,7 @@ async function handleLoginSubmit(event) {
 }
 
 /**
- * Handles registration flow validation, persistence, and success-state presentation.
+ * Creates the account, switches to the login form, and shows the success dialog.
  *
  * @param {SubmitEvent} event
  * @returns {Promise<void>}
@@ -522,7 +523,7 @@ async function handleRegisterSubmit(event) {
 }
 
 /**
- * Handles password reset validation and persistence flow.
+ * Saves the new password for the account with this email, then switches to the login form.
  *
  * @param {SubmitEvent} event
  * @returns {Promise<void>}
@@ -629,7 +630,7 @@ function wireEvents() {
 
 // --- Init ---
 /**
- * Initializes authentication mode handling, validation flows, demo data, and modal interactions.
+ * Sets up the login and sign-up forms, the dialogs, and the sample workspace button.
  *
  * @returns {Promise<void>}
  */

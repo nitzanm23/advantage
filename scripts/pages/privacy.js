@@ -13,7 +13,7 @@ import { runWhenDomReady } from "../utils/dom.js";
 
 // --- Configuration ---
 /**
- * Runtime configuration for privacy page visual effects and scroll interactions.
+ * Selectors on the privacy page.
  *
  * @type {Readonly<{
  *   selectors: Readonly<{

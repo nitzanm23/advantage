@@ -11,8 +11,8 @@ import { initThemeToggle } from "../core/theme.js";
 
 // --- Configuration ---
 /**
- * Runtime configuration for shared navbar loading, authentication-aware navigation,
- * mobile menu behavior, routing, and scroll-state management.
+ * Navbar settings: the template path, the scroll distance that changes its style, where the logo
+ * leads when signed in or out, the login page, and where logout goes.
  *
  * @type {Readonly<{
  *   templateUrl: URL;
@@ -37,7 +37,7 @@ const CONFIG = Object.freeze({
 });
 
 /**
- * Shared navbar DOM selector contracts.
+ * Selectors for the navbar's parts.
  *
  * @type {Readonly<Record<string, string>>}
  */
@@ -52,7 +52,8 @@ const SELECTORS = Object.freeze({
 });
 
 /**
- * Authentication visibility rendering modes for navbar elements.
+ * Values of data-visible: "auth" items show only when signed in, "guest" items only when signed
+ * out.
  *
  * @type {Readonly<{
  *   auth: string;
@@ -78,7 +79,7 @@ const dom = Object.freeze({
 
 // --- Template Loading ---
 /**
- * Fetches the shared navbar HTML template from the component directory.
+ * Fetches components/navbar.html.
  *
  * @returns {Promise<string>}
  * @throws {Error}
@@ -94,7 +95,7 @@ async function fetchNavbarTemplate() {
 }
 
 /**
- * Injects the shared navbar template into the configured navbar host element.
+ * Puts the navbar HTML into the page's header element.
  *
  * @param {string} html
  */
@@ -127,7 +128,7 @@ function setLogoNavigation(isLoggedIn) {
 }
 
 /**
- * Synchronizes authentication-aware navbar visibility states.
+ * Shows the signed-in or the signed-out links.
  *
  * @param {boolean} isLoggedIn
  */
@@ -143,7 +144,7 @@ function configureVisibility(isLoggedIn) {
 }
 
 /**
- * Prevents unauthenticated access to protected navbar routes.
+ * Sends signed-out visitors who click a workspace link to the login page.
  *
  * @param {boolean} isLoggedIn
  */
@@ -159,7 +160,7 @@ function guardProtectedLinks(isLoggedIn) {
 }
 
 /**
- * Synchronizes active navigation link state with the current page route.
+ * Marks the link of the current page (class and aria-current="page").
  */
 function markActiveLink() {
   const navKey = getNavKeyFromPage(getCurrentPageFile());
@@ -179,7 +180,7 @@ function markActiveLink() {
 }
 
 /**
- * Applies navbar scroll-state styling based on the current viewport offset.
+ * Gives the navbar its scrolled style once the page has scrolled past the threshold.
  */
 function applyScrollState() {
   const navbarHost = dom.navbarHost();
@@ -200,7 +201,7 @@ function isFocusInsideMenu() {
 }
 
 /**
- * Closes the mobile navigation menu and optionally restores keyboard focus.
+ * Closes the mobile menu, and can move focus back to the menu button.
  *
  * @param {{
  *   restoreFocus?: boolean;
@@ -220,7 +221,7 @@ function closeMobileMenu({ restoreFocus = false } = {}) {
 }
 
 /**
- * Toggles the mobile navigation menu accessibility and visibility state.
+ * Opens or closes the mobile menu and updates the button's aria-expanded and label.
  */
 function toggleMobileMenu() {
   const navbarHost = dom.navbarHost();
@@ -239,7 +240,7 @@ function toggleMobileMenu() {
 
 // --- Auth ---
 /**
- * Clears the authenticated session and redirects the user to the public homepage.
+ * Signs out and goes to the home page.
  */
 function logout() {
   appState.logout();
@@ -249,7 +250,7 @@ function logout() {
 
 // --- Events ---
 /**
- * Registers navbar interaction, accessibility, and authentication-aware event handlers.
+ * Connects the menu button, Escape, the menu links, the scroll style, and logout.
  *
  * @param {boolean} isLoggedIn
  */
@@ -278,7 +279,7 @@ function wireEvents(isLoggedIn) {
 
 // --- Init ---
 /**
- * Loads and initializes the shared navbar component lifecycle.
+ * Loads the navbar and sets it up for the signed-in or signed-out visitor.
  *
  * @returns {Promise<void>}
  */

@@ -13,8 +13,7 @@ import { getElement, getElements, runWhenDomReady } from "../utils/dom.js";
 
 // --- Configuration ---
 /**
- * Runtime configuration for terms-page smooth navigation,
- * scroll offsets, and visual effects.
+ * Terms page settings: selectors and the scroll offset for the fixed header.
  *
  * @type {Readonly<{
  *   selectors: Readonly<{
@@ -40,7 +39,7 @@ const dom = Object.freeze({
 
 // --- Scroll Helpers ---
 /**
- * Smoothly scrolls the viewport to a targeted terms-page section while accounting for fixed layout offsets.
+ * Scrolls smoothly to a section, leaving room for the fixed header.
  *
  * @param {string} sectionId
  */
@@ -62,7 +61,7 @@ function scrollToSection(sectionId) {
 
 // --- Events ---
 /**
- * Handles terms-page table-of-contents navigation interactions.
+ * Scrolls to the section of the clicked contents link.
  *
  * @param {MouseEvent} event
  */

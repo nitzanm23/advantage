@@ -15,7 +15,7 @@ import { appState } from "../core/app-state.js";
 
 // --- Configuration ---
 /**
- * Runtime configuration for the welcome line, the calls to action, and the scroll reveal.
+ * Selectors and text on the services page.
  *
  * @type {Readonly<{
  *   selectors: Readonly<{
@@ -39,7 +39,7 @@ const CONFIG = Object.freeze({
 
 // --- State ---
 /**
- * Mutable services page runtime state for authenticated user personalization.
+ * The signed-in user.
  *
  * @type {{
  *   user: object | null;
@@ -57,7 +57,7 @@ const dom = Object.freeze({
 
 // --- User Context ---
 /**
- * Safely resolves the currently authenticated application user.
+ * The signed-in user, or null (also when the saved data cannot be read).
  *
  * @returns {object | null}
  */
@@ -77,7 +77,7 @@ function resolveAuthenticatedUser() {
 }
 
 /**
- * Synchronizes personalized services-page messaging with the authenticated user state.
+ * Shows the welcome line for a signed-in user.
  */
 function renderUserPersonalization() {
   const userLine = dom.servicesUserLine();
@@ -99,7 +99,7 @@ function renderUserPersonalization() {
 }
 
 /**
- * Synchronizes the primary services-page CTA with the current authentication state.
+ * Points the main button at the dashboard when signed in, or at sign-up when signed out.
  */
 function renderPrimaryCta() {
   const cta = dom.servicesPrimaryCta();

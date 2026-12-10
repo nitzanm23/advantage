@@ -13,8 +13,7 @@ import { getElement, getElements, runWhenDomReady } from "../utils/dom.js";
 
 // --- Configuration ---
 /**
- * Runtime configuration for roadmap filtering,
- * visible card synchronization, and visual effects.
+ * Roadmap settings: the starting filter, selectors, and CSS classes.
  *
  * @type {Readonly<{
  *   defaultFilter: string;
@@ -48,7 +47,7 @@ const CONFIG = Object.freeze({
 
 // --- State ---
 /**
- * Mutable roadmap filtering runtime state.
+ * The active filter.
  *
  * @type {{
  *   activeFilter: string;
@@ -68,7 +67,7 @@ const dom = Object.freeze({
 
 // --- Filter Helpers ---
 /**
- * Determines whether a roadmap card should remain visible for the active filter.
+ * True when the card belongs to the active filter.
  *
  * @param {Element} card
  * @param {string} filter
@@ -87,7 +86,7 @@ function setActiveFilterChip(activeChip) {
 }
 
 /**
- * Synchronizes roadmap card visibility with the active roadmap filter.
+ * Shows only the cards of the active filter.
  *
  * @param {string} filter
  */
@@ -100,7 +99,7 @@ function filterRoadmapCards(filter) {
 }
 
 /**
- * Recalculates visible roadmap card counts for each roadmap column.
+ * Updates the number of visible cards in each column.
  */
 function updateColumnCounts() {
   dom.roadmapColumns().forEach((column) => {
@@ -118,7 +117,7 @@ function updateColumnCounts() {
 }
 
 /**
- * Applies roadmap filtering state and synchronizes visible card counts.
+ * Applies a filter and updates the column counts.
  *
  * @param {string} filter
  */
@@ -131,7 +130,7 @@ function applyRoadmapFilter(filter) {
 
 // --- Events ---
 /**
- * Handles roadmap filter chip interactions.
+ * Applies the clicked filter.
  *
  * @param {MouseEvent} event
  */

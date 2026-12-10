@@ -14,7 +14,7 @@ import { appState } from "../core/app-state.js";
 
 // --- Configuration ---
 /**
- * Runtime configuration for page interaction selectors and visual effects.
+ * Selectors on the AI safety page.
  *
  * @type {Readonly<{
  *   selectors: Readonly<{
@@ -30,7 +30,7 @@ const CONFIG = Object.freeze({
 
 // --- State ---
 /**
- * Mutable runtime state for authenticated user personalization.
+ * The signed-in user, for the welcome line.
  *
  * @type {{
  *   user: { username: string } | null;
@@ -47,7 +47,7 @@ const dom = Object.freeze({
 
 // --- User Context ---
 /**
- * Safely resolves the currently authenticated user from application state.
+ * The signed-in user, or null (also when the saved data cannot be read).
  *
  * @returns {{ username: string } | null}
  */

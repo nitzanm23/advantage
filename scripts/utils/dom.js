@@ -17,7 +17,7 @@ export function getElements(selector, root = document) {
 }
 
 /**
- * Returns a required DOM element or throws when the selector cannot be resolved.
+ * The element matching `selector`. Throws if there is none.
  *
  * @param {string} selector
  * @param {ParentNode} [root=document]
@@ -50,7 +50,7 @@ export function onAll(elements, eventName, handler, options) {
 }
 
 /**
- * Registers delegated event handling for dynamically matched descendant elements.
+ * Listens on `root` for events from descendants that match `selector`, including ones added later.
  *
  * @param {Element | Document} root
  * @param {string} eventName
@@ -79,7 +79,7 @@ export function delegate(root, eventName, selector, handler, options) {
 
 // --- Bootstrap ---
 /**
- * Executes a callback immediately or after DOMContentLoaded depending on document readiness.
+ * Runs the callback now if the DOM is ready, otherwise on DOMContentLoaded.
  *
  * @param {() => void} callback
  */

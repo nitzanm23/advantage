@@ -17,7 +17,7 @@ import { appState } from "../core/app-state.js";
 
 // --- Configuration ---
 /**
- * Runtime configuration for banner preview defaults and visual effect selectors.
+ * Banner preview settings: the asset type, defaults, and selectors.
  *
  * @type {Readonly<{
  *   assetType: string;
@@ -53,7 +53,7 @@ const CONFIG = Object.freeze({
 
 // --- State ---
 /**
- * Mutable runtime state for loaded banner preview data and URL parameters.
+ * The campaign, the banner and its metadata, and the URL parameters.
  *
  * @type {{
  *   campaign: object | null;
@@ -78,7 +78,7 @@ const state = {
 };
 
 /**
- * URL-derived banner preview parameters.
+ * Parameters read from the preview's URL.
  *
  * @typedef {Object} BannerPreviewParams
  * @property {string | null} campaignId
@@ -167,7 +167,7 @@ function showErrorState(message) {
 
 // --- Data Access ---
 /**
- * Loads and normalizes the requested banner asset from application state.
+ * Loads the banner from the URL. Shows an error and returns false if it cannot be found.
  *
  * @returns {boolean}
  */
@@ -383,7 +383,7 @@ function renderPreviewPlacements() {
 }
 
 /**
- * Renders the complete banner preview UI from normalized runtime state.
+ * Draws the banner preview.
  */
 function renderBannerPreview() {
   renderPageTitle();

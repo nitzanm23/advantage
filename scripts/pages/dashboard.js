@@ -17,7 +17,8 @@ import { createIcon } from "../utils/icons.js";
 
 // --- Configuration ---
 /**
- * Runtime configuration for dashboard rendering, campaign aggregation, quick-create flows, and UI behavior.
+ * Dashboard settings: how many recent campaigns to list, the clock interval, asset types, date
+ * format, and selectors.
  *
  * @type {Readonly<{
  *   recentCampaignsLimit: number;
@@ -52,7 +53,7 @@ const CONFIG = Object.freeze({
 });
 
 /**
- * Human-readable asset labels used across dashboard quick-create flows.
+ * Asset type names as shown to people.
  *
  * @type {Readonly<Record<string, string>>}
  */
@@ -64,7 +65,7 @@ const ASSET_LABELS = Object.freeze({
 
 // --- State ---
 /**
- * Mutable runtime state for dashboard quick-create interactions and live clock updates.
+ * The asset type being created, the clock timer, and where focus was before a dialog opened.
  *
  * @type {{
  *   quickCreateType: string | null;
@@ -79,7 +80,7 @@ const state = {
 };
 
 /**
- * Computed campaign lifecycle status metadata.
+ * A campaign's status: key, label, and CSS class.
  *
  * @typedef {Object} CampaignStatus
  * @property {string} key
@@ -190,7 +191,7 @@ function formatUpdatedAt(value) {
 
 // --- Campaign Helpers ---
 /**
- * Computes the current lifecycle state of a campaign from draft and date metadata.
+ * Whether the campaign is a draft, upcoming, active, or ended.
  *
  * @param {object} campaign
  * @returns {CampaignStatus}
@@ -253,7 +254,7 @@ function getAssetCounts(campaign) {
 }
 
 /**
- * Aggregates dashboard statistics from campaign collections and asset counts.
+ * Counts campaigns by status and assets by type.
  *
  * @param {object[]} campaigns
  * @returns {DashboardStats}
@@ -290,7 +291,7 @@ function computeStats(campaigns) {
 }
 
 /**
- * Selects the highest-priority dashboard campaign highlight from upcoming or active campaigns.
+ * The campaign to feature: the next one to start, or else the most recently changed active one.
  *
  * @param {object[]} campaigns
  * @returns {object | null}
@@ -352,7 +353,7 @@ function createRecentHeaderRow() {
 }
 
 /**
- * Creates a rendered dashboard table row for a recent campaign entry.
+ * Builds the table row of a recent campaign.
  *
  * @param {object} campaign
  * @returns {HTMLElement}
@@ -495,7 +496,7 @@ function renderHighlight(campaigns) {
 
 // --- Greeting & Clock ---
 /**
- * Resolves a contextual greeting message from the current hour.
+ * Good night, morning, afternoon, or evening, by the hour.
  *
  * @param {Date} [date]
  * @returns {string}
@@ -545,7 +546,7 @@ function startClock() {
 
 // --- Quick Create Modal ---
 /**
- * Opens the quick-create asset modal and populates campaign selection options.
+ * Opens the dialog that asks which campaign gets the new asset.
  *
  * @param {string} type
  * @param {object[]} campaigns
@@ -609,7 +610,8 @@ function confirmQuickCreate(event) {
 }
 
 /**
- * Resolves the appropriate quick-create flow based on available campaign count.
+ * Starts creating an asset: with no campaign it opens campaign creation, with one campaign it goes
+ * straight to the editor, and with more it asks which campaign.
  *
  * @param {string} type
  * @param {object[]} campaigns

@@ -10,7 +10,8 @@ import { appState } from "../core/app-state.js";
 
 // --- Configuration ---
 /**
- * Runtime configuration for shared footer loading, routing behavior, and protected navigation.
+ * Footer settings: the template path, the elements it fills, where the logo leads when signed in or
+ * out, and the login page.
  *
  * @type {Readonly<{
  *   templateUrl: URL;
@@ -46,7 +47,7 @@ const dom = Object.freeze({
 
 // --- Template Loading ---
 /**
- * Fetches the shared footer HTML template from the component directory.
+ * Fetches components/footer.html.
  *
  * @returns {Promise<string>}
  * @throws {Error}
@@ -62,7 +63,7 @@ async function fetchFooterTemplate() {
 }
 
 /**
- * Injects the shared footer template into the configured footer host element.
+ * Puts the footer HTML into the page's footer element.
  *
  * @param {string} html
  */
@@ -94,7 +95,7 @@ function setLogoNavigation(isLoggedIn) {
 }
 
 /**
- * Prevents unauthenticated access to protected footer links.
+ * Sends signed-out visitors who click a workspace link to the login page.
  *
  * @param {boolean} isLoggedIn
  */
@@ -111,7 +112,7 @@ function guardProtectedLinks(isLoggedIn) {
 
 // --- Init ---
 /**
- * Loads and initializes the shared footer component lifecycle.
+ * Loads the footer and sets up its year, logo link, and workspace links.
  *
  * @returns {Promise<void>}
  */

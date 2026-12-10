@@ -14,7 +14,7 @@ import { getElements, runWhenDomReady } from "../utils/dom.js";
 
 // --- Configuration ---
 /**
- * Runtime configuration for FAQ accordion behavior, animation selectors, and accessibility state classes.
+ * FAQ page settings: selectors, CSS classes, and attribute values.
  *
  * @type {Readonly<{
  *   selectors: Readonly<{
@@ -53,7 +53,7 @@ const dom = Object.freeze({
 
 // --- Accordion Helpers ---
 /**
- * Resolves the interactive accordion elements for a FAQ item container.
+ * The button and panel of an FAQ item.
  *
  * @param {Element} item
  * @returns {{
@@ -98,7 +98,7 @@ function toggleAccordionItem(item) {
 }
 
 /**
- * Recalculates open accordion panel heights after viewport layout changes.
+ * Updates the height of each open answer after the layout changes.
  */
 function syncOpenAnswerHeights() {
   dom.faqItems().forEach((item) => {
@@ -114,7 +114,7 @@ function syncOpenAnswerHeights() {
 
 // --- Events ---
 /**
- * Handles FAQ accordion toggle interactions.
+ * Opens or closes the clicked question.
  *
  * @param {MouseEvent} event
  */

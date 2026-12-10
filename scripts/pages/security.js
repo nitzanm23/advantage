@@ -13,7 +13,7 @@ import { runWhenDomReady } from "../utils/dom.js";
 
 // --- Configuration ---
 /**
- * Runtime configuration for security page visual effects and scroll interactions.
+ * Selectors on the security page.
  *
  * @type {Readonly<{
  *   selectors: Readonly<{

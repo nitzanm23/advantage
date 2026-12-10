@@ -14,7 +14,7 @@ import { getElement, getElements, runWhenDomReady } from "../utils/dom.js";
 
 // --- Configuration ---
 /**
- * Runtime configuration for help center search, accordion interactions, quick navigation, and visual effects.
+ * Help center settings: selectors, CSS classes, and attribute values.
  *
  * @type {Readonly<{
  *   selectors: Readonly<{
@@ -76,7 +76,7 @@ function normalizeSearchValue(value) {
 }
 
 /**
- * Builds normalized searchable text content for a help center category card.
+ * A category card's text, prepared for search.
  *
  * @param {Element} card
  * @returns {string}
@@ -94,7 +94,7 @@ function updateEmptyState(hasVisibleCards) {
 }
 
 /**
- * Filters help center categories using normalized search input.
+ * Shows the categories that match the search.
  *
  * @param {string} searchValue
  */
@@ -120,7 +120,7 @@ function filterCategories(searchValue) {
 }
 
 /**
- * Handles live help center category filtering from search input changes.
+ * Filters the categories as the visitor types.
  *
  * @param {InputEvent} event
  */
@@ -130,7 +130,7 @@ function handleSearchInput(event) {
 
 // --- Quick Links ---
 /**
- * Scrolls smoothly to a targeted help center section from a quick-link interaction.
+ * Scrolls smoothly to the section of the clicked quick link.
  *
  * @param {MouseEvent} event
  */
@@ -157,7 +157,7 @@ function wireQuickLinkEvents() {
 
 // --- Accordion Helpers ---
 /**
- * Resolves the interactive accordion elements for a help center accordion item.
+ * The button and panel of an accordion item.
  *
  * @param {Element} item
  * @returns {{
@@ -206,7 +206,7 @@ function toggleAccordionItem(item) {
 }
 
 /**
- * Recalculates open accordion panel heights after layout or viewport changes.
+ * Updates the height of each open panel after the layout changes.
  */
 function syncAccordionHeights() {
   dom.accordionItems().forEach((item) => {
@@ -222,7 +222,7 @@ function syncAccordionHeights() {
 
 // --- Accordion Events ---
 /**
- * Handles help center accordion toggle interactions.
+ * Opens or closes the clicked accordion item.
  *
  * @param {MouseEvent} event
  */

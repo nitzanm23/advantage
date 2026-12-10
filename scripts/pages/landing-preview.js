@@ -16,7 +16,8 @@ import { appState } from "../core/app-state.js";
 
 // --- Configuration ---
 /**
- * Runtime configuration for landing preview rendering, theme-aware defaults, banner presentation, and visual effects.
+ * Landing preview settings: the asset type, the fallback image, default text and colors, banner
+ * defaults, and selectors.
  *
  * @type {Readonly<{
  *   assetType: string;
@@ -75,7 +76,7 @@ const CONFIG = Object.freeze({
 
 // --- State ---
 /**
- * Mutable runtime state for landing preview routing, hydrated asset data, and normalized preview metadata.
+ * The campaign, the landing page and its settings, and the URL parameters.
  *
  * @type {{
  *   campaign: object | null;
@@ -100,7 +101,7 @@ const state = {
 };
 
 /**
- * URL-derived landing preview routing parameters.
+ * Parameters read from the preview's URL.
  *
  * @typedef {Object} LandingPreviewParams
  * @property {string | null} campaignId
@@ -109,7 +110,7 @@ const state = {
  */
 
 /**
- * Normalized landing preview metadata used by the rendering layer.
+ * The landing page's settings, with defaults filled in, as the preview draws them.
  *
  * @typedef {Object} NormalizedLandingMeta
  * @property {string} slug
@@ -165,7 +166,7 @@ function isDarkTheme() {
 }
 
 /**
- * Resolves theme-aware fallback colors while preserving customized persisted values.
+ * Keeps a saved color. A color still at a theme default becomes this theme's default.
  *
  * @param {string} currentColor
  * @param {string} lightDefault
@@ -205,7 +206,7 @@ function getThemeDefaultHeroTextColor(currentColor) {
 
 // --- URL Helpers ---
 /**
- * Resolves URL-derived landing preview routing parameters.
+ * Reads the preview's URL parameters.
  *
  * @returns {LandingPreviewParams}
  */
@@ -227,7 +228,7 @@ function normalizeText(value) {
 }
 
 /**
- * Normalizes persisted landing metadata into preview-safe rendering structures.
+ * The landing page's saved settings, with defaults for anything missing.
  *
  * @param {object} asset
  * @returns {NormalizedLandingMeta}
@@ -299,7 +300,7 @@ function normalizeMeta(asset) {
 }
 
 /**
- * Normalizes persisted banner metadata into preview-safe rendering structures.
+ * The connected banner's saved settings, with defaults for anything missing.
  *
  * @param {object} banner
  * @returns {object}
@@ -331,7 +332,7 @@ function normalizeBannerMeta(banner) {
 
 // --- Error State ---
 /**
- * Switches the preview UI into an error-state presentation mode.
+ * Replaces the preview with an error message.
  *
  * @param {string} message
  */
@@ -351,7 +352,7 @@ function showErrorState(message) {
 
 // --- Data Loading ---
 /**
- * Loads and hydrates landing preview runtime state from persisted campaign assets.
+ * Finds the landing page from the URL in the saved campaign.
  *
  * @returns {boolean}
  */
@@ -441,7 +442,7 @@ function renderHeroLogo(logoUrl) {
 
 // --- Banner Rendering ---
 /**
- * Renders the connected hero banner preview from normalized banner metadata.
+ * Draws the connected banner in the hero.
  */
 function renderHeroBanner() {
   const slot = dom.previewHeroBanner();
@@ -639,7 +640,7 @@ function renderFooter() {
 }
 
 /**
- * Renders the complete landing preview experience from hydrated runtime state.
+ * Draws the whole landing page preview.
  */
 function renderLandingPreview() {
   renderPageTitle();
@@ -680,7 +681,7 @@ function initEffects() {
 
 // --- Init ---
 /**
- * Initializes landing preview authentication, state hydration, rendering, and visual interactions.
+ * Loads the landing page and draws it. Redraws the hero when the theme changes.
  */
 function initLandingPreviewPage() {
   const user = guardPage({ requireAuth: true });

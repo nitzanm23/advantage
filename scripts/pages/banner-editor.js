@@ -25,7 +25,7 @@ import { appState } from "../core/app-state.js";
 
 // --- Configuration ---
 /**
- * Runtime configuration for banner editor defaults, validation, routing modes, and UI selectors.
+ * Banner editor settings: the asset type, edit modes, validation limits, defaults, and selectors.
  *
  * @type {Readonly<{
  *   assetType: string;
@@ -75,7 +75,7 @@ const CONFIG = Object.freeze({
 
 // --- State ---
 /**
- * Mutable runtime state for banner editor session data and URL parameters.
+ * The campaign and banner being edited, and the URL parameters.
  *
  * @type {{
  *   campaign: object | null;
@@ -100,7 +100,7 @@ const state = {
 };
 
 /**
- * URL-derived banner editor parameters.
+ * Parameters read from the editor's URL.
  *
  * @typedef {Object} BannerEditorParams
  * @property {string | null} campaignId
@@ -110,7 +110,7 @@ const state = {
  */
 
 /**
- * Normalized banner editor form payload.
+ * Values from the banner form.
  *
  * @typedef {Object} BannerFormData
  * @property {string} name
@@ -329,7 +329,7 @@ function fillForm(asset, meta) {
 }
 
 /**
- * Reads and normalizes the current banner editor form state.
+ * Reads the form into a banner object, with text trimmed and the image URL checked.
  *
  * @returns {BannerFormData}
  */
@@ -386,7 +386,7 @@ function setGlobalError(message) {
 }
 
 /**
- * Validates normalized banner editor form data and renders field errors.
+ * Checks the banner and shows an error next to each field that fails.
  *
  * @param {BannerFormData} data
  * @returns {boolean}
@@ -459,7 +459,8 @@ function validateBannerUniqueness(data) {
 
 // --- File Upload ---
 /**
- * Handles banner background image uploads and converts supported images into preview-ready data URLs.
+ * Reads an uploaded background image, resizes it, puts it in the form as a data URL, and switches
+ * the background to the image.
  *
  * @param {Event} event
  */
@@ -627,7 +628,7 @@ function updatePreviewFromForm() {
 
 // --- Save Operations ---
 /**
- * Builds a normalized banner asset patch payload for persistence.
+ * The changes to save for this banner, with the given status.
  *
  * @param {'draft' | 'published'} status
  * @returns {{

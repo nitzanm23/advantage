@@ -19,7 +19,8 @@ import { createIcon } from "../utils/icons.js";
 
 // --- Configuration ---
 /**
- * Runtime configuration for campaign asset management, routing, formatting, and UI behavior.
+ * Campaign page settings: URL parameters, the minimum asset name length, asset types and their
+ * labels, editor and preview pages, date format, and selectors.
  *
  * @type {Readonly<{
  *   campaignIdParam: string;
@@ -81,7 +82,8 @@ const CONFIG = Object.freeze({
 
 // --- State ---
 /**
- * Mutable runtime state for campaign rendering, modal flows, and asset operations.
+ * The open campaign, the asset dialog (type, mode, asset being edited), the asset to delete, and
+ * where focus was before a dialog opened.
  *
  * @type {{
  *   currentCampaign: object | null;
@@ -105,7 +107,7 @@ const state = {
 };
 
 /**
- * Normalized asset modal form values.
+ * Values from the asset dialog.
  *
  * @typedef {Object} AssetFormValues
  * @property {string} name
@@ -228,7 +230,7 @@ function formatUpdatedAt(value) {
 
 // --- Campaign Helpers ---
 /**
- * Computes the current campaign lifecycle status from campaign dates and draft state.
+ * Whether the campaign is a draft, upcoming, active, or ended.
  *
  * @param {object} campaign
  * @returns {CampaignStatus}
@@ -315,7 +317,7 @@ function resolveAssetListElements(type) {
 
 // --- Navigation ---
 /**
- * Builds an editor navigation URL for a campaign asset.
+ * The editor link for an asset.
  *
  * @param {string} type
  * @param {string} campaignId
@@ -342,7 +344,7 @@ function buildEditorUrl(type, campaignId, assetId = null) {
 }
 
 /**
- * Builds a preview URL for a campaign asset when preview support exists.
+ * The preview link for an asset, if its type has a preview.
  *
  * @param {string} type
  * @param {string} campaignId
@@ -438,7 +440,7 @@ function getAssetFormValues() {
 }
 
 /**
- * Validates normalized asset form values and renders validation feedback.
+ * Checks the asset dialog and shows an error next to each field that fails.
  *
  * @param {AssetFormValues} values
  * @returns {boolean}
@@ -632,7 +634,7 @@ function createIconButton(iconClass, title, modifierClass, onClick) {
 }
 
 /**
- * Creates a rendered campaign asset card with editor and management actions.
+ * Builds an asset card with links to its editor and preview, and rename and delete buttons.
  *
  * @param {object} asset
  * @param {string} type
@@ -769,7 +771,7 @@ function renderCampaignPage() {
 
 // --- Refresh ---
 /**
- * Reloads the current campaign from application state and refreshes the rendered UI.
+ * Reloads the campaign from storage and redraws the page.
  */
 function refreshCampaign() {
   const campaignId = getCampaignIdFromUrl();

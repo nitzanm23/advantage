@@ -749,7 +749,7 @@ html[data-theme="dark"]
 }
 
 /* ========== NOTIFICATIONS AND DIALOGS ========== */
-/* Shared feedback and dialog behavior. */
+/* Toasts and dialogs, shared by the workspace pages */
 .product-notifications {
   position: fixed;
   bottom: 24px;

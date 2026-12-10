@@ -27,7 +27,7 @@ export function generateSalt(length = APP_CONSTANTS.SALT_LENGTH) {
 }
 
 /**
- * Generates a SHA-256 hexadecimal digest from plain text input.
+ * SHA-256 of a text, as hex.
  *
  * @param {string} text
  * @returns {Promise<string>}
@@ -43,7 +43,7 @@ export async function sha256Hex(text) {
 }
 
 /**
- * Hashes a password using a unique per-user salt value.
+ * Hashes a password with the user's own salt.
  *
  * @param {string} password
  * @param {string} salt
@@ -85,7 +85,7 @@ export function isPlainObject(value) {
 
 // --- User Helpers ---
 /**
- * Creates a normalized persisted application user model.
+ * A new user record with an id, the default role and theme, and an empty campaign list.
  *
  * @param {{
  *   username: string;
@@ -129,7 +129,7 @@ export function findUserByEmail(users, email) {
 }
 
 /**
- * Validates persisted session structure and expiration state.
+ * True for a session that has all its fields and has not expired.
  *
  * @param {SessionModel | null} session
  * @returns {boolean}
@@ -147,7 +147,7 @@ export function isSessionValid(session) {
 }
 
 /**
- * Creates a persisted authenticated session model for a connected user.
+ * A session for this user that expires after SESSION_TTL_MS.
  *
  * @param {UserModel} user
  * @returns {SessionModel}
@@ -197,7 +197,8 @@ export function ensureAssetsContainer(campaign) {
 }
 
 /**
- * Resolves normalized asset container keys from supported asset aliases.
+ * Maps an asset type, or one of its other names (landing, email, banner), to its list key on the
+ * campaign. Throws for an unknown type.
  *
  * @param {string} assetType
  * @returns {'landingPages' | 'newsletters' | 'banners'}
@@ -279,7 +280,8 @@ export function generateUniqueCampaignName(baseName, campaigns) {
 }
 
 /**
- * Validates campaign scheduling rules and future lifecycle constraints.
+ * Throws unless both dates are set and valid, the end is not before the start, and the end is still
+ * in the future.
  *
  * @param {{
  *   startDate: string;
@@ -319,7 +321,7 @@ export function validateCampaignDates({ startDate, endDate }) {
 }
 
 /**
- * Creates a normalized campaign domain model.
+ * A new campaign record with an id and empty asset lists. A draft has no dates.
  *
  * @param {{
  *   name: string;
@@ -358,7 +360,7 @@ export function createCampaignModel({
 }
 
 /**
- * Creates a normalized campaign asset model.
+ * A new asset record with an id and timestamps.
  *
  * @param {{
  *   name: string;
@@ -403,7 +405,8 @@ export function loadAndFindCurrentUser(connectedUser) {
 }
 
 /**
- * Synchronizes runtime application state from persisted storage sources.
+ * Reloads the users and the session from storage. An expired session, or one whose user is gone, is
+ * cleared.
  *
  * @param {typeof appState} appStateRef
  */
