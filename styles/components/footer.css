@@ -56,7 +56,7 @@
   border-radius: var(--radius-sm);
 }
 
-/* The logo artwork is black; on the dark footer it is shown in white */
+/* The logo artwork is black. On the dark footer it is shown in white */
 .footer__logo {
   width: auto;
   height: 52px;

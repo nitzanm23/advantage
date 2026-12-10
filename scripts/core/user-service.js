@@ -2,7 +2,7 @@
  * AdVantage: accounts.
  *
  * Register, log in, log out, and reset a password in this local demo. Passwords are validated,
- * salted, and hashed with SHA-256; only the hash is saved.
+ * salted, and hashed with SHA-256. Only the hash is saved.
  */
 
 import { REGEX_PATTERNS, ENV } from "./config.js";

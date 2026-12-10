@@ -5,7 +5,7 @@
  * the visible one. The animation lives in login.css.
  */
 
-/** Accessible mode switching; animation belongs to the auth stylesheet. */
+/** Accessible mode switching. Animation belongs to the auth stylesheet. */
 const focusTimers = new WeakMap();
 
 /**

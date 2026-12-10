@@ -231,7 +231,7 @@ export function initEditorWorkspace(form, type) {
   const note = element(
     "p",
     "preview-help",
-    "Live layout preview. Buttons are visual here; open the saved preview to test supported interactions.",
+    "Live layout preview. Buttons are visual here. Open the saved preview to test supported interactions.",
   );
 
   // --- Expanded preview ---

@@ -14,7 +14,7 @@ export function element(tag, className = "", text = "") {
 }
 
 /**
- * Shows a toast in a shared live region (at most three at a time). Errors stay until closed; other
+ * Shows a toast in a shared live region (at most three at a time). Errors stay until closed. Other
  * toasts close after 7 seconds unless they have focus.
  */
 export function notify(message, { error = false } = {}) {

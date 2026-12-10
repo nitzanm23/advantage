@@ -54,7 +54,7 @@ export async function readImageUpload(file) {
 
 /**
  * The URL if it is safe to save and render, otherwise "". Allows web, mail, phone, and relative
- * links; with `image`, only http(s) and base64 raster images.
+ * links. With `image`, only http(s) and base64 raster images.
  */
 export function safeUrl(value, { image = false } = {}) {
   const text = String(value || "").trim();
@@ -73,7 +73,7 @@ export function safeUrl(value, { image = false } = {}) {
   return text;
 }
 
-/** Copy only bounded JSON metadata; sanitize URL fields before persistence/rendering. */
+/** Copy only bounded JSON metadata. Sanitize URL fields before persistence/rendering. */
 export function sanitizeMetadata(value, depth = 0, key = "") {
   if (depth > 12) throw new Error("Asset metadata is too deeply nested.");
   if (typeof value === "string") {

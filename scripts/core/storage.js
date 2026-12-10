@@ -66,7 +66,7 @@ export function saveUsersToStorage(users) {
       );
     }
     throw new Error(
-      "The workspace could not be saved. Check browser storage permissions; your changes were not saved.",
+      "The workspace could not be saved. Check browser storage permissions. Your changes were not saved.",
     );
   }
   if (

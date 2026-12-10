@@ -36,7 +36,7 @@
 
 **AdVantage** is a campaign workspace in the browser. One campaign holds a landing page, a newsletter, and a banner that tell the same story: you edit each one with a live preview, link them together, review them, and export the campaign as a standalone HTML file.
 
-It is the largest of my projects so far: 25 pages, accounts, a full create-edit-preview workflow, and 37 automated tests. There is no framework and no build step; every page is plain HTML, CSS, and ES modules.
+It is the largest of my projects so far: 25 pages, accounts, a full create-edit-preview workflow, and 37 automated tests. There is no framework and no build step. Every page is plain HTML, CSS, and ES modules.
 
 > **Scope:** A frontend demo with no server. Accounts, campaigns, and images are saved in your own browser (`localStorage`), nothing is sent anywhere, and the password reset is a local demonstration without email. AdVantage is a fictional brand, so its pricing, roadmap, AI safety page, and team are product concepts.
 
@@ -66,7 +66,7 @@ It is the largest of my projects so far: 25 pages, accounts, a full create-edit-
 
 ## 🧠 Technical Highlights
 
-- **Local accounts with real hashing:** Passwords are hashed with SHA-256 and a random 16-byte salt from the Web Crypto API; only the salt and hash are saved. Sessions expire after 24 hours, and an auth guard checks the session before a workspace page renders. The Security page explains why a real product would verify passwords on a server instead.
+- **Local accounts with real hashing:** Passwords are hashed with SHA-256 and a random 16-byte salt from the Web Crypto API. Only the salt and hash are saved. Sessions expire after 24 hours, and an auth guard checks the session before a workspace page renders. The Security page explains why a real product would verify passwords on a server instead.
 - **Linked data that stays linked:** Duplicating a campaign, restoring a backup, or using a template gives every asset a new id, and one helper (`remapAssetLinks`) repoints the newsletter button and the landing page banner to the new copies.
 - **Defensive storage:** One module owns `localStorage`. Corrupt or tampered data throws a clear error instead of being overwritten, a full quota says that nothing was saved, and keys follow the `advantage:<name>:v1` convention because my projects share one GitHub Pages origin. Clearing data removes only AdVantage's own keys.
 - **User content is never trusted:** The DOM is built with text, not HTML. Every saved URL passes `safeUrl` (no `javascript:` or SVG data URLs), metadata is copied without `__proto__` keys, uploaded images are checked and resized to 1280 px WebP, and the HTML export escapes every value.
